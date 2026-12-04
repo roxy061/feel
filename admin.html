@@ -336,7 +336,8 @@
         const $ = (id) => document.getElementById(id);
 
         let password = '';
-        let staticMode = false;
+        let backendMode = 'php'; // 'php' | 'vercel' | 'static'
+        let githubConfigured = false;
         let data = null;
         let dirty = false;
         let editingId = null;      // id of project being edited (null = new)
@@ -393,14 +394,21 @@
             password = pw;
             try {
                 await api('save_data.php?action=verify', { method: 'POST' });
-                staticMode = false;
+                backendMode = 'php';
             } catch (err) {
                 if (!err.isStaticHost) throw err;
-                const hash = await sha256Hex(pw);
-                if (hash !== STATIC_PW_HASH) {
-                    throw new Error('รหัสผ่านแอดมินไม่ถูกต้อง');
+                try {
+                    const v = await api('/api/save-data?action=verify', { method: 'POST' });
+                    backendMode = 'vercel';
+                    githubConfigured = Boolean(v.githubConfigured);
+                } catch (err2) {
+                    if (!err2.isStaticHost) throw err2;
+                    const hash = await sha256Hex(pw);
+                    if (hash !== STATIC_PW_HASH) {
+                        throw new Error('รหัสผ่านแอดมินไม่ถูกต้อง');
+                    }
+                    backendMode = 'static';
                 }
-                staticMode = true;
             }
             sessionStorage.setItem(SESSION_KEY, pw);
         }
@@ -457,8 +465,10 @@
             $('login-view').classList.add('hidden');
             $('app-view').classList.remove('hidden');
             renderAll();
-            if (staticMode) {
-                toast('โหมด Vercel: ข้อมูลจะบันทึกในเบราว์เซอร์นี้ (กดปุ่ม JSON เพื่อดาวน์โหลดอัปเดตถาวร)', 'info');
+            if (backendMode === 'vercel' && githubConfigured) {
+                toast('เชื่อมต่อ GitHub (roxy061/feel) พร้อมบันทึกอัตโนมัติแล้ว', 'success');
+            } else if (backendMode !== 'php') {
+                toast('โหมดเบราว์เซอร์: ตั้งค่า GITHUB_TOKEN ใน Vercel เพื่อให้บันทึกขึ้น GitHub อัตโนมัติ', 'info');
             }
         }
 
@@ -474,10 +484,7 @@
                     localStorage.setItem('feel_portfolio_projects_v6', JSON.stringify(data.projects));
                 } catch (e) {}
 
-                if (staticMode) {
-                    setDirty(false);
-                    toast('บันทึกข้อมูลเรียบร้อย (โหมดเบราว์เซอร์บน Vercel)', 'success');
-                } else {
+                if (backendMode === 'php') {
                     await api('save_data.php', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -485,12 +492,23 @@
                     });
                     setDirty(false);
                     toast('บันทึกข้อมูลลงเซิร์ฟเวอร์เรียบร้อยแล้ว', 'success');
+                } else if (backendMode === 'vercel' && githubConfigured) {
+                    const res = await api('/api/save-data', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    setDirty(false);
+                    toast(res.message || 'บันทึกขึ้น GitHub เรียบร้อยแล้ว', 'success');
+                } else {
+                    setDirty(false);
+                    toast('บันทึกในเบราว์เซอร์แล้ว (ตั้งค่า GITHUB_TOKEN ใน Vercel เพื่อบันทึกขึ้น GitHub อัตโนมัติ)', 'info');
                 }
             } catch (err) {
                 if (err.isStaticHost) {
-                    staticMode = true;
+                    backendMode = 'static';
                     setDirty(false);
-                    toast('บันทึกข้อมูลในเบราว์เซอร์เรียบร้อย (Vercel ไม่รองรับ PHP)', 'success');
+                    toast('บันทึกข้อมูลในเบราว์เซอร์เรียบร้อย', 'success');
                 } else if (err.status === 401) {
                     toast('เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่', 'error');
                 } else {
@@ -710,7 +728,7 @@
         });
 
         async function uploadFile(file) {
-            if (staticMode) {
+            if (backendMode !== 'php') {
                 if (file.type.startsWith('image/') && file.size <= 2 * 1024 * 1024) {
                     return await new Promise((resolve, reject) => {
                         const r = new FileReader();

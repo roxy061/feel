@@ -332,7 +332,6 @@
 
         const SESSION_KEY = 'feel_admin_pw';
         const DATA_URL = 'data/portfolio_data.json';
-        const STATIC_PW_HASH = 'cafc932534af1eb501cecc4461112ab695738b34a22db43ea7a11e77c9fbbc42';
         const $ = (id) => document.getElementById(id);
 
         let password = '';
@@ -384,12 +383,7 @@
             return body;
         }
 
-        async function sha256Hex(str) {
-            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-            return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-
-        // ---------- auth ----------
+        // ---------- auth (100% server-side verified) ----------
         async function login(pw) {
             password = pw;
             try {
@@ -397,18 +391,9 @@
                 backendMode = 'php';
             } catch (err) {
                 if (!err.isStaticHost) throw err;
-                try {
-                    const v = await api('/api/save-data?action=verify', { method: 'POST' });
-                    backendMode = 'vercel';
-                    githubConfigured = Boolean(v.githubConfigured);
-                } catch (err2) {
-                    if (!err2.isStaticHost) throw err2;
-                    const hash = await sha256Hex(pw);
-                    if (hash !== STATIC_PW_HASH) {
-                        throw new Error('รหัสผ่านแอดมินไม่ถูกต้อง');
-                    }
-                    backendMode = 'static';
-                }
+                const v = await api('/api/save-data?action=verify', { method: 'POST' });
+                backendMode = 'vercel';
+                githubConfigured = Boolean(v.githubConfigured);
             }
             sessionStorage.setItem(SESSION_KEY, pw);
         }

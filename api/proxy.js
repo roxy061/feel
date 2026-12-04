@@ -12,8 +12,16 @@ const MAX_BYTES = 5 * 1024 * 1024; // 5 MB safety limit per asset
 const FETCH_TIMEOUT_MS = 10000;
 const MAX_REDIRECTS = 5;
 
-function setCorsHeaders(res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+function setCorsHeaders(res, req) {
+  const origin = req && req.headers ? String(req.headers.origin || '') : '';
+  const allowedOrigins = [
+    'https://feel-ochre.vercel.app',
+    'http://localhost',
+    'http://127.0.0.1'
+  ];
+  const matched = allowedOrigins.find(o => origin === o || origin.startsWith(o + ':'));
+  res.setHeader('Access-Control-Allow-Origin', matched || 'https://feel-ochre.vercel.app');
+  res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   res.setHeader('X-Content-Type-Options', 'nosniff');

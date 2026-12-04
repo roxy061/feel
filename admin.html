@@ -299,6 +299,11 @@
 
                 <p class="section-label">ไฟล์และลิงก์</p>
                 <div class="field">
+                    <label for="pf-website">ลิงก์เว็บไซต์ (ถ้ามี)</label>
+                    <input id="pf-website" type="url" class="input" placeholder="https://example.com">
+                    <span class="hint">หากใส่ลิงก์ จะแสดงปุ่ม "เข้าชมเว็บไซต์" บนการ์ดหน้าหลักทันที</span>
+                </div>
+                <div class="field">
                     <label for="pf-demo">ไฟล์ PDF / เอกสารหลัก</label>
                     <div class="inline-add">
                         <input id="pf-demo" class="input" placeholder="./ไฟล์.pdf หรือ https://...">
@@ -569,7 +574,7 @@
                         ${thumb}
                         <div class="item-body">
                             <div class="item-title">${esc(p.title || '(ไม่มีชื่อ)')}</div>
-                            <div class="item-meta">${tags}<span><i class="fa-regular fa-image"></i> ${imgCount} รูป</span>${p.demo ? '<span><i class="fa-regular fa-file-pdf"></i> มีไฟล์</span>' : ''}</div>
+                            <div class="item-meta">${tags}<span><i class="fa-regular fa-image"></i> ${imgCount} รูป</span>${p.demo ? '<span><i class="fa-regular fa-file-pdf"></i> มีไฟล์</span>' : ''}${p.website ? '<span><i class="fa-solid fa-globe"></i> มีเว็บ</span>' : ''}</div>
                         </div>
                         <div class="item-actions">
                             <button type="button" class="icon-btn" data-proj-move="${esc(p.id)}" data-dir="-1" ${i === 0 ? 'disabled' : ''} title="เลื่อนขึ้น" aria-label="เลื่อนขึ้น"><i class="fa-solid fa-arrow-up"></i></button>
@@ -644,6 +649,7 @@
             $('pf-category').value = p ? (isCert(p) ? 'เกียรติบัตร' : 'ผลงาน') : (category || 'ผลงาน');
             $('pf-tags').value = p ? (p.tags || []).join(', ') : '';
             $('pf-desc').value = p ? (p.description || '') : '';
+            $('pf-website').value = p ? (p.website || '') : '';
             $('pf-demo').value = p ? (p.demo || '') : '';
             $('pf-pdfdrive').value = p ? (p.pdfDrive || '') : '';
             $('pf-drivefolder').value = p ? (p.driveFolder || '') : '';
@@ -769,6 +775,7 @@
                 tags: $('pf-tags').value.split(',').map(t => t.trim()).filter(Boolean),
                 description: $('pf-desc').value.trim(),
                 images: [...modalImages],
+                website: $('pf-website').value.trim(),
                 demo: $('pf-demo').value.trim(),
                 pdfDrive: $('pf-pdfdrive').value.trim(),
                 driveFolder: $('pf-drivefolder').value.trim(),

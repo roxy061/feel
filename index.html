@@ -3764,19 +3764,30 @@
             }
 
             // Action buttons
+            const websiteUrl = (p.website || '').trim();
+            const websiteBtnHtml = websiteUrl ? `
+                <a href="${websiteUrl}" target="_blank" rel="noopener noreferrer" class="w-full min-h-[38px] py-2 px-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold text-center transition-all flex items-center justify-center gap-1.5 shadow-xs">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>เข้าชมเว็บไซต์</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+            ` : '';
             let actionHtml = '';
             if (isCert || isDoc) {
                 actionHtml = `
-                    <div class="flex items-center gap-2">
-                        <button onclick="openPdfModal('${p.title.replace(/'/g, "\\'")}', '${targetUrl}')" class="flex-1 py-2.5 rounded-full bg-google-blue-light hover:bg-google-blue text-google-blue hover:text-white text-xs font-semibold border border-google-blue/30 text-center transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer">
-                            <i class="fa-solid ${isPdf ? 'fa-file-pdf text-google-red' : 'fa-eye text-google-blue group-hover:text-white'}"></i>
-                            <span>${isPdf ? 'เปิดดูเอกสาร PDF' : 'เปิดดูเอกสารฉบับเต็ม'}</span>
-                        </button>
-                        ${targetUrl ? `
-                            <a href="${targetUrl}" download target="_blank" class="w-9 h-9 rounded-full bg-white dark:bg-google-dark-surface border border-google-border dark:border-google-dark-border text-google-text-muted hover:text-google-blue flex items-center justify-center transition-colors shadow-xs" title="ดาวน์โหลดไฟล์">
-                                <i class="fa-solid fa-download text-xs"></i>
-                            </a>
-                        ` : ''}
+                    <div class="space-y-2">
+                        ${websiteBtnHtml}
+                        <div class="flex items-center gap-2">
+                            <button onclick="openPdfModal('${p.title.replace(/'/g, "\\'")}', '${targetUrl}')" class="flex-1 py-2.5 rounded-full bg-google-blue-light hover:bg-google-blue text-google-blue hover:text-white text-xs font-semibold border border-google-blue/30 text-center transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer">
+                                <i class="fa-solid ${isPdf ? 'fa-file-pdf text-google-red' : 'fa-eye text-google-blue group-hover:text-white'}"></i>
+                                <span>${isPdf ? 'เปิดดูเอกสาร PDF' : 'เปิดดูเอกสารฉบับเต็ม'}</span>
+                            </button>
+                            ${targetUrl ? `
+                                <a href="${targetUrl}" download target="_blank" class="w-9 h-9 rounded-full bg-white dark:bg-google-dark-surface border border-google-border dark:border-google-dark-border text-google-text-muted hover:text-google-blue flex items-center justify-center transition-colors shadow-xs" title="ดาวน์โหลดไฟล์">
+                                    <i class="fa-solid fa-download text-xs"></i>
+                                </a>
+                            ` : ''}
+                        </div>
                     </div>
                 `;
             } else {
@@ -3786,47 +3797,55 @@
 
                 if (hasPhotos || pdfUrl) {
                     actionHtml = `
-                        <div class="flex items-center gap-2">
-                            ${hasPhotos ? `
-                                <button onclick="openProjectPhotos('${p.id}', 0)" class="flex-1 min-h-[38px] py-2 rounded-full bg-google-blue hover:bg-google-blue-hover text-white text-xs font-semibold text-center transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer">
-                                    <i class="fa-solid fa-images text-amber-300"></i>
-                                    <span>ดูรูปภาพ (${imgList.length})</span>
-                                </button>
-                            ` : ''}
-                            ${pdfUrl ? `
-                                <button onclick="openPdfModal('${p.title.replace(/'/g, "\\'")}', '${pdfUrl}')" class="${hasPhotos ? 'px-3.5' : 'flex-1'} min-h-[38px] py-2 rounded-full bg-google-blue-light hover:bg-google-blue text-google-blue hover:text-white text-xs font-semibold border border-google-blue/30 text-center transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer" title="เปิดอ่านเล่มโครงงาน PDF">
-                                    <i class="fa-solid fa-book-open text-xs"></i>
-                                    <span>${hasPhotos ? 'PDF' : 'เล่มโครงงาน PDF'}</span>
-                                </button>
-                            ` : ''}
-                            ${drivePhotosUrl ? `
-                                <a href="${drivePhotosUrl}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white dark:bg-google-dark-surface border border-google-border dark:border-google-dark-border text-amber-500 hover:border-google-blue flex items-center justify-center transition-colors shadow-xs shrink-0" title="เปิดอัลบั้มบน Google Drive">
-                                    <i class="fa-brands fa-google-drive text-sm"></i>
-                                </a>
-                            ` : (p.github ? `
-                                <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white dark:bg-google-dark-surface border border-google-border dark:border-google-dark-border text-slate-600 dark:text-slate-300 hover:border-google-blue flex items-center justify-center transition-colors shadow-xs shrink-0" title="ดูซอร์สโค้ด">
-                                    <i class="fa-brands fa-github text-sm"></i>
-                                </a>
-                            ` : '')}
-                            ${pdfUrl ? `
-                                <a href="${pdfUrl}" download target="_blank" class="w-9 h-9 rounded-full bg-white dark:bg-google-dark-surface border border-google-border dark:border-google-dark-border text-google-text-muted hover:text-google-blue flex items-center justify-center transition-colors shadow-xs shrink-0" title="ดาวน์โหลดเล่มโครงงาน PDF">
-                                    <i class="fa-solid fa-download text-xs"></i>
-                                </a>
-                            ` : ''}
+                        <div class="space-y-2">
+                            ${websiteBtnHtml}
+                            <div class="flex items-center gap-2">
+                                ${hasPhotos ? `
+                                    <button onclick="openProjectPhotos('${p.id}', 0)" class="flex-1 min-h-[38px] py-2 rounded-full bg-google-blue hover:bg-google-blue-hover text-white text-xs font-semibold text-center transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer">
+                                        <i class="fa-solid fa-images text-amber-300"></i>
+                                        <span>ดูรูปภาพ (${imgList.length})</span>
+                                    </button>
+                                ` : ''}
+                                ${pdfUrl ? `
+                                    <button onclick="openPdfModal('${p.title.replace(/'/g, "\\'")}', '${pdfUrl}')" class="${hasPhotos ? 'px-3.5' : 'flex-1'} min-h-[38px] py-2 rounded-full bg-google-blue-light hover:bg-google-blue text-google-blue hover:text-white text-xs font-semibold border border-google-blue/30 text-center transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer" title="เปิดอ่านเล่มโครงงาน PDF">
+                                        <i class="fa-solid fa-book-open text-xs"></i>
+                                        <span>${hasPhotos ? 'PDF' : 'เล่มโครงงาน PDF'}</span>
+                                    </button>
+                                ` : ''}
+                                ${drivePhotosUrl ? `
+                                    <a href="${drivePhotosUrl}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white dark:bg-google-dark-surface border border-google-border dark:border-google-dark-border text-amber-500 hover:border-google-blue flex items-center justify-center transition-colors shadow-xs shrink-0" title="เปิดอัลบั้มบน Google Drive">
+                                        <i class="fa-brands fa-google-drive text-sm"></i>
+                                    </a>
+                                ` : (p.github ? `
+                                    <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white dark:bg-google-dark-surface border border-google-border dark:border-google-dark-border text-slate-600 dark:text-slate-300 hover:border-google-blue flex items-center justify-center transition-colors shadow-xs shrink-0" title="ดูซอร์สโค้ด">
+                                        <i class="fa-brands fa-github text-sm"></i>
+                                    </a>
+                                ` : '')}
+                                ${pdfUrl ? `
+                                    <a href="${pdfUrl}" download target="_blank" class="w-9 h-9 rounded-full bg-white dark:bg-google-dark-surface border border-google-border dark:border-google-dark-border text-google-text-muted hover:text-google-blue flex items-center justify-center transition-colors shadow-xs shrink-0" title="ดาวน์โหลดเล่มโครงงาน PDF">
+                                        <i class="fa-solid fa-download text-xs"></i>
+                                    </a>
+                                ` : ''}
+                            </div>
                         </div>
                     `;
                 } else {
                     actionHtml = `
-                        <div class="flex items-center gap-2">
-                            ${p.github ? `
-                                <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-full bg-white dark:bg-google-dark-surface border border-google-border dark:border-google-dark-border text-google-text-body dark:text-google-dark-text hover:bg-google-subtle text-xs font-medium text-center transition-all flex items-center justify-center gap-1.5 shadow-xs">
-                                    <i class="fa-brands fa-github text-sm"></i> ซอร์สโค้ด
-                                </a>
-                            ` : ''}
-                            ${p.demo ? `
-                                <a href="${p.demo}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-full bg-google-blue hover:bg-google-blue-hover text-white text-xs font-semibold text-center transition-all flex items-center justify-center gap-1.5 shadow-xs">
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> ดูตัวอย่าง
-                                </a>
+                        <div class="space-y-2">
+                            ${websiteBtnHtml}
+                            ${(p.github || p.demo) ? `
+                                <div class="flex items-center gap-2">
+                                    ${p.github ? `
+                                        <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-full bg-white dark:bg-google-dark-surface border border-google-border dark:border-google-dark-border text-google-text-body dark:text-google-dark-text hover:bg-google-subtle text-xs font-medium text-center transition-all flex items-center justify-center gap-1.5 shadow-xs">
+                                            <i class="fa-brands fa-github text-sm"></i> ซอร์สโค้ด
+                                        </a>
+                                    ` : ''}
+                                    ${p.demo ? `
+                                        <a href="${p.demo}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-full bg-google-blue hover:bg-google-blue-hover text-white text-xs font-semibold text-center transition-all flex items-center justify-center gap-1.5 shadow-xs">
+                                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> ดูตัวอย่าง
+                                        </a>
+                                    ` : ''}
+                                </div>
                             ` : ''}
                         </div>
                     `;

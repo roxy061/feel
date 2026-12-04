@@ -674,7 +674,7 @@
 
         function sanitizeInternalUrl(url) {
             const clean = String(url || '').trim();
-            if (/^(index|wheel|southern-food|weather|rubik|ai-assistant|vault|photo-studio|ai-tools)\.html(?:#[a-zA-Z0-9_-]+)?$/.test(clean)) {
+            if (/^(index|southern-food|weather|rubik|ai-assistant|vault|photo-studio|ai-tools)\.html(?:#[a-zA-Z0-9_-]+)?$/.test(clean)) {
                 return clean;
             }
             if (/^mailto:feel0627546143@gmail\.com$/i.test(clean) || /^https:\/\/line\.me\/ti\/p\/CdqbkYbcUv$/.test(clean)) {
@@ -864,7 +864,6 @@ void loop() {
                 q: "ในเว็บไซต์นี้มีเว็บแอปเสริมครบทั้ง 24 ระบบอะไรบ้าง?",
                 a: `<strong>🚀 เว็บไซต์นี้มีเว็บแอปเสริมทั้งหมด 24 ระบบ ดังนี้ครับ:</strong>
 <ul class="list-disc pl-5 mt-2 space-y-1">
-    <li><a href="wheel.html" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">1. วงล้อผลงาน 3 มิติ (wheel.html)</a> — หมุนชมผลงานและอ่านสรุปแนวคิดแบบ 3D</li>
     <li><a href="southern-food.html" class="text-orange-600 dark:text-orange-400 font-bold hover:underline">2. สุ่มร้านอาหารเมืองคอน (southern-food.html)</a> — แนะนำ 48 ร้านเด็ดในเมืองนครฯ พร้อมโหมดสุ่มแผ่นดินไหวและพิกัดแผนที่</li>
     <li><a href="weather.html" class="text-sky-600 dark:text-sky-400 font-bold hover:underline">4. เรดาร์สภาพอากาศและพายุภาคใต้ (weather.html)</a> — ติดตามเมฆฝน พายุ ทิศทางลม และพยากรณ์อากาศ</li>
     <li><a href="rubik.html" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">5. จับเวลาและฝึกแก้รูบิค 3x3 (rubik.html)</a> — นาฬิกาจับเวลา WCA + ตัวจำลองรูบิค 3 มิติ 6 ด้าน + สูตร CFOP</li>
@@ -1377,7 +1376,6 @@ void loop() {
                 { file: 'southern-food.html', label: 'สุ่มร้านอาหารเมืองคอน' },
                 { file: 'weather.html', label: 'เรดาร์สภาพอากาศ' },
                 { file: 'rubik.html', label: 'รูบิค 3x3 & สูตร CFOP' },
-                { file: 'wheel.html', label: 'วงล้อผลงาน 3D' },
                 { file: 'ai-tools.html', label: 'คลัง 130 เว็บ AI' }
             ];
 

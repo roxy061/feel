@@ -20,7 +20,7 @@
     var ALT_THEME_KEY_2 = 'theme';
 
     var CATEGORIES = [
-        { id: 'all', label: 'ทั้งหมด (22)', icon: 'fa-grip' },
+        { id: 'all', label: 'ทั้งหมด (21)', icon: 'fa-grip' },
         { id: 'ai-docs', label: 'AI & เอกสาร', icon: 'fa-wand-magic-sparkles' },
         { id: 'media-vault', label: 'สื่อ รูปภาพ & เซฟ', icon: 'fa-photo-film' },
         { id: 'dev-hw', label: 'Dev & อุปกรณ์', icon: 'fa-code' },
@@ -28,7 +28,6 @@
     ];
 
     var APPS = [
-        { file: 'wheel.html', title: 'นิทรรศการผลงาน 3 มิติ', sub: 'วงล้อชม 6 ผลงานเด่น เกียรติบัตร & ฝึกงาน', badge: '3D', cat: 'nakhon-utils', icon: 'fa-dharmachakra', color: '#d97706', bg: 'rgba(217,119,6,0.12)', kw: 'wheel spin 3d portfolio showcase วงล้อ ผลงาน เกียรติบัตร ฝึกงาน' },
         { file: 'southern-food.html', title: 'หรอยเมืองคอน! 48 ร้านเด็ด', sub: 'สุ่ม 48 ร้านอร่อย อ.เมืองนครศรีฯ + แพลน 1 วัน', badge: '48 ร้าน', cat: 'nakhon-utils', icon: 'fa-utensils', color: '#d97706', bg: 'rgba(217,119,6,0.12)', kw: 'food southern nakhon อาหาร นครศรีธรรมราช สุ่มร้าน กินไรดี แผนที่' },
         { file: 'weather.html', title: 'เรดาร์อากาศ & พายุภาคใต้', sub: 'พยากรณ์ 24 ชม./7 วัน 6 พื้นที่ + แผนที่ Windy', badge: 'Radar', cat: 'nakhon-utils', icon: 'fa-cloud-sun-rain', color: '#d97706', bg: 'rgba(217,119,6,0.12)', kw: 'weather rain radar windy อากาศ ฝน ตก พายุ ภาคใต้ นครศรี' },
         { file: 'rubik.html', title: 'จับเวลา & ฝึกแก้รูบิค 3x3', sub: 'WCA Scramble 20 จังหวะ จำลอง 6 ด้าน & CFOP', badge: 'WCA', cat: 'nakhon-utils', icon: 'fa-cube', color: '#d97706', bg: 'rgba(217,119,6,0.12)', kw: 'rubik cube wca cfop timer 3d รูบิค จับเวลา' },

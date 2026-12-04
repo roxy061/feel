@@ -327,9 +327,11 @@
 
         const SESSION_KEY = 'feel_admin_pw';
         const DATA_URL = 'data/portfolio_data.json';
+        const STATIC_PW_HASH = 'cafc932534af1eb501cecc4461112ab695738b34a22db43ea7a11e77c9fbbc42';
         const $ = (id) => document.getElementById(id);
 
         let password = '';
+        let staticMode = false;
         let data = null;
         let dirty = false;
         let editingId = null;      // id of project being edited (null = new)
@@ -363,7 +365,11 @@
             });
             let body = null;
             try { body = await res.json(); } catch (e) { /* not JSON (e.g. static host) */ }
-            if (!body) throw new Error('เซิร์ฟเวอร์ไม่รองรับการบันทึก (ต้องเปิดผ่าน XAMPP / PHP)');
+            if (!body) {
+                const err = new Error('เซิร์ฟเวอร์ไม่รองรับการบันทึก (ต้องเปิดผ่าน XAMPP / PHP)');
+                err.isStaticHost = true;
+                throw err;
+            }
             if (!res.ok || !body.success) {
                 const err = new Error(body.message || ('HTTP ' + res.status));
                 err.status = res.status;
@@ -372,10 +378,25 @@
             return body;
         }
 
+        async function sha256Hex(str) {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+            return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
         // ---------- auth ----------
         async function login(pw) {
             password = pw;
-            await api('save_data.php?action=verify', { method: 'POST' });
+            try {
+                await api('save_data.php?action=verify', { method: 'POST' });
+                staticMode = false;
+            } catch (err) {
+                if (!err.isStaticHost) throw err;
+                const hash = await sha256Hex(pw);
+                if (hash !== STATIC_PW_HASH) {
+                    throw new Error('รหัสผ่านแอดมินไม่ถูกต้อง');
+                }
+                staticMode = true;
+            }
             sessionStorage.setItem(SESSION_KEY, pw);
         }
 
@@ -407,7 +428,17 @@
         async function loadData() {
             const res = await fetch(DATA_URL + '?v=' + Date.now(), { cache: 'no-store' });
             if (!res.ok) throw new Error('โหลดไฟล์ข้อมูลไม่สำเร็จ (' + res.status + ')');
-            data = await res.json();
+            let loaded = await res.json();
+            try {
+                const cachedRaw = localStorage.getItem('feel_portfolio_data_v6');
+                if (cachedRaw) {
+                    const cached = JSON.parse(cachedRaw);
+                    if (cached && typeof cached === 'object' && (cached._updatedAt || 0) > (loaded._updatedAt || 0)) {
+                        loaded = cached;
+                    }
+                }
+            } catch (e) {}
+            data = loaded;
             data.projects = Array.isArray(data.projects) ? data.projects : [];
             data.about = data.about || {};
             data.experience = data.experience || {};
@@ -421,28 +452,41 @@
             $('login-view').classList.add('hidden');
             $('app-view').classList.remove('hidden');
             renderAll();
+            if (staticMode) {
+                toast('โหมด Vercel: ข้อมูลจะบันทึกในเบราว์เซอร์นี้ (กดปุ่ม JSON เพื่อดาวน์โหลดอัปเดตถาวร)', 'info');
+            }
         }
 
         async function save() {
             collectAbout();
+            data._updatedAt = Date.now();
             const btn = $('save-btn');
             btn.disabled = true;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังบันทึก';
             try {
-                await api('save_data.php', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data)
-                });
-                // keep the public page cache in sync for this browser
                 try {
                     localStorage.setItem('feel_portfolio_data_v6', JSON.stringify(data));
                     localStorage.setItem('feel_portfolio_projects_v6', JSON.stringify(data.projects));
                 } catch (e) {}
-                setDirty(false);
-                toast('บันทึกข้อมูลเรียบร้อยแล้ว', 'success');
+
+                if (staticMode) {
+                    setDirty(false);
+                    toast('บันทึกข้อมูลเรียบร้อย (โหมดเบราว์เซอร์บน Vercel)', 'success');
+                } else {
+                    await api('save_data.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    setDirty(false);
+                    toast('บันทึกข้อมูลลงเซิร์ฟเวอร์เรียบร้อยแล้ว', 'success');
+                }
             } catch (err) {
-                if (err.status === 401) {
+                if (err.isStaticHost) {
+                    staticMode = true;
+                    setDirty(false);
+                    toast('บันทึกข้อมูลในเบราว์เซอร์เรียบร้อย (Vercel ไม่รองรับ PHP)', 'success');
+                } else if (err.status === 401) {
                     toast('เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่', 'error');
                 } else {
                     toast(err.message, 'error');
@@ -660,6 +704,17 @@
         });
 
         async function uploadFile(file) {
+            if (staticMode) {
+                if (file.type.startsWith('image/') && file.size <= 2 * 1024 * 1024) {
+                    return await new Promise((resolve, reject) => {
+                        const r = new FileReader();
+                        r.onload = () => resolve(r.result);
+                        r.onerror = () => reject(new Error('อ่านไฟล์รูปไม่สำเร็จ'));
+                        r.readAsDataURL(file);
+                    });
+                }
+                throw new Error('บน Vercel กรุณาวางลิงก์รูป/PDF (หรืออัปโหลดรูปไม่เกิน 2MB)');
+            }
             const fd = new FormData();
             fd.append('file', file);
             const body = await api('upload_file.php', { method: 'POST', body: fd });

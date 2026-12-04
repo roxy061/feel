@@ -1,0 +1,3291 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Diagram Studio — วาดผังเครือข่าย &amp; Topology 11×8.5 in | นายภคพล สมัยแก้ว</title>
+    <meta name="description" content="สตูดิโอวาดผังเครือข่าย Network Diagram &amp; Topology ออนไลน์ 100% ในเบราว์เซอร์ (มาตรฐาน 11×8.5 in / A4): ลากวาง Router, Switch, Firewall, Server, Cloud, ESP32 IoT, โซน VLAN/DMZ, ลิงก์อัจฉริยะ ส่งออก PNG/SVG/PDF ทันที">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        google: {
+                            blue: '#1a73e8',
+                            'blue-light': '#e8f0fe',
+                            red: '#d93025',
+                            yellow: '#f9ab00',
+                            green: '#1e8e3e',
+                            bg: '#f8fafd',
+                            surface: '#ffffff',
+                            subtle: '#f1f3f4',
+                            border: '#dadce0',
+                            text: '#202124',
+                            'text-body': '#3c4043',
+                            'text-muted': '#5f6368',
+                            'dark-bg': '#1e1f20',
+                            'dark-surface': '#282a2d',
+                            'dark-subtle': '#35373a',
+                            'dark-border': '#444746',
+                            'dark-text': '#e3e3e3',
+                            'dark-text-body': '#c4c7c5',
+                            'dark-text-muted': '#8e918f'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Sarabun', 'Kanit', 'Inter', 'sans-serif'],
+                        heading: ['Kanit', 'Sarabun', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Consolas', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Sarabun', 'Kanit', 'Inter', sans-serif;
+            background-color: #f1f4f9;
+            color: #202124;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .dark body {
+            background-color: #161718;
+            color: #e3e3e3;
+        }
+        .g-navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #dadce0;
+        }
+        .dark .g-navbar {
+            background-color: rgba(30, 31, 32, 0.95);
+            border-bottom-color: #444746;
+        }
+        .studio-panel {
+            background-color: #ffffff;
+            border-color: #dadce0;
+        }
+        .dark .studio-panel {
+            background-color: #232528;
+            border-color: #3c4043;
+        }
+        .canvas-well {
+            background-color: #e4e9f2;
+            background-image: radial-gradient(rgba(100, 116, 139, 0.22) 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+        .dark .canvas-well {
+            background-color: #131517;
+            background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+        #canvas-paper-wrap {
+            box-shadow: 0 18px 46px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.08);
+            border-radius: 3px;
+        }
+        .dark #canvas-paper-wrap {
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+        }
+        .stencil-item {
+            user-select: none;
+            -webkit-user-select: none;
+            transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+        }
+        .stencil-item:hover {
+            transform: translateY(-1px);
+            border-color: #1a73e8;
+            box-shadow: 0 3px 10px rgba(26, 115, 232, 0.12);
+        }
+        .tool-pill.is-active {
+            background-color: #1a73e8;
+            color: #ffffff;
+            border-color: #1a73e8;
+            box-shadow: 0 2px 6px rgba(26, 115, 232, 0.28);
+        }
+        .svg-node {
+            cursor: move;
+        }
+        .svg-node-connect {
+            cursor: crosshair;
+        }
+        .svg-link-hit {
+            cursor: pointer;
+        }
+        .port-dot {
+            cursor: crosshair;
+            transition: transform 0.12s ease, fill 0.12s ease;
+        }
+        .port-dot:hover {
+            fill: #1a73e8;
+        }
+        .resize-handle {
+            cursor: nwse-resize;
+        }
+        .resize-handle[data-handle="ne"], .resize-handle[data-handle="sw"] { cursor: nesw-resize; }
+        .resize-handle[data-handle="n"], .resize-handle[data-handle="s"] { cursor: ns-resize; }
+        .resize-handle[data-handle="e"], .resize-handle[data-handle="w"] { cursor: ew-resize; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+        /* Print Layout */
+        #print-container { display: none; }
+        @media print {
+            body > *:not(#print-container) { display: none !important; }
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                width: 100% !important;
+                height: 100% !important;
+            }
+            #print-container {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                width: 100vw;
+                height: 100vh;
+                margin: 0;
+                padding: 0;
+            }
+            #print-container svg {
+                width: 100% !important;
+                height: 100% !important;
+                max-width: 100vw !important;
+                max-height: 100vh !important;
+                display: block;
+            }
+        }
+    </style>
+    <style id="dynamic-print-page">@page { size: 11in 8.5in; margin: 0; }</style>
+    <link rel="stylesheet" href="assets/feel-shell.css">
+    <script src="assets/feel-shell.js"></script>
+</head>
+<body class="h-screen overflow-hidden flex flex-col antialiased selection:bg-google-blue selection:text-white">
+
+    <!-- Google 4-Color Accent Bar -->
+    <div class="fixed top-0 left-0 right-0 h-[3px] z-50 flex pointer-events-none no-print">
+        <div class="h-full flex-1 bg-google-blue"></div>
+        <div class="h-full flex-1 bg-google-red"></div>
+        <div class="h-full flex-1 bg-google-yellow"></div>
+        <div class="h-full flex-1 bg-google-green"></div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-10 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 w-[92vw] max-w-md pointer-events-none no-print"></div>
+
+    <!-- ========================================== -->
+    <!-- UNIFIED SINGLE-ROW NAVIGATION HEADER       -->
+    <!-- ========================================== -->
+    <header class="feel-header-refined h-14 g-navbar shrink-0 z-40 px-3 sm:px-5 flex items-center justify-between gap-2 no-print">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <a href="index.html" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-full bg-white dark:bg-google-dark-surface hover:bg-google-subtle dark:hover:bg-google-dark-subtle border border-google-border dark:border-google-dark-border text-xs sm:text-sm font-semibold text-google-text dark:text-google-dark-text shadow-xs transition-all shrink-0 whitespace-nowrap" title="กลับสู่หน้าหลัก Portfolio">
+                <i class="fa-solid fa-arrow-left text-google-blue dark:text-sky-400"></i>
+                <span class="hidden sm:inline">หน้าหลัก</span>
+            </a>
+
+            <div class="flex items-center gap-2 sm:border-l border-google-border dark:border-google-dark-border sm:pl-3 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600 text-white flex items-center justify-center text-sm shadow-xs shrink-0">
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+                <div class="min-w-0 flex items-center gap-2">
+                    <h1 class="text-sm sm:text-base font-bold text-google-text dark:text-google-dark-text font-heading leading-tight truncate">
+                        Network Diagram Studio
+                    </h1>
+                    <input type="text" id="doc-title-input" value="Enterprise Campus VLAN &amp; DMZ" aria-label="ชื่อไฟล์ผังเครือข่าย" class="hidden md:block w-52 lg:w-64 px-2.5 py-1 rounded-lg bg-google-subtle/80 dark:bg-google-dark-subtle/80 border border-transparent focus:border-google-blue focus:bg-white dark:focus:bg-google-dark-surface text-xs font-medium text-google-text dark:text-google-dark-text focus:outline-none truncate transition">
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="openTemplatesModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-full bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 text-xs font-bold transition cursor-pointer whitespace-nowrap">
+                <i class="fa-solid fa-layer-group"></i>
+                <span class="hidden sm:inline">เทมเพลต (5)</span>
+            </button>
+
+            <div class="relative" id="export-dropdown-wrap">
+                <button type="button" onclick="toggleExportMenu()" aria-expanded="false" id="export-menu-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-google-blue hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition cursor-pointer whitespace-nowrap">
+                    <i class="fa-solid fa-download"></i>
+                    <span>ส่งออก</span>
+                    <i class="fa-solid fa-chevron-down text-[10px] opacity-80"></i>
+                </button>
+                <div id="export-menu" class="hidden absolute right-0 mt-2 w-60 rounded-2xl studio-panel border shadow-xl p-1.5 z-50 text-xs">
+                    <button type="button" onclick="exportPng(2); closeExportMenu();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-google-subtle dark:hover:bg-google-dark-subtle text-left transition cursor-pointer">
+                        <i class="fa-solid fa-file-image text-emerald-500 w-4"></i>
+                        <div>
+                            <div class="font-bold">ส่งออกภาพ PNG (2× คมชัด)</div>
+                            <div class="text-[11px] opacity-70" id="export-png-dim">2112 × 1632 px</div>
+                        </div>
+                    </button>
+                    <button type="button" onclick="exportPng(3); closeExportMenu();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-google-subtle dark:hover:bg-google-dark-subtle text-left transition cursor-pointer">
+                        <i class="fa-solid fa-wand-magic-sparkles text-sky-500 w-4"></i>
+                        <div>
+                            <div class="font-bold">ส่งออกภาพ PNG (3× พิมพ์ใหญ่)</div>
+                            <div class="text-[11px] opacity-70">ความละเอียดสูงพิเศษ</div>
+                        </div>
+                    </button>
+                    <button type="button" onclick="exportSvg(); closeExportMenu();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-google-subtle dark:hover:bg-google-dark-subtle text-left transition cursor-pointer">
+                        <i class="fa-solid fa-bezier-curve text-indigo-500 w-4"></i>
+                        <div>
+                            <div class="font-bold">ส่งออกเวกเตอร์ SVG</div>
+                            <div class="text-[11px] opacity-70">ขยายไม่แตก แก้ใน Illustrator/Figma ได้</div>
+                        </div>
+                    </button>
+                    <button type="button" onclick="printPdf(); closeExportMenu();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-google-subtle dark:hover:bg-google-dark-subtle text-left transition cursor-pointer">
+                        <i class="fa-solid fa-print text-rose-500 w-4"></i>
+                        <div>
+                            <div class="font-bold">พิมพ์ / บันทึก PDF</div>
+                            <div class="text-[11px] opacity-70" id="export-pdf-dim">พอดีหน้า 11 × 8.5 in</div>
+                        </div>
+                    </button>
+                    <div class="my-1 border-t border-google-border dark:border-google-dark-border"></div>
+                    <button type="button" onclick="exportJson(); closeExportMenu();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-google-subtle dark:hover:bg-google-dark-subtle text-left transition cursor-pointer">
+                        <i class="fa-solid fa-file-code text-amber-500 w-4"></i>
+                        <div>
+                            <div class="font-bold">บันทึกโปรเจกต์ (.json)</div>
+                            <div class="text-[11px] opacity-70">เก็บไฟล์ไว้เปิดแก้ไขต่อทีหลัง</div>
+                        </div>
+                    </button>
+                    <button type="button" onclick="document.getElementById('import-json-input').click(); closeExportMenu();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-google-subtle dark:hover:bg-google-dark-subtle text-left transition cursor-pointer">
+                        <i class="fa-solid fa-folder-open text-google-blue w-4"></i>
+                        <div>
+                            <div class="font-bold">เปิดไฟล์โปรเจกต์ (.json)</div>
+                            <div class="text-[11px] opacity-70">โหลดผังเดิมกลับมาแก้ไข</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" onchange="importJsonFile(event)">
+
+            <button type="button" id="app-switcher-btn" onclick="toggleSubAppSwitcher()" aria-expanded="false" aria-controls="feel-app-hub" class="feel-hub-trigger bg-white dark:bg-google-dark-surface hover:bg-slate-100 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-slate-200 shadow-xs" title="เปิดศูนย์รวมเว็บแอป 24 ระบบ (Ctrl+K)">
+                <i class="fa-solid fa-grip text-google-blue dark:text-sky-400"></i>
+                <span class="hidden lg:inline">สลับแอป</span>
+            </button>
+            <button type="button" class="feel-icon-btn w-9 h-9 bg-white dark:bg-google-dark-surface hover:bg-slate-100 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-slate-300 shadow-xs" title="วิธีใช้งาน Network Diagram Studio" aria-label="วิธีใช้งาน Network Diagram Studio" data-feel-info-title="Network Diagram Studio (11×8.5 in / A4)" data-feel-info="ลากอุปกรณ์เครือข่าย (Router, Switch, Firewall, Server, Cloud, CCTV, ESP32, VLAN Zone) จากแถบซ้ายมาวางบนกระดาษ หรือคลิกเพื่อเพิ่มทันที|ลากจากจุดเชื่อมต่อ (Port สีฟ้า 4 ด้าน) ไปยังอุปกรณ์ปลายทางเพื่อลากเส้นเชื่อม หรือใช้เครื่องมือลิงก์ (C) |ดับเบิลคลิกที่อุปกรณ์หรือเส้นลิงก์เพื่อแก้ชื่อ/IP ทันที รองรับส่งออก PNG (2×/3×), SVG เวกเตอร์, พิมพ์ PDF พอดีหน้า 11×8.5 นิ้ว และบันทึกเป็น .JSON">
+                <i class="fa-solid fa-circle-info text-sm"></i>
+            </button>
+            <button type="button" onclick="toggleTheme()" class="feel-icon-btn w-9 h-9 rounded-full bg-white dark:bg-google-dark-surface border border-google-border dark:border-google-dark-border text-google-text-body dark:text-google-dark-text flex items-center justify-center hover:bg-google-subtle dark:hover:bg-google-dark-subtle transition shadow-xs cursor-pointer" title="สลับโหมดสว่าง / โหมดมืด">
+                <i id="theme-icon" class="fa-solid fa-moon text-xs"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- STUDIO RIBBON TOOLBAR                      -->
+    <!-- ========================================== -->
+    <div class="studio-panel border-b px-2.5 sm:px-4 py-1.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar shrink-0 z-30 no-print">
+        <div class="flex items-center gap-1.5 shrink-0">
+            <!-- Mobile Panel Toggles -->
+            <button type="button" onclick="toggleMobileDrawer('left')" class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-google-border dark:border-google-dark-border text-xs font-bold hover:bg-google-subtle dark:hover:bg-google-dark-subtle cursor-pointer">
+                <i class="fa-solid fa-shapes text-sky-500"></i>
+                <span>สัญลักษณ์</span>
+            </button>
+
+            <!-- Tool Modes -->
+            <div class="inline-flex items-center p-0.5 rounded-xl bg-google-subtle dark:bg-google-dark-subtle border border-google-border/70 dark:border-google-dark-border">
+                <button type="button" id="tool-select" onclick="setTool('select')" class="tool-pill is-active px-2.5 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition" title="เลือก & ย้าย (V)">
+                    <i class="fa-solid fa-arrow-pointer"></i>
+                    <span class="hidden sm:inline">เลือก</span>
+                </button>
+                <button type="button" id="tool-connect" onclick="setTool('connect')" class="tool-pill px-2.5 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition" title="ลากเส้นเชื่อมอุปกรณ์ (C)">
+                    <i class="fa-solid fa-bezier-curve"></i>
+                    <span class="hidden sm:inline">เชื่อมสาย</span>
+                </button>
+                <button type="button" id="tool-pan" onclick="setTool('pan')" class="tool-pill px-2.5 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition" title="เลื่อนมุมมอง (H หรือ กด Space ค้าง)">
+                    <i class="fa-solid fa-hand"></i>
+                    <span class="hidden sm:inline">เลื่อนหน้า</span>
+                </button>
+            </div>
+
+            <div class="h-5 w-px bg-google-border dark:bg-google-dark-border mx-0.5"></div>
+
+            <!-- Undo / Redo -->
+            <button type="button" id="btn-undo" onclick="undo()" class="w-8 h-8 rounded-lg hover:bg-google-subtle dark:hover:bg-google-dark-subtle flex items-center justify-center text-xs disabled:opacity-35 cursor-pointer transition" title="ย้อนกลับ (Ctrl+Z)">
+                <i class="fa-solid fa-rotate-left"></i>
+            </button>
+            <button type="button" id="btn-redo" onclick="redo()" class="w-8 h-8 rounded-lg hover:bg-google-subtle dark:hover:bg-google-dark-subtle flex items-center justify-center text-xs disabled:opacity-35 cursor-pointer transition" title="ทำซ้ำ (Ctrl+Y)">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+
+            <div class="h-5 w-px bg-google-border dark:bg-google-dark-border mx-0.5"></div>
+
+            <!-- Selection Quick Actions -->
+            <button type="button" onclick="duplicateSelected()" class="px-2 py-1.5 rounded-lg hover:bg-google-subtle dark:hover:bg-google-dark-subtle text-xs font-medium inline-flex items-center gap-1 cursor-pointer transition" title="ทำซ้ำรายการที่เลือก (Ctrl+D)">
+                <i class="fa-regular fa-clone text-sky-500"></i>
+                <span class="hidden xl:inline">ทำซ้ำ</span>
+            </button>
+            <button type="button" onclick="deleteSelected()" class="px-2 py-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 text-rose-600 dark:text-rose-400 text-xs font-medium inline-flex items-center gap-1 cursor-pointer transition" title="ลบรายการที่เลือก (Delete)">
+                <i class="fa-solid fa-trash-can"></i>
+                <span class="hidden xl:inline">ลบ</span>
+            </button>
+
+            <div class="h-5 w-px bg-google-border dark:bg-google-dark-border mx-0.5 hidden sm:block"></div>
+
+            <!-- Grid / Snap / Animate Toggles -->
+            <button type="button" id="btn-snap" onclick="toggleGridSnap()" class="px-2.5 py-1 rounded-lg border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition" title="ดูดเข้าเส้นตารางอัตโนมัติ">
+                <i class="fa-solid fa-magnet"></i>
+                <span class="hidden md:inline">Snap</span>
+            </button>
+            <button type="button" id="btn-grid" onclick="toggleShowGrid()" class="px-2.5 py-1 rounded-lg border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition" title="แสดง/ซ่อนตารางกระดาษ">
+                <i class="fa-solid fa-border-all"></i>
+                <span class="hidden md:inline">Grid</span>
+            </button>
+            <button type="button" id="btn-packet-flow" onclick="toggleAllTrafficAnim()" class="px-2.5 py-1 rounded-lg border border-google-border dark:border-google-dark-border text-xs font-semibold inline-flex items-center gap-1 hover:bg-google-subtle dark:hover:bg-google-dark-subtle cursor-pointer transition" title="เปิด/ปิดแอนิเมชันการไหลของ Packet">
+                <i class="fa-solid fa-wave-square text-emerald-500"></i>
+                <span class="hidden lg:inline">Packet Flow</span>
+            </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+            <!-- Auto-layout & Clear -->
+            <button type="button" onclick="centerDiagramOnPage()" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-google-border dark:border-google-dark-border hover:bg-google-subtle dark:hover:bg-google-dark-subtle text-xs font-medium cursor-pointer transition" title="จัดกึ่งกลางผังทั้งหมดบนหน้ากระดาษ">
+                <i class="fa-solid fa-crosshairs text-indigo-500"></i>
+                <span>จัดกึ่งกลาง</span>
+            </button>
+            <button type="button" onclick="confirmBlankCanvas()" class="px-2.5 py-1 rounded-lg border border-google-border dark:border-google-dark-border hover:bg-google-subtle dark:hover:bg-google-dark-subtle text-xs font-medium inline-flex items-center gap-1 cursor-pointer transition" title="เริ่มหน้ากระดาษเปล่าใหม่">
+                <i class="fa-regular fa-file"></i>
+                <span class="hidden sm:inline">หน้าว่าง</span>
+            </button>
+
+            <div class="h-5 w-px bg-google-border dark:bg-google-dark-border mx-0.5"></div>
+
+            <!-- Zoom Controls -->
+            <div class="inline-flex items-center rounded-lg border border-google-border dark:border-google-dark-border bg-white dark:bg-google-dark-surface text-xs">
+                <button type="button" onclick="zoomBy(-0.1)" class="w-7 h-7 flex items-center justify-center hover:bg-google-subtle dark:hover:bg-google-dark-subtle rounded-l-lg cursor-pointer" title="ซูมออก">
+                    <i class="fa-solid fa-minus text-[10px]"></i>
+                </button>
+                <button type="button" onclick="fitPage()" id="zoom-label" class="px-2 h-7 font-mono font-semibold hover:bg-google-subtle dark:hover:bg-google-dark-subtle cursor-pointer min-w-[52px]" title="คลิกเพื่อปรับพอดีหน้าจอ">100%</button>
+                <button type="button" onclick="zoomBy(0.1)" class="w-7 h-7 flex items-center justify-center hover:bg-google-subtle dark:hover:bg-google-dark-subtle rounded-r-lg cursor-pointer" title="ซูมเข้า">
+                    <i class="fa-solid fa-plus text-[10px]"></i>
+                </button>
+            </div>
+
+            <button type="button" onclick="toggleMobileDrawer('right')" class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-google-border dark:border-google-dark-border text-xs font-bold hover:bg-google-subtle dark:hover:bg-google-dark-subtle cursor-pointer">
+                <i class="fa-solid fa-sliders text-indigo-500"></i>
+                <span>ตั้งค่า</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MAIN 3-PANE DIAGRAM WORKSPACE              -->
+    <!-- ========================================== -->
+    <main class="flex-1 min-h-0 flex relative overflow-hidden no-print">
+
+        <!-- Mobile Drawer Backdrop -->
+        <div id="drawer-backdrop" onclick="closeMobileDrawers()" class="hidden fixed inset-0 bg-black/40 z-30 lg:hidden"></div>
+
+        <!-- LEFT SIDEBAR: STENCILS & SHAPES PALETTE -->
+        <aside id="left-sidebar" class="studio-panel border-r w-64 xl:w-72 shrink-0 flex flex-col fixed lg:static inset-y-0 left-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 min-h-0">
+            <div class="p-3 border-b border-google-border dark:border-google-dark-border space-y-2 shrink-0">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-heading font-bold uppercase tracking-wider text-google-text-muted dark:text-google-dark-text-muted">คลังสัญลักษณ์เครือข่าย</span>
+                    <button type="button" onclick="closeMobileDrawers()" class="lg:hidden w-7 h-7 rounded-lg hover:bg-google-subtle dark:hover:bg-google-dark-subtle flex items-center justify-center text-xs cursor-pointer" aria-label="ปิดแถบสัญลักษณ์">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[11px] text-google-text-muted"></i>
+                    <input type="search" id="stencil-search" oninput="renderStencilPalette()" placeholder="ค้นหา Router, Switch, ESP32..." class="w-full h-8 pl-8 pr-3 rounded-lg bg-google-subtle dark:bg-google-dark-subtle border border-transparent focus:border-google-blue focus:bg-white dark:focus:bg-google-dark-surface text-xs focus:outline-none">
+                </div>
+                <p class="text-[11px] text-google-text-muted dark:text-google-dark-text-muted leading-snug">
+                    ลากลงกระดาษ หรือ <strong>คลิก</strong> เพื่อวางทันที
+                </p>
+            </div>
+
+            <div id="stencil-palette-list" class="flex-1 overflow-y-auto p-3 space-y-4">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </aside>
+
+        <!-- CENTER: RULERS + CANVAS VIEWPORT -->
+        <section class="flex-1 min-w-0 min-h-0 flex flex-col relative overflow-hidden">
+            <!-- Rulers & Canvas Grid Wrapper -->
+            <div class="flex-1 min-h-0 relative flex flex-col overflow-hidden">
+                <!-- Top Horizontal Ruler Row -->
+                <div id="top-ruler-row" class="h-5 studio-panel border-b flex shrink-0 overflow-hidden select-none">
+                    <div class="w-5 h-5 border-r border-google-border dark:border-google-dark-border shrink-0 flex items-center justify-center text-[9px] font-mono font-bold text-google-text-muted">in</div>
+                    <svg id="ruler-top-svg" class="flex-1 h-5 block"></svg>
+                </div>
+
+                <div class="flex-1 min-h-0 flex relative overflow-hidden">
+                    <!-- Left Vertical Ruler -->
+                    <div id="left-ruler-col" class="w-5 studio-panel border-r shrink-0 overflow-hidden select-none">
+                        <svg id="ruler-left-svg" class="w-5 h-full block"></svg>
+                    </div>
+
+                    <!-- Interactive Canvas Viewport -->
+                    <div id="canvas-viewport" class="flex-1 min-w-0 min-h-0 relative overflow-hidden canvas-well" tabindex="0">
+                        <!-- Scaled/Translated Paper Stage -->
+                        <div id="canvas-stage" class="absolute top-0 left-0 will-change-transform" style="transform-origin: 0 0;">
+                            <div id="canvas-paper-wrap" class="relative">
+                                <svg id="diagram-svg" xmlns="http://www.w3.org/2000/svg" width="1056" height="816" viewBox="0 0 1056 816" class="block select-none">
+                                    <defs id="diagram-defs"></defs>
+                                    <rect id="paper-bg" x="0" y="0" width="1056" height="816" fill="#ffffff" />
+                                    <rect id="grid-overlay" x="0" y="0" width="1056" height="816" fill="url(#grid-pattern)" pointer-events="none" />
+                                    <rect id="page-margin-guide" x="24" y="24" width="1008" height="768" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1" stroke-dasharray="6 4" pointer-events="none" />
+                                    <g id="layer-zones"></g>
+                                    <g id="layer-links"></g>
+                                    <g id="layer-nodes"></g>
+                                    <g id="layer-ui"></g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Inline Quick-Edit Floating Popover -->
+                        <div id="inline-edit-box" class="hidden absolute z-30 bg-white dark:bg-google-dark-surface border-2 border-google-blue rounded-xl shadow-xl p-2 flex items-center gap-1.5">
+                            <input type="text" id="inline-edit-input" class="px-2 py-1 rounded-lg bg-google-subtle dark:bg-google-dark-subtle text-xs font-bold text-google-text dark:text-google-dark-text focus:outline-none w-48">
+                            <button type="button" onclick="commitInlineEdit()" class="px-2.5 py-1 rounded-lg bg-google-blue text-white text-xs font-bold cursor-pointer">ตกลง</button>
+                        </div>
+
+                        <!-- Connect Mode Hint Banner -->
+                        <div id="connect-mode-banner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-google-blue text-white text-xs font-semibold shadow-lg flex items-center gap-2 pointer-events-none">
+                            <i class="fa-solid fa-circle-nodes animate-pulse"></i>
+                            <span id="connect-mode-text">โหมดเชื่อมสาย: คลิกอุปกรณ์ต้นทาง แล้วคลิกอุปกรณ์ปลายทาง (Esc เพื่อยกเลิก)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Status Bar -->
+            <footer data-feel-keep-footer="1" class="studio-panel border-t h-7 px-3 flex items-center justify-between text-[11px] font-mono text-google-text-muted dark:text-google-dark-text-muted shrink-0 select-none">
+                <div class="flex items-center gap-3 truncate">
+                    <span id="status-page-size">11.0 × 8.5 in (1056×816 px)</span>
+                    <span class="hidden sm:inline" id="status-counts">อุปกรณ์ 0 • เส้นเชื่อม 0</span>
+                    <span class="hidden md:inline" id="status-cursor">X: 0.00" Y: 0.00"</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <span id="status-save" class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+                        <i class="fa-solid fa-circle-check text-[9px]"></i>
+                        <span>บันทึกอัตโนมัติ</span>
+                    </span>
+                    <span class="hidden sm:inline font-sans opacity-75">Space+ลาก = เลื่อน • Del = ลบ • ดับเบิลคลิก = แก้ชื่อ</span>
+                </div>
+            </footer>
+        </section>
+
+        <!-- RIGHT SIDEBAR: PROPERTIES & PAGE INSPECTOR -->
+        <aside id="right-sidebar" class="studio-panel border-l w-72 xl:w-80 shrink-0 flex flex-col fixed lg:static inset-y-0 right-0 z-40 transform translate-x-full lg:translate-x-0 transition-transform duration-200 min-h-0">
+            <div class="p-3 border-b border-google-border dark:border-google-dark-border flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2">
+                    <i id="inspector-icon" class="fa-solid fa-sliders text-google-blue text-xs"></i>
+                    <span id="inspector-title" class="text-xs font-heading font-bold uppercase tracking-wider">ตั้งค่าหน้ากระดาษ &amp; สรุปผัง</span>
+                </div>
+                <button type="button" onclick="closeMobileDrawers()" class="lg:hidden w-7 h-7 rounded-lg hover:bg-google-subtle dark:hover:bg-google-dark-subtle flex items-center justify-center text-xs cursor-pointer" aria-label="ปิดแถบตั้งค่า">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="inspector-body" class="flex-1 overflow-y-auto p-3.5 space-y-4 text-xs">
+                <!-- Populated dynamically based on selection -->
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- TEMPLATES GALLERY MODAL                    -->
+    <!-- ========================================== -->
+    <div id="templates-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-label="เลือกเทมเพลต Network Diagram">
+        <div class="studio-panel border rounded-2xl shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-google-border dark:border-google-dark-border flex items-center justify-between">
+                <div>
+                    <h2 class="text-base sm:text-lg font-heading font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-diagram-project text-google-blue"></i>
+                        <span>เลือกเทมเพลตผังเครือข่ายสำเร็จรูป (11 × 8.5 in)</span>
+                    </h2>
+                    <p class="text-xs text-google-text-muted dark:text-google-dark-text-muted mt-0.5">เลือกเทมเพลตเพื่อเปิดดู แก้ไข IP/VLAN หรือต่อยอดเป็นผังของคุณเองได้ทันที</p>
+                </div>
+                <button type="button" onclick="closeTemplatesModal()" class="w-8 h-8 rounded-full hover:bg-google-subtle dark:hover:bg-google-dark-subtle flex items-center justify-center cursor-pointer" aria-label="ปิดหน้าต่างเทมเพลต">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="templates-grid" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Target Container -->
+    <div id="print-container"></div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        const DPI = 96;
+        const STORAGE_KEY = 'feel_network_diagram_v1';
+
+        const PAGE_PRESETS = [
+            { id: 'letter-land', label: 'Letter แนวนอน (11 × 8.5 in)', wIn: 11, hIn: 8.5 },
+            { id: 'letter-port', label: 'Letter แนวตั้ง (8.5 × 11 in)', wIn: 8.5, hIn: 11 },
+            { id: 'a4-land', label: 'A4 แนวนอน (11.69 × 8.27 in)', wIn: 11.69, hIn: 8.27 },
+            { id: 'a4-port', label: 'A4 แนวตั้ง (8.27 × 11.69 in)', wIn: 8.27, hIn: 11.69 },
+            { id: 'wide-16-9', label: '16:9 Presentation (13.33 × 7.5 in)', wIn: 13.33, hIn: 7.5 }
+        ];
+
+        const PAPER_THEMES = {
+            white: { label: 'กระดาษขาวสะอาด', bg: '#ffffff', grid: 'rgba(148, 163, 184, 0.24)', major: 'rgba(100, 116, 139, 0.34)', text: '#1e293b', sub: '#475569' },
+            blueprint: { label: 'พิมพ์เขียว Blueprint', bg: '#0b2545', grid: 'rgba(96, 165, 250, 0.16)', major: 'rgba(147, 197, 253, 0.30)', text: '#f8fafc', sub: '#bfdbfe' },
+            darkslate: { label: 'Dark Slate Pro', bg: '#181a1f', grid: 'rgba(148, 163, 184, 0.14)', major: 'rgba(148, 163, 184, 0.26)', text: '#f1f5f9', sub: '#94a3b8' }
+        };
+
+        const ACCENT_PALETTE = [
+            { id: 'blue', hex: '#1a73e8', soft: 'rgba(26, 115, 232, 0.10)', name: 'Blue' },
+            { id: 'indigo', hex: '#4f46e5', soft: 'rgba(79, 70, 229, 0.10)', name: 'Indigo' },
+            { id: 'cyan', hex: '#0284c7', soft: 'rgba(2, 132, 199, 0.10)', name: 'Cyan' },
+            { id: 'emerald', hex: '#059669', soft: 'rgba(5, 150, 105, 0.10)', name: 'Emerald' },
+            { id: 'amber', hex: '#d97706', soft: 'rgba(217, 119, 6, 0.10)', name: 'Amber' },
+            { id: 'rose', hex: '#dc2626', soft: 'rgba(220, 38, 38, 0.10)', name: 'Red' },
+            { id: 'violet', hex: '#7c3aed', soft: 'rgba(124, 58, 237, 0.10)', name: 'Violet' },
+            { id: 'slate', hex: '#475569', soft: 'rgba(71, 85, 105, 0.10)', name: 'Slate' }
+        ];
+
+        const STENCIL_CATEGORIES = [
+            {
+                id: 'routing',
+                title: 'Routing & Network Core',
+                items: [
+                    { type: 'router', label: 'Router', defaultName: 'Core-Router', defaultIp: '192.168.1.1/24', color: '#1a73e8', w: 96, h: 92 },
+                    { type: 'switch', label: 'Switch L2', defaultName: 'Access-SW', defaultIp: '192.168.10.2', color: '#0284c7', w: 102, h: 86 },
+                    { type: 'l3switch', label: 'L3 Core Switch', defaultName: 'Core-L3-SW', defaultIp: '10.0.0.1/16', color: '#4f46e5', w: 102, h: 92 },
+                    { type: 'firewall', label: 'Firewall', defaultName: 'Edge-FW', defaultIp: '203.0.113.1', color: '#dc2626', w: 96, h: 92 },
+                    { type: 'loadbalancer', label: 'Load Balancer', defaultName: 'Nginx-LB', defaultIp: '10.0.20.10', color: '#7c3aed', w: 102, h: 90 },
+                    { type: 'ap', label: 'Wi-Fi AP', defaultName: 'UniFi-AP', defaultIp: '192.168.20.10', color: '#059669', w: 96, h: 90 },
+                    { type: 'modem', label: 'Fiber ONT', defaultName: 'ISP-ONT', defaultIp: 'WAN PPPoE', color: '#0891b2', w: 98, h: 86 },
+                    { type: 'vpn', label: 'VPN Gateway', defaultName: 'WireGuard-GW', defaultIp: '10.8.0.1/24', color: '#4338ca', w: 98, h: 90 }
+                ]
+            },
+            {
+                id: 'compute',
+                title: 'Cloud, Servers & Storage',
+                items: [
+                    { type: 'cloud', label: 'Internet / Cloud', defaultName: 'Internet WAN', defaultIp: 'Public IP', color: '#0284c7', w: 126, h: 92 },
+                    { type: 'server', label: 'Web / App Server', defaultName: 'Ubuntu-SRV', defaultIp: '10.0.20.11', color: '#1a73e8', w: 96, h: 96 },
+                    { type: 'database', label: 'Database Server', defaultName: 'PostgreSQL', defaultIp: '10.0.30.20', color: '#059669', w: 94, h: 96 },
+                    { type: 'nas', label: 'NAS / NVR', defaultName: 'Storage-NAS', defaultIp: '192.168.10.50', color: '#d97706', w: 96, h: 92 },
+                    { type: 'rack', label: 'Server Rack', defaultName: 'Rack-42U', defaultIp: 'IDF-01', color: '#475569', w: 92, h: 108 },
+                    { type: 'vm', label: 'Docker / VM', defaultName: 'Container-Host', defaultIp: '172.17.0.1', color: '#0284c7', w: 98, h: 90 }
+                ]
+            },
+            {
+                id: 'endpoints',
+                title: 'Endpoints & IoT Hardware',
+                items: [
+                    { type: 'pc', label: 'Desktop PC', defaultName: 'Admin-PC', defaultIp: '192.168.10.101', color: '#475569', w: 94, h: 90 },
+                    { type: 'laptop', label: 'Laptop', defaultName: 'Engineer-NB', defaultIp: 'DHCP', color: '#334155', w: 96, h: 86 },
+                    { type: 'mobile', label: 'Mobile / QR Scan', defaultName: 'Client-Phone', defaultIp: 'Wi-Fi', color: '#059669', w: 84, h: 90 },
+                    { type: 'cctv', label: 'IP Camera CCTV', defaultName: 'CAM-01', defaultIp: '192.168.30.11', color: '#dc2626', w: 96, h: 88 },
+                    { type: 'iot', label: 'ESP32 / IoT', defaultName: 'ESP32-Node', defaultIp: '192.168.40.25', color: '#d97706', w: 98, h: 92 },
+                    { type: 'phone', label: 'IP Phone / VoIP', defaultName: 'VoIP-101', defaultIp: 'VLAN 50', color: '#4f46e5', w: 92, h: 88 },
+                    { type: 'printer', label: 'Network Printer', defaultName: 'Printer-LAN', defaultIp: '192.168.10.88', color: '#475569', w: 96, h: 88 }
+                ]
+            },
+            {
+                id: 'zones',
+                title: 'Zones, VLAN & Annotations',
+                items: [
+                    { type: 'zone', isZone: true, label: 'VLAN / Subnet Zone', defaultName: 'VLAN 10 — Office LAN', defaultIp: '192.168.10.0/24', color: '#1a73e8', w: 300, h: 200 },
+                    { type: 'dmz', isZone: true, label: 'DMZ / Security Zone', defaultName: 'DMZ Segment', defaultIp: '10.0.20.0/24', color: '#dc2626', w: 260, h: 190 },
+                    { type: 'note', isZone: true, label: 'Legend / Callout', defaultName: 'หมายเหตุระบบเครือข่าย', defaultIp: 'Trunk: 802.1Q | Speed: 1Gbps', color: '#d97706', w: 230, h: 100 },
+                    { type: 'text', label: 'Text Label', defaultName: 'หัวข้อผังเครือข่าย', defaultIp: '', color: '#1e293b', w: 180, h: 44 }
+                ]
+            }
+        ];
+
+        const STENCIL_MAP = {};
+        STENCIL_CATEGORIES.forEach(cat => cat.items.forEach(it => { STENCIL_MAP[it.type] = it; }));
+
+        let uidCounter = 100;
+        function nextId(prefix) {
+            uidCounter += 1;
+            return `${prefix}_${Date.now().toString(36)}_${uidCounter}`;
+        }
+
+        // ==========================================
+        // APPLICATION STATE
+        // ==========================================
+        const state = {
+            title: 'Enterprise Campus VLAN & DMZ',
+            page: { preset: 'letter-land', wIn: 11, hIn: 8.5, w: 1056, h: 816 },
+            theme: 'white',
+            gridSize: 12,
+            showGrid: true,
+            snapGrid: true,
+            showRulers: true,
+            tool: 'select', // select | connect | pan
+            zoom: 1,
+            panX: 24,
+            panY: 24,
+            nodes: [],
+            links: [],
+            selectedIds: [], // node ids or link ids (we check type)
+            selectedType: null, // 'node' | 'link' | null
+            hoveredNodeId: null,
+            connectFrom: null, // { nodeId, port }
+            packetAnimGlobal: false
+        };
+
+        const history = { undo: [], redo: [] };
+        let interaction = null;
+        let spacePressed = false;
+        let inlineEditTarget = null;
+        let autoSaveTimer = null;
+
+        function cloneDiagramSnapshot() {
+            return JSON.stringify({
+                title: state.title,
+                page: state.page,
+                theme: state.theme,
+                gridSize: state.gridSize,
+                nodes: state.nodes,
+                links: state.links
+            });
+        }
+
+        function pushHistory() {
+            history.undo.push(cloneDiagramSnapshot());
+            if (history.undo.length > 45) history.undo.shift();
+            history.redo = [];
+            updateHistoryButtons();
+        }
+
+        function applySnapshot(jsonStr) {
+            try {
+                const snap = JSON.parse(jsonStr);
+                state.title = snap.title || 'Untitled Network Diagram';
+                if (snap.page) state.page = { ...snap.page };
+                if (snap.theme) state.theme = snap.theme;
+                if (snap.gridSize) state.gridSize = snap.gridSize;
+                state.nodes = Array.isArray(snap.nodes) ? snap.nodes : [];
+                state.links = Array.isArray(snap.links) ? snap.links : [];
+                state.selectedIds = [];
+                state.selectedType = null;
+                document.getElementById('doc-title-input').value = state.title;
+                renderAll();
+                updateInspector();
+                scheduleAutoSave();
+            } catch (_) {}
+        }
+
+        function undo() {
+            if (history.undo.length === 0) return;
+            history.redo.push(cloneDiagramSnapshot());
+            const prev = history.undo.pop();
+            applySnapshot(prev);
+            updateHistoryButtons();
+        }
+
+        function redo() {
+            if (history.redo.length === 0) return;
+            history.undo.push(cloneDiagramSnapshot());
+            const next = history.redo.pop();
+            applySnapshot(next);
+            updateHistoryButtons();
+        }
+
+        function updateHistoryButtons() {
+            const u = document.getElementById('btn-undo');
+            const r = document.getElementById('btn-redo');
+            if (u) u.disabled = history.undo.length === 0;
+            if (r) r.disabled = history.redo.length === 0;
+        }
+
+        function scheduleAutoSave() {
+            const st = document.getElementById('status-save');
+            if (st) st.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-[9px]"></i><span>กำลังบันทึก...</span>';
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(() => {
+                try {
+                    localStorage.setItem(STORAGE_KEY, cloneDiagramSnapshot());
+                    if (st) st.innerHTML = '<i class="fa-solid fa-circle-check text-[9px]"></i><span>บันทึกอัตโนมัติ</span>';
+                } catch (_) {
+                    if (st) st.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-[9px]"></i><span>พื้นที่เต็ม</span>';
+                }
+            }, 350);
+        }
+
+        // ==========================================
+        // TOAST HELPER
+        // ==========================================
+        function showToast(msg, type = 'info') {
+            const wrap = document.getElementById('toast-container');
+            if (!wrap) return;
+            const toast = document.createElement('div');
+            const color = type === 'success' ? 'bg-emerald-600' : type === 'error' ? 'bg-rose-600' : 'bg-[#323232]';
+            toast.className = `${color} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2 transition-all duration-200 pointer-events-auto border border-white/10`;
+            toast.textContent = msg;
+            wrap.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(6px)';
+                setTimeout(() => toast.remove(), 220);
+            }, 2600);
+        }
+
+        // ==========================================
+        // VECTOR HARDWARE ICON DEFINITIONS (PURE SVG)
+        // ==========================================
+        function createSvgEl(tag, attrs = {}) {
+            const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+            for (const [k, v] of Object.entries(attrs)) {
+                if (v !== undefined && v !== null) el.setAttribute(k, String(v));
+            }
+            return el;
+        }
+
+        function buildHardwareVectorIcon(type, color) {
+            const g = createSvgEl('g');
+            // Standard 48x48 view coordinate system centered at (0,0) -> (-24,-24) to (24,24)
+            switch (type) {
+                case 'router': {
+                    g.appendChild(createSvgEl('ellipse', { cx: 0, cy: 5, rx: 22, ry: 13, fill: color, opacity: 0.9 }));
+                    g.appendChild(createSvgEl('rect', { x: -22, y: -5, width: 44, height: 10, fill: color, opacity: 0.9 }));
+                    g.appendChild(createSvgEl('ellipse', { cx: 0, cy: -5, rx: 22, ry: 12, fill: '#ffffff', 'fill-opacity': 0.18, stroke: '#ffffff', 'stroke-width': 1.5 }));
+                    g.appendChild(createSvgEl('ellipse', { cx: 0, cy: -5, rx: 22, ry: 12, fill: color, stroke: '#ffffff', 'stroke-width': 1.4 }));
+                    // 4 inward/outward arrows
+                    g.appendChild(createSvgEl('path', { d: 'M-12 -10 L-4 -6 M-4 -6 L-9 -6 M-4 -6 L-5 -10', stroke: '#ffffff', 'stroke-width': 1.8, 'stroke-linecap': 'round', fill: 'none' }));
+                    g.appendChild(createSvgEl('path', { d: 'M12 -10 L4 -6 M4 -6 L9 -6 M4 -6 L5 -10', stroke: '#ffffff', 'stroke-width': 1.8, 'stroke-linecap': 'round', fill: 'none' }));
+                    g.appendChild(createSvgEl('path', { d: 'M-12 0 L-4 -4 M-12 0 L-7 0 M-12 0 L-11 -4', stroke: '#ffffff', 'stroke-width': 1.8, 'stroke-linecap': 'round', fill: 'none' }));
+                    g.appendChild(createSvgEl('path', { d: 'M12 0 L4 -4 M12 0 L7 0 M12 0 L11 -4', stroke: '#ffffff', 'stroke-width': 1.8, 'stroke-linecap': 'round', fill: 'none' }));
+                    break;
+                }
+                case 'switch':
+                case 'l3switch': {
+                    g.appendChild(createSvgEl('rect', { x: -23, y: -14, width: 46, height: 28, rx: 5, fill: color, stroke: '#ffffff', 'stroke-width': 1.5 }));
+                    if (type === 'l3switch') {
+                        g.appendChild(createSvgEl('circle', { cx: 0, cy: 0, r: 9, fill: '#ffffff', 'fill-opacity': 0.22, stroke: '#ffffff', 'stroke-width': 1.3 }));
+                    }
+                    g.appendChild(createSvgEl('path', { d: 'M-15 -6 H12 M9 -9 L14 -6 L9 -3', stroke: '#ffffff', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }));
+                    g.appendChild(createSvgEl('path', { d: 'M15 6 H-12 M-9 3 L-14 6 L-9 9', stroke: '#ffffff', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }));
+                    g.appendChild(createSvgEl('circle', { cx: -17, cy: 9, r: 1.5, fill: '#4ade80' }));
+                    g.appendChild(createSvgEl('circle', { cx: -13, cy: 9, r: 1.5, fill: '#4ade80' }));
+                    break;
+                }
+                case 'firewall': {
+                    g.appendChild(createSvgEl('rect', { x: -22, y: -15, width: 44, height: 30, rx: 4, fill: color, stroke: '#ffffff', 'stroke-width': 1.5 }));
+                    // Brick mortar lines
+                    g.appendChild(createSvgEl('path', { d: 'M-22 -5 H22 M-22 5 H22 M-7 -15 V-5 M8 -15 V-5 M-14 -5 V5 M0 -5 V5 M14 -5 V5 M-7 5 V15 M8 5 V15', stroke: '#ffffff', 'stroke-opacity': 0.55, 'stroke-width': 1.3 }));
+                    // Flame/shield badge
+                    g.appendChild(createSvgEl('path', { d: 'M0 -11 C4 -6 7 -3 7 2 A7 7 0 1 1 -7 2 C-7 -3 -3 -7 0 -11 Z', fill: '#fbbf24', stroke: '#ffffff', 'stroke-width': 1.2 }));
+                    break;
+                }
+                case 'loadbalancer': {
+                    g.appendChild(createSvgEl('rect', { x: -22, y: -15, width: 44, height: 30, rx: 6, fill: color, stroke: '#ffffff', 'stroke-width': 1.5 }));
+                    g.appendChild(createSvgEl('path', { d: 'M-15 0 H-2 M-2 0 L11 -8 M-2 0 L11 0 M-2 0 L11 8', stroke: '#ffffff', 'stroke-width': 2.1, 'stroke-linecap': 'round', fill: 'none' }));
+                    g.appendChild(createSvgEl('circle', { cx: 13, cy: -8, r: 2.3, fill: '#ffffff' }));
+                    g.appendChild(createSvgEl('circle', { cx: 13, cy: 0, r: 2.3, fill: '#ffffff' }));
+                    g.appendChild(createSvgEl('circle', { cx: 13, cy: 8, r: 2.3, fill: '#ffffff' }));
+                    break;
+                }
+                case 'ap': {
+                    g.appendChild(createSvgEl('rect', { x: -18, y: 2, width: 36, height: 13, rx: 4, fill: color, stroke: '#ffffff', 'stroke-width': 1.4 }));
+                    g.appendChild(createSvgEl('circle', { cx: -10, cy: 8.5, r: 1.8, fill: '#4ade80' }));
+                    g.appendChild(createSvgEl('path', { d: 'M-7 -3 A10 10 0 0 1 7 -3', stroke: color, 'stroke-width': 2.2, 'stroke-linecap': 'round', fill: 'none' }));
+                    g.appendChild(createSvgEl('path', { d: 'M-12 -8 A17 17 0 0 1 12 -8', stroke: color, 'stroke-width': 2.2, 'stroke-linecap': 'round', fill: 'none' }));
+                    g.appendChild(createSvgEl('path', { d: 'M-17 -13 A24 24 0 0 1 17 -13', stroke: color, 'stroke-width': 2.2, 'stroke-linecap': 'round', fill: 'none' }));
+                    break;
+                }
+                case 'modem': {
+                    g.appendChild(createSvgEl('rect', { x: -21, y: -4, width: 42, height: 18, rx: 4, fill: color, stroke: '#ffffff', 'stroke-width': 1.4 }));
+                    g.appendChild(createSvgEl('path', { d: 'M-12 -4 V-17 M12 -4 V-17', stroke: color, 'stroke-width': 2.6, 'stroke-linecap': 'round' }));
+                    g.appendChild(createSvgEl('circle', { cx: -12, cy: 5, r: 2, fill: '#4ade80' }));
+                    g.appendChild(createSvgEl('circle', { cx: -5, cy: 5, r: 2, fill: '#38bdf8' }));
+                    g.appendChild(createSvgEl('circle', { cx: 2, cy: 5, r: 2, fill: '#fbbf24' }));
+                    break;
+                }
+                case 'vpn': {
+                    g.appendChild(createSvgEl('rect', { x: -22, y: -14, width: 44, height: 28, rx: 6, fill: color, stroke: '#ffffff', 'stroke-width': 1.4 }));
+                    g.appendChild(createSvgEl('rect', { x: -8, y: -1, width: 16, height: 11, rx: 2, fill: '#ffffff' }));
+                    g.appendChild(createSvgEl('path', { d: 'M-5 -1 V-5 A5 5 0 0 1 5 -5 V-1', stroke: '#ffffff', 'stroke-width': 2.2, fill: 'none' }));
+                    g.appendChild(createSvgEl('circle', { cx: 0, cy: 4.5, r: 1.8, fill: color }));
+                    break;
+                }
+                case 'cloud': {
+                    g.appendChild(createSvgEl('path', {
+                        d: 'M-18 12 H18 C24 12 28 8 28 3 C28 -2 24 -6 19 -6 C18 -14 11 -19 2 -19 C-6 -19 -13 -14 -15 -7 C-22 -7 -27 -2 -27 4 C-27 9 -23 12 -18 12 Z',
+                        fill: color,
+                        'fill-opacity': 0.16,
+                        stroke: color,
+                        'stroke-width': 2.4
+                    }));
+                    g.appendChild(createSvgEl('path', { d: 'M-8 -2 H8 M-5 4 H5', stroke: color, 'stroke-width': 2, 'stroke-linecap': 'round' }));
+                    break;
+                }
+                case 'server': {
+                    g.appendChild(createSvgEl('rect', { x: -16, y: -21, width: 32, height: 42, rx: 4, fill: color, stroke: '#ffffff', 'stroke-width': 1.4 }));
+                    for (const y of [-14, -2, 10]) {
+                        g.appendChild(createSvgEl('rect', { x: -12, y, width: 24, height: 7, rx: 1.5, fill: '#ffffff', 'fill-opacity': 0.22 }));
+                        g.appendChild(createSvgEl('circle', { cx: -8, cy: y + 3.5, r: 1.5, fill: '#4ade80' }));
+                        g.appendChild(createSvgEl('line', { x1: -2, y1: y + 3.5, x2: 9, y2: y + 3.5, stroke: '#ffffff', 'stroke-width': 1.5, 'stroke-linecap': 'round' }));
+                    }
+                    break;
+                }
+                case 'database': {
+                    g.appendChild(createSvgEl('path', { d: 'M-17 -13 V13 C-17 18 17 18 17 13 V-13 Z', fill: color, stroke: '#ffffff', 'stroke-width': 1.4 }));
+                    g.appendChild(createSvgEl('ellipse', { cx: 0, cy: -13, rx: 17, ry: 6, fill: color, stroke: '#ffffff', 'stroke-width': 1.5 }));
+                    g.appendChild(createSvgEl('path', { d: 'M-17 -4 C-17 1 17 1 17 -4 M-17 5 C-17 10 17 10 17 5', stroke: '#ffffff', 'stroke-opacity': 0.75, 'stroke-width': 1.4, fill: 'none' }));
+                    break;
+                }
+                case 'nas': {
+                    g.appendChild(createSvgEl('rect', { x: -20, y: -16, width: 40, height: 32, rx: 4, fill: color, stroke: '#ffffff', 'stroke-width': 1.4 }));
+                    for (const x of [-14, -4, 6]) {
+                        g.appendChild(createSvgEl('rect', { x, y: -11, width: 8, height: 22, rx: 1.5, fill: '#ffffff', 'fill-opacity': 0.25, stroke: '#ffffff', 'stroke-width': 0.9 }));
+                        g.appendChild(createSvgEl('circle', { cx: x + 4, cy: 7, r: 1.3, fill: '#4ade80' }));
+                    }
+                    break;
+                }
+                case 'rack': {
+                    g.appendChild(createSvgEl('rect', { x: -16, y: -23, width: 32, height: 46, rx: 3, fill: color, stroke: '#ffffff', 'stroke-width': 1.5 }));
+                    g.appendChild(createSvgEl('rect', { x: -12, y: -18, width: 24, height: 36, rx: 1.5, fill: '#0f172a', 'fill-opacity': 0.35 }));
+                    for (let y = -14; y <= 12; y += 7) {
+                        g.appendChild(createSvgEl('rect', { x: -10, y, width: 20, height: 4.5, rx: 1, fill: '#ffffff', 'fill-opacity': 0.4 }));
+                    }
+                    break;
+                }
+                case 'vm': {
+                    g.appendChild(createSvgEl('rect', { x: -20, y: -16, width: 40, height: 32, rx: 5, fill: color, 'fill-opacity': 0.16, stroke: color, 'stroke-width': 2 }));
+                    g.appendChild(createSvgEl('rect', { x: -14, y: -10, width: 12, height: 9, rx: 1.5, fill: color }));
+                    g.appendChild(createSvgEl('rect', { x: 2, y: -10, width: 12, height: 9, rx: 1.5, fill: color }));
+                    g.appendChild(createSvgEl('rect', { x: -14, y: 2, width: 12, height: 9, rx: 1.5, fill: color }));
+                    g.appendChild(createSvgEl('rect', { x: 2, y: 2, width: 12, height: 9, rx: 1.5, fill: color, opacity: 0.6 }));
+                    break;
+                }
+                case 'pc': {
+                    g.appendChild(createSvgEl('rect', { x: -20, y: -17, width: 40, height: 26, rx: 3, fill: color, stroke: '#ffffff', 'stroke-width': 1.4 }));
+                    g.appendChild(createSvgEl('rect', { x: -16, y: -13, width: 32, height: 18, rx: 1.5, fill: '#e0f2fe' }));
+                    g.appendChild(createSvgEl('path', { d: 'M-5 9 H5 L7 16 H-7 Z', fill: color }));
+                    g.appendChild(createSvgEl('rect', { x: -13, y: 16, width: 26, height: 3, rx: 1.5, fill: color }));
+                    break;
+                }
+                case 'laptop': {
+                    g.appendChild(createSvgEl('rect', { x: -18, y: -15, width: 36, height: 22, rx: 2.5, fill: color, stroke: '#ffffff', 'stroke-width': 1.3 }));
+                    g.appendChild(createSvgEl('rect', { x: -14.5, y: -11.5, width: 29, height: 15, rx: 1, fill: '#e0f2fe' }));
+                    g.appendChild(createSvgEl('path', { d: 'M-24 9 H24 L20 15 H-20 Z', fill: color }));
+                    break;
+                }
+                case 'mobile': {
+                    g.appendChild(createSvgEl('rect', { x: -12, y: -20, width: 24, height: 40, rx: 4.5, fill: color, stroke: '#ffffff', 'stroke-width': 1.4 }));
+                    g.appendChild(createSvgEl('rect', { x: -9, y: -14, width: 18, height: 27, rx: 1.5, fill: '#ecfdf5' }));
+                    g.appendChild(createSvgEl('circle', { cx: 0, cy: 16.5, r: 1.6, fill: '#ffffff' }));
+                    break;
+                }
+                case 'cctv': {
+                    g.appendChild(createSvgEl('path', { d: 'M-18 -8 L14 -14 L18 2 L-14 8 Z', fill: color, stroke: '#ffffff', 'stroke-width': 1.3 }));
+                    g.appendChild(createSvgEl('circle', { cx: 14, cy: -5, r: 4, fill: '#1e293b', stroke: '#ffffff', 'stroke-width': 1.2 }));
+                    g.appendChild(createSvgEl('path', { d: 'M-8 6 V17 H-18', stroke: color, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }));
+                    break;
+                }
+                case 'iot': {
+                    // ESP32 / Microcontroller PCB with pins
+                    g.appendChild(createSvgEl('rect', { x: -16, y: -17, width: 32, height: 34, rx: 3.5, fill: color, stroke: '#ffffff', 'stroke-width': 1.3 }));
+                    g.appendChild(createSvgEl('rect', { x: -8, y: -9, width: 16, height: 16, rx: 2, fill: '#1e293b', stroke: '#cbd5e1', 'stroke-width': 1 }));
+                    for (const py of [-12, -5, 2, 9]) {
+                        g.appendChild(createSvgEl('line', { x1: -21, y1: py, x2: -16, y2: py, stroke: '#fbbf24', 'stroke-width': 2.2 }));
+                        g.appendChild(createSvgEl('line', { x1: 16, y1: py, x2: 21, y2: py, stroke: '#fbbf24', 'stroke-width': 2.2 }));
+                    }
+                    g.appendChild(createSvgEl('path', { d: 'M-4 -1 H4 M0 -5 V3', stroke: '#38bdf8', 'stroke-width': 1.5, 'stroke-linecap': 'round' }));
+                    break;
+                }
+                case 'phone': {
+                    g.appendChild(createSvgEl('rect', { x: -18, y: -13, width: 36, height: 28, rx: 4, fill: color, stroke: '#ffffff', 'stroke-width': 1.3 }));
+                    g.appendChild(createSvgEl('rect', { x: -15, y: -16, width: 9, height: 32, rx: 3.5, fill: color, stroke: '#ffffff', 'stroke-width': 1.3 }));
+                    g.appendChild(createSvgEl('rect', { x: -3, y: -8, width: 17, height: 10, rx: 1.5, fill: '#e0e7ff' }));
+                    g.appendChild(createSvgEl('circle', { cx: 2, cy: 7, r: 1.5, fill: '#ffffff' }));
+                    g.appendChild(createSvgEl('circle', { cx: 7, cy: 7, r: 1.5, fill: '#ffffff' }));
+                    g.appendChild(createSvgEl('circle', { cx: 12, cy: 7, r: 1.5, fill: '#ffffff' }));
+                    break;
+                }
+                case 'printer': {
+                    g.appendChild(createSvgEl('rect', { x: -13, y: -17, width: 26, height: 10, rx: 1.5, fill: '#f8fafc', stroke: color, 'stroke-width': 1.5 }));
+                    g.appendChild(createSvgEl('rect', { x: -21, y: -8, width: 42, height: 18, rx: 4, fill: color, stroke: '#ffffff', 'stroke-width': 1.3 }));
+                    g.appendChild(createSvgEl('rect', { x: -12, y: 4, width: 24, height: 13, rx: 1.5, fill: '#ffffff', stroke: color, 'stroke-width': 1.5 }));
+                    g.appendChild(createSvgEl('circle', { cx: 14, cy: -2, r: 1.8, fill: '#4ade80' }));
+                    break;
+                }
+                default: {
+                    g.appendChild(createSvgEl('circle', { cx: 0, cy: 0, r: 16, fill: color }));
+                }
+            }
+            return g;
+        }
+
+        // Small preview SVG for left sidebar stencil card
+        function buildMiniStencilSvg(type, color) {
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('viewBox', '-28 -26 56 52');
+            svg.setAttribute('class', 'w-9 h-8 shrink-0');
+            if (type === 'zone' || type === 'dmz') {
+                svg.appendChild(createSvgEl('rect', { x: -22, y: -16, width: 44, height: 32, rx: 5, fill: color, 'fill-opacity': 0.12, stroke: color, 'stroke-width': 2.2, 'stroke-dasharray': type === 'dmz' ? '5 3' : 'none' }));
+            } else if (type === 'note') {
+                svg.appendChild(createSvgEl('rect', { x: -20, y: -15, width: 40, height: 30, rx: 4, fill: '#fef3c7', stroke: color, 'stroke-width': 2 }));
+                svg.appendChild(createSvgEl('path', { d: 'M-12 -5 H12 M-12 2 H8 M-12 9 H4', stroke: color, 'stroke-width': 2, 'stroke-linecap': 'round' }));
+            } else if (type === 'text') {
+                const t = createSvgEl('text', { x: 0, y: 7, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: color });
+                t.textContent = 'Aa';
+                svg.appendChild(t);
+            } else {
+                svg.appendChild(buildHardwareVectorIcon(type, color));
+            }
+            return svg;
+        }
+
+        // ==========================================
+        // GEOMETRY, PORTS & LINK PATH ROUTING
+        // ==========================================
+        function getPortPoint(node, port) {
+            const cx = node.x + node.w / 2;
+            const cy = node.y + node.h / 2;
+            switch (port) {
+                case 'n': return { x: cx, y: node.y, dir: 'n' };
+                case 's': return { x: cx, y: node.y + node.h, dir: 's' };
+                case 'w': return { x: node.x, y: cy, dir: 'w' };
+                case 'e': return { x: node.x + node.w, y: cy, dir: 'e' };
+                default: return { x: cx, y: cy, dir: 'auto' };
+            }
+        }
+
+        function resolveAutoPorts(srcNode, dstNode, fromPort, toPort) {
+            let p1 = fromPort || 'auto';
+            let p2 = toPort || 'auto';
+            const sx = srcNode.x + srcNode.w / 2;
+            const sy = srcNode.y + srcNode.h / 2;
+            const dx = dstNode.x + dstNode.w / 2;
+            const dy = dstNode.y + dstNode.h / 2;
+            const vx = dx - sx;
+            const vy = dy - sy;
+
+            if (p1 === 'auto') {
+                if (Math.abs(vx) >= Math.abs(vy)) {
+                    p1 = vx >= 0 ? 'e' : 'w';
+                } else {
+                    p1 = vy >= 0 ? 's' : 'n';
+                }
+            }
+            if (p2 === 'auto') {
+                if (Math.abs(vx) >= Math.abs(vy)) {
+                    p2 = vx >= 0 ? 'w' : 'e';
+                } else {
+                    p2 = vy >= 0 ? 'n' : 's';
+                }
+            }
+            return {
+                a: getPortPoint(srcNode, p1),
+                b: getPortPoint(dstNode, p2)
+            };
+        }
+
+        function dirVec(dir) {
+            if (dir === 'n') return { x: 0, y: -1 };
+            if (dir === 's') return { x: 0, y: 1 };
+            if (dir === 'w') return { x: -1, y: 0 };
+            if (dir === 'e') return { x: 1, y: 0 };
+            return { x: 0, y: 0 };
+        }
+
+        function computeLinkGeometry(link) {
+            const src = state.nodes.find(n => n.id === link.from);
+            const dst = state.nodes.find(n => n.id === link.to);
+            if (!src || !dst) return null;
+
+            const { a, b } = resolveAutoPorts(src, dst, link.fromPort, link.toPort);
+            const routing = link.routing || 'orthogonal';
+
+            if (routing === 'straight') {
+                const d = `M ${a.x} ${a.y} L ${b.x} ${b.y}`;
+                return { d, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, a, b };
+            }
+
+            if (routing === 'curved') {
+                const dist = Math.hypot(b.x - a.x, b.y - a.y);
+                const off = Math.max(36, Math.min(140, dist * 0.42));
+                const va = dirVec(a.dir);
+                const vb = dirVec(b.dir);
+                const c1x = a.x + va.x * off;
+                const c1y = a.y + va.y * off;
+                const c2x = b.x + vb.x * off;
+                const c2y = b.y + vb.y * off;
+                const d = `M ${a.x} ${a.y} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${b.x} ${b.y}`;
+                // Cubic Bezier midpoint at t = 0.5
+                const mx = 0.125 * a.x + 0.375 * c1x + 0.375 * c2x + 0.125 * b.x;
+                const my = 0.125 * a.y + 0.375 * c1y + 0.375 * c2y + 0.125 * b.y;
+                return { d, mid: { x: mx, y: my }, a, b };
+            }
+
+            // Orthogonal elbow routing with clean stubs
+            const stub = 22;
+            const va = dirVec(a.dir);
+            const vb = dirVec(b.dir);
+            const p1 = { x: a.x + va.x * stub, y: a.y + va.y * stub };
+            const p2 = { x: b.x + vb.x * stub, y: b.y + vb.y * stub };
+
+            const pts = [a, p1];
+            const horizA = a.dir === 'e' || a.dir === 'w';
+            const horizB = b.dir === 'e' || b.dir === 'w';
+
+            if (horizA && horizB) {
+                const midX = (p1.x + p2.x) / 2;
+                if ((a.dir === 'e' && b.dir === 'w' && p1.x <= p2.x) || (a.dir === 'w' && b.dir === 'e' && p1.x >= p2.x)) {
+                    pts.push({ x: midX, y: p1.y }, { x: midX, y: p2.y });
+                } else {
+                    const midY = (p1.y + p2.y) / 2;
+                    pts.push({ x: p1.x, y: midY }, { x: p2.x, y: midY });
+                }
+            } else if (!horizA && !horizB) {
+                const midY = (p1.y + p2.y) / 2;
+                if ((a.dir === 's' && b.dir === 'n' && p1.y <= p2.y) || (a.dir === 'n' && b.dir === 's' && p1.y >= p2.y)) {
+                    pts.push({ x: p1.x, y: midY }, { x: p2.x, y: midY });
+                } else {
+                    const midX = (p1.x + p2.x) / 2;
+                    pts.push({ x: midX, y: p1.y }, { x: midX, y: p2.y });
+                }
+            } else if (horizA) {
+                pts.push({ x: p2.x, y: p1.y });
+            } else {
+                pts.push({ x: p1.x, y: p2.y });
+            }
+
+            pts.push(p2, b);
+
+            // Build SVG path & compute polyline arc-length midpoint
+            const d = pts.map((pt, idx) => `${idx === 0 ? 'M' : 'L'} ${Math.round(pt.x * 10) / 10} ${Math.round(pt.y * 10) / 10}`).join(' ');
+            let totalLen = 0;
+            const segs = [];
+            for (let i = 0; i < pts.length - 1; i++) {
+                const segLen = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
+                segs.push({ p0: pts[i], p1: pts[i + 1], len: segLen });
+                totalLen += segLen;
+            }
+            let target = totalLen / 2;
+            let mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+            for (const s of segs) {
+                if (target <= s.len || s === segs[segs.length - 1]) {
+                    const t = s.len > 0 ? target / s.len : 0;
+                    mid = { x: s.p0.x + (s.p1.x - s.p0.x) * t, y: s.p0.y + (s.p1.y - s.p0.y) * t };
+                    break;
+                }
+                target -= s.len;
+            }
+            return { d, mid, a, b };
+        }
+
+        // ==========================================
+        // RENDER ENGINE
+        // ==========================================
+        function ensureArrowMarker(defs, color, idPrefix) {
+            const safeHex = color.replace('#', '');
+            const idEnd = `${idPrefix}_end_${safeHex}`;
+            const idStart = `${idPrefix}_start_${safeHex}`;
+            if (!defs.querySelector(`#${idEnd}`)) {
+                const mEnd = createSvgEl('marker', {
+                    id: idEnd,
+                    viewBox: '0 0 10 10',
+                    refX: 8.5,
+                    refY: 5,
+                    markerWidth: 6.5,
+                    markerHeight: 6.5,
+                    orient: 'auto'
+                });
+                mEnd.appendChild(createSvgEl('path', { d: 'M 1 1.5 L 9 5 L 1 8.5 z', fill: color }));
+                defs.appendChild(mEnd);
+            }
+            if (!defs.querySelector(`#${idStart}`)) {
+                const mStart = createSvgEl('marker', {
+                    id: idStart,
+                    viewBox: '0 0 10 10',
+                    refX: 1.5,
+                    refY: 5,
+                    markerWidth: 6.5,
+                    markerHeight: 6.5,
+                    orient: 'auto'
+                });
+                mStart.appendChild(createSvgEl('path', { d: 'M 9 1.5 L 1 5 L 9 8.5 z', fill: color }));
+                defs.appendChild(mStart);
+            }
+            return { idEnd, idStart };
+        }
+
+        function renderDefs() {
+            const defs = document.getElementById('diagram-defs');
+            defs.textContent = '';
+
+            const theme = PAPER_THEMES[state.theme] || PAPER_THEMES.white;
+            const g = state.gridSize || 12;
+            const major = g * 4;
+
+            const patSub = createSvgEl('pattern', { id: 'grid-sub', width: g, height: g, patternUnits: 'userSpaceOnUse' });
+            patSub.appendChild(createSvgEl('path', { d: `M ${g} 0 L 0 0 0 ${g}`, fill: 'none', stroke: theme.grid, 'stroke-width': 0.8 }));
+            defs.appendChild(patSub);
+
+            const patMaj = createSvgEl('pattern', { id: 'grid-pattern', width: major, height: major, patternUnits: 'userSpaceOnUse' });
+            patMaj.appendChild(createSvgEl('rect', { width: major, height: major, fill: 'url(#grid-sub)' }));
+            patMaj.appendChild(createSvgEl('path', { d: `M ${major} 0 L 0 0 0 ${major}`, fill: 'none', stroke: theme.major, 'stroke-width': 1 }));
+            defs.appendChild(patMaj);
+
+            // Soft drop shadow for node cards
+            const filt = createSvgEl('filter', { id: 'node-shadow', x: '-15%', y: '-15%', width: '130%', height: '135%' });
+            filt.appendChild(createSvgEl('feDropShadow', { dx: 0, dy: 2, stdDeviation: 2.5, 'flood-color': '#0f172a', 'flood-opacity': 0.12 }));
+            defs.appendChild(filt);
+        }
+
+        function renderPageBackground() {
+            const svg = document.getElementById('diagram-svg');
+            const theme = PAPER_THEMES[state.theme] || PAPER_THEMES.white;
+            const { w, h } = state.page;
+            svg.setAttribute('width', w);
+            svg.setAttribute('height', h);
+            svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+            const bg = document.getElementById('paper-bg');
+            bg.setAttribute('width', w);
+            bg.setAttribute('height', h);
+            bg.setAttribute('fill', theme.bg);
+
+            const grid = document.getElementById('grid-overlay');
+            grid.setAttribute('width', w);
+            grid.setAttribute('height', h);
+            grid.style.display = state.showGrid ? '' : 'none';
+
+            const margin = document.getElementById('page-margin-guide');
+            margin.setAttribute('width', Math.max(40, w - 48));
+            margin.setAttribute('height', Math.max(40, h - 48));
+
+            const statusDim = document.getElementById('status-page-size');
+            if (statusDim) statusDim.textContent = `${state.page.wIn} × ${state.page.hIn} in (${w}×${h} px)`;
+
+            const pngDim = document.getElementById('export-png-dim');
+            if (pngDim) pngDim.textContent = `${w * 2} × ${h * 2} px`;
+            const pdfDim = document.getElementById('export-pdf-dim');
+            if (pdfDim) pdfDim.textContent = `พอดีหน้า ${state.page.wIn} × ${state.page.hIn} in`;
+
+            const printStyle = document.getElementById('dynamic-print-page');
+            if (printStyle) printStyle.textContent = `@page { size: ${state.page.wIn}in ${state.page.hIn}in; margin: 0; }`;
+        }
+
+        function renderZonesAndNodes() {
+            const zonesLayer = document.getElementById('layer-zones');
+            const nodesLayer = document.getElementById('layer-nodes');
+            zonesLayer.textContent = '';
+            nodesLayer.textContent = '';
+            const theme = PAPER_THEMES[state.theme] || PAPER_THEMES.white;
+
+            for (const node of state.nodes) {
+                const isZone = node.type === 'zone' || node.type === 'dmz' || node.type === 'note';
+                const g = createSvgEl('g', {
+                    class: state.tool === 'connect' ? 'svg-node svg-node-connect' : 'svg-node',
+                    'data-node-id': node.id,
+                    transform: `translate(${node.x}, ${node.y})`
+                });
+
+                const color = node.color || '#1a73e8';
+                const isSelected = state.selectedType === 'node' && state.selectedIds.includes(node.id);
+
+                if (node.type === 'zone' || node.type === 'dmz') {
+                    const bgFill = node.type === 'dmz' ? 'rgba(220, 38, 38, 0.06)' : (color + '14');
+                    g.appendChild(createSvgEl('rect', {
+                        x: 0, y: 0, width: node.w, height: node.h, rx: 12,
+                        fill: bgFill,
+                        stroke: color,
+                        'stroke-width': isSelected ? 2.4 : 1.8,
+                        'stroke-dasharray': node.type === 'dmz' ? '8 5' : '6 4'
+                    }));
+                    // Header pill
+                    const pillW = Math.min(node.w - 16, Math.max(120, (node.label || '').length * 7.5 + 28));
+                    g.appendChild(createSvgEl('rect', {
+                        x: 10, y: 10, width: pillW, height: 24, rx: 7,
+                        fill: color
+                    }));
+                    const lbl = createSvgEl('text', {
+                        x: 19, y: 26,
+                        fill: '#ffffff',
+                        'font-size': 11.5,
+                        'font-weight': 700,
+                        'font-family': 'Kanit, Sarabun, sans-serif'
+                    });
+                    lbl.textContent = node.label || 'Zone';
+                    g.appendChild(lbl);
+                    if (node.ip) {
+                        const sub = createSvgEl('text', {
+                            x: 14, y: node.h - 10,
+                            fill: color,
+                            'font-size': 10.5,
+                            'font-weight': 600,
+                            'font-family': 'JetBrains Mono, monospace'
+                        });
+                        sub.textContent = node.ip;
+                        g.appendChild(sub);
+                    }
+                    zonesLayer.appendChild(g);
+                } else if (node.type === 'note') {
+                    g.appendChild(createSvgEl('rect', {
+                        x: 0, y: 0, width: node.w, height: node.h, rx: 10,
+                        fill: state.theme === 'white' ? '#fffbeb' : '#2c2514',
+                        stroke: color,
+                        'stroke-width': isSelected ? 2.2 : 1.5,
+                        filter: 'url(#node-shadow)'
+                    }));
+                    g.appendChild(createSvgEl('rect', { x: 0, y: 0, width: 6, height: node.h, rx: 3, fill: color }));
+                    const titleEl = createSvgEl('text', {
+                        x: 16, y: 24,
+                        fill: state.theme === 'white' ? '#92400e' : '#fcd34d',
+                        'font-size': 12.5,
+                        'font-weight': 700,
+                        'font-family': 'Kanit, Sarabun, sans-serif'
+                    });
+                    titleEl.textContent = node.label || 'Note';
+                    g.appendChild(titleEl);
+                    if (node.ip) {
+                        const lines = String(node.ip).split('|').map(s => s.trim()).slice(0, 4);
+                        lines.forEach((ln, idx) => {
+                            const lineEl = createSvgEl('text', {
+                                x: 16, y: 44 + idx * 16,
+                                fill: state.theme === 'white' ? '#475569' : '#e2e8f0',
+                                'font-size': 11,
+                                'font-family': 'Sarabun, JetBrains Mono, sans-serif'
+                            });
+                            lineEl.textContent = ln;
+                            g.appendChild(lineEl);
+                        });
+                    }
+                    zonesLayer.appendChild(g);
+                } else if (node.type === 'text') {
+                    g.appendChild(createSvgEl('rect', {
+                        x: 0, y: 0, width: node.w, height: node.h, rx: 8,
+                        fill: 'transparent',
+                        stroke: isSelected ? '#1a73e8' : 'transparent',
+                        'stroke-dasharray': '4 3',
+                        'stroke-width': 1.2
+                    }));
+                    const txt = createSvgEl('text', {
+                        x: node.w / 2, y: node.h / 2 + 5,
+                        'text-anchor': 'middle',
+                        fill: state.theme === 'white' ? (color || theme.text) : theme.text,
+                        'font-size': 16,
+                        'font-weight': 700,
+                        'font-family': 'Kanit, Sarabun, sans-serif'
+                    });
+                    txt.textContent = node.label || 'Text';
+                    g.appendChild(txt);
+                    nodesLayer.appendChild(g);
+                } else {
+                    // Hardware / Device Node Card
+                    const cardFill = state.theme === 'white' ? '#ffffff' : (state.theme === 'blueprint' ? '#10315c' : '#24272e');
+                    const cardStroke = isSelected ? '#1a73e8' : (state.theme === 'white' ? '#e2e8f0' : 'rgba(148,163,184,0.32)');
+                    g.appendChild(createSvgEl('rect', {
+                        x: 0, y: 0, width: node.w, height: node.h, rx: 12,
+                        fill: cardFill,
+                        stroke: cardStroke,
+                        'stroke-width': isSelected ? 2 : 1.2,
+                        filter: 'url(#node-shadow)'
+                    }));
+
+                    // Subtle top accent bar
+                    g.appendChild(createSvgEl('rect', {
+                        x: 10, y: 0, width: Math.max(20, node.w - 20), height: 3, rx: 1.5,
+                        fill: color
+                    }));
+
+                    // Icon group centered horizontally
+                    const iconG = buildHardwareVectorIcon(node.type, color);
+                    iconG.setAttribute('transform', `translate(${node.w / 2}, ${Math.min(31, node.h * 0.34)}) scale(0.92)`);
+                    g.appendChild(iconG);
+
+                    // Device Name
+                    const nameY = node.ip ? node.h - 23 : node.h - 12;
+                    const lbl = createSvgEl('text', {
+                        x: node.w / 2,
+                        y: nameY,
+                        'text-anchor': 'middle',
+                        fill: theme.text,
+                        'font-size': 11.5,
+                        'font-weight': 700,
+                        'font-family': 'Kanit, Sarabun, sans-serif'
+                    });
+                    lbl.textContent = truncateLabel(node.label || 'Node', 18);
+                    g.appendChild(lbl);
+
+                    // IP / CIDR Pill
+                    if (node.ip) {
+                        const ipText = truncateLabel(node.ip, 19);
+                        const pillW = Math.min(node.w - 8, Math.max(48, ipText.length * 6.1 + 12));
+                        g.appendChild(createSvgEl('rect', {
+                            x: (node.w - pillW) / 2,
+                            y: node.h - 19,
+                            width: pillW,
+                            height: 14,
+                            rx: 4,
+                            fill: color + '1a'
+                        }));
+                        const ipEl = createSvgEl('text', {
+                            x: node.w / 2,
+                            y: node.h - 9,
+                            'text-anchor': 'middle',
+                            fill: state.theme === 'white' ? color : '#93c5fd',
+                            'font-size': 9.5,
+                            'font-weight': 600,
+                            'font-family': 'JetBrains Mono, Consolas, monospace'
+                        });
+                        ipEl.textContent = ipText;
+                        g.appendChild(ipEl);
+                    }
+
+                    // VLAN badge top-right
+                    if (node.vlan) {
+                        const vText = truncateLabel(node.vlan, 10);
+                        const vw = Math.max(30, vText.length * 5.6 + 10);
+                        g.appendChild(createSvgEl('rect', {
+                            x: node.w - vw - 4,
+                            y: 5,
+                            width: vw,
+                            height: 13,
+                            rx: 4,
+                            fill: state.theme === 'white' ? '#f1f5f9' : '#1e293b',
+                            stroke: color,
+                            'stroke-width': 0.7
+                        }));
+                        const vt = createSvgEl('text', {
+                            x: node.w - vw / 2 - 4,
+                            y: 14,
+                            'text-anchor': 'middle',
+                            fill: theme.sub,
+                            'font-size': 8.2,
+                            'font-weight': 700,
+                            'font-family': 'JetBrains Mono, monospace'
+                        });
+                        vt.textContent = vText;
+                        g.appendChild(vt);
+                    }
+
+                    nodesLayer.appendChild(g);
+                }
+            }
+        }
+
+        function truncateLabel(str, max) {
+            const s = String(str || '');
+            return s.length > max ? s.slice(0, max - 1) + '…' : s;
+        }
+
+        function renderLinks() {
+            const layer = document.getElementById('layer-links');
+            const defs = document.getElementById('diagram-defs');
+            layer.textContent = '';
+            const theme = PAPER_THEMES[state.theme] || PAPER_THEMES.white;
+
+            for (const link of state.links) {
+                const geom = computeLinkGeometry(link);
+                if (!geom) continue;
+
+                const isSelected = state.selectedType === 'link' && state.selectedIds.includes(link.id);
+                const color = link.color || '#475569';
+                const { idEnd, idStart } = ensureArrowMarker(defs, color, 'lnk');
+
+                const g = createSvgEl('g', { 'data-link-id': link.id });
+
+                // Wide hit target
+                g.appendChild(createSvgEl('path', {
+                    d: geom.d,
+                    fill: 'none',
+                    stroke: 'transparent',
+                    'stroke-width': 14,
+                    class: 'svg-link-hit'
+                }));
+
+                // Selection halo
+                if (isSelected) {
+                    g.appendChild(createSvgEl('path', {
+                        d: geom.d,
+                        fill: 'none',
+                        stroke: '#1a73e8',
+                        'stroke-opacity': 0.28,
+                        'stroke-width': (link.width || 2.2) + 6,
+                        'stroke-linecap': 'round',
+                        'stroke-linejoin': 'round'
+                    }));
+                }
+
+                const dashMap = { solid: '', dashed: '7 5', dotted: '2.5 4.5' };
+                const pathAttrs = {
+                    d: geom.d,
+                    fill: 'none',
+                    stroke: color,
+                    'stroke-width': link.width || 2.2,
+                    'stroke-linecap': 'round',
+                    'stroke-linejoin': 'round'
+                };
+                if (dashMap[link.style]) pathAttrs['stroke-dasharray'] = dashMap[link.style];
+                if (link.arrow === 'end' || link.arrow === 'both') pathAttrs['marker-end'] = `url(#${idEnd})`;
+                if (link.arrow === 'both') pathAttrs['marker-start'] = `url(#${idStart})`;
+
+                g.appendChild(createSvgEl('path', pathAttrs));
+
+                // Packet flow animation
+                if (link.animated || state.packetAnimGlobal) {
+                    const dot = createSvgEl('circle', {
+                        r: 3.8,
+                        fill: '#38bdf8',
+                        stroke: '#ffffff',
+                        'stroke-width': 1.2
+                    });
+                    const anim = createSvgEl('animateMotion', {
+                        dur: '2.1s',
+                        repeatCount: 'indefinite',
+                        path: geom.d
+                    });
+                    dot.appendChild(anim);
+                    g.appendChild(dot);
+                }
+
+                // Link Label Pill
+                if (link.label) {
+                    const text = String(link.label);
+                    const pw = Math.max(36, text.length * 6.3 + 14);
+                    const ph = 18;
+                    const pillBg = state.theme === 'white' ? '#ffffff' : (state.theme === 'blueprint' ? '#0f2d56' : '#24272e');
+                    g.appendChild(createSvgEl('rect', {
+                        x: geom.mid.x - pw / 2,
+                        y: geom.mid.y - ph / 2,
+                        width: pw,
+                        height: ph,
+                        rx: 5,
+                        fill: pillBg,
+                        stroke: isSelected ? '#1a73e8' : color,
+                        'stroke-width': 1
+                    }));
+                    const txt = createSvgEl('text', {
+                        x: geom.mid.x,
+                        y: geom.mid.y + 3.5,
+                        'text-anchor': 'middle',
+                        fill: theme.text,
+                        'font-size': 10,
+                        'font-weight': 600,
+                        'font-family': 'JetBrains Mono, Sarabun, monospace'
+                    });
+                    txt.textContent = text;
+                    g.appendChild(txt);
+                }
+
+                layer.appendChild(g);
+            }
+        }
+
+        function renderUiOverlay() {
+            const ui = document.getElementById('layer-ui');
+            ui.textContent = '';
+
+            // Selection boxes & resize handles
+            if (state.selectedType === 'node' && state.selectedIds.length > 0) {
+                for (const id of state.selectedIds) {
+                    const n = state.nodes.find(x => x.id === id);
+                    if (!n) continue;
+                    ui.appendChild(createSvgEl('rect', {
+                        x: n.x - 3, y: n.y - 3, width: n.w + 6, height: n.h + 6,
+                        rx: 10, fill: 'none', stroke: '#1a73e8', 'stroke-width': 1.5, 'stroke-dasharray': '4 3',
+                        'pointer-events': 'none'
+                    }));
+
+                    if (state.selectedIds.length === 1) {
+                        const handles = [
+                            { key: 'nw', x: n.x - 3, y: n.y - 3 },
+                            { key: 'ne', x: n.x + n.w + 3, y: n.y - 3 },
+                            { key: 'sw', x: n.x - 3, y: n.y + n.h + 3 },
+                            { key: 'se', x: n.x + n.w + 3, y: n.y + n.h + 3 }
+                        ];
+                        for (const h of handles) {
+                            ui.appendChild(createSvgEl('rect', {
+                                x: h.x - 4, y: h.y - 4, width: 8, height: 8, rx: 2,
+                                fill: '#ffffff', stroke: '#1a73e8', 'stroke-width': 1.6,
+                                class: 'resize-handle', 'data-handle': h.key, 'data-node-id': n.id
+                            }));
+                        }
+                    }
+                }
+            }
+
+            // Connection Ports on hovered or single-selected non-zone/text node (or all nodes in connect mode)
+            const portNodeIds = new Set();
+            if (state.hoveredNodeId) portNodeIds.add(state.hoveredNodeId);
+            if (state.selectedType === 'node' && state.selectedIds.length === 1) portNodeIds.add(state.selectedIds[0]);
+            if (state.connectFrom) portNodeIds.add(state.connectFrom.nodeId);
+
+            for (const nid of portNodeIds) {
+                const n = state.nodes.find(x => x.id === nid);
+                if (!n) continue;
+                for (const pKey of ['n', 'e', 's', 'w']) {
+                    const pt = getPortPoint(n, pKey);
+                    const isActivePort = state.connectFrom && state.connectFrom.nodeId === nid && state.connectFrom.port === pKey;
+                    ui.appendChild(createSvgEl('circle', {
+                        cx: pt.x, cy: pt.y,
+                        r: isActivePort ? 6 : 4.8,
+                        fill: isActivePort ? '#1a73e8' : '#ffffff',
+                        stroke: '#1a73e8',
+                        'stroke-width': 1.8,
+                        class: 'port-dot',
+                        'data-port-node': nid,
+                        'data-port-dir': pKey
+                    }));
+                }
+            }
+
+            // Alignment Guides
+            if (interaction && interaction.guides) {
+                for (const g of interaction.guides) {
+                    if (g.x !== undefined) {
+                        ui.appendChild(createSvgEl('line', {
+                            x1: g.x, y1: 0, x2: g.x, y2: state.page.h,
+                            stroke: '#ec4899', 'stroke-width': 1, 'stroke-dasharray': '4 3', 'pointer-events': 'none'
+                        }));
+                    }
+                    if (g.y !== undefined) {
+                        ui.appendChild(createSvgEl('line', {
+                            x1: 0, y1: g.y, x2: state.page.w, y2: g.y,
+                            stroke: '#ec4899', 'stroke-width': 1, 'stroke-dasharray': '4 3', 'pointer-events': 'none'
+                        }));
+                    }
+                }
+            }
+
+            // Live Rubber-band Connector Preview
+            if (interaction && interaction.type === 'connect-drag') {
+                ui.appendChild(createSvgEl('path', {
+                    d: `M ${interaction.x1} ${interaction.y1} L ${interaction.x2} ${interaction.y2}`,
+                    fill: 'none', stroke: '#1a73e8', 'stroke-width': 2.2, 'stroke-dasharray': '5 4',
+                    'pointer-events': 'none'
+                }));
+            }
+
+            // Marquee Selection Rect
+            if (interaction && interaction.type === 'marquee') {
+                const rx = Math.min(interaction.x1, interaction.x2);
+                const ry = Math.min(interaction.y1, interaction.y2);
+                const rw = Math.abs(interaction.x2 - interaction.x1);
+                const rh = Math.abs(interaction.y2 - interaction.y1);
+                ui.appendChild(createSvgEl('rect', {
+                    x: rx, y: ry, width: rw, height: rh,
+                    fill: 'rgba(26, 115, 232, 0.10)', stroke: '#1a73e8', 'stroke-width': 1.2, 'stroke-dasharray': '4 3',
+                    'pointer-events': 'none'
+                }));
+            }
+        }
+
+        function renderRulers() {
+            const topRow = document.getElementById('top-ruler-row');
+            const leftCol = document.getElementById('left-ruler-col');
+            if (!state.showRulers) {
+                topRow.classList.add('hidden');
+                leftCol.classList.add('hidden');
+                return;
+            }
+            topRow.classList.remove('hidden');
+            leftCol.classList.remove('hidden');
+
+            const topSvg = document.getElementById('ruler-top-svg');
+            const leftSvg = document.getElementById('ruler-left-svg');
+            const topW = topSvg.clientWidth || 800;
+            const leftH = leftSvg.clientHeight || 600;
+            topSvg.textContent = '';
+            leftSvg.textContent = '';
+
+            const pxPerInch = DPI * state.zoom;
+            const textColor = document.documentElement.classList.contains('dark') ? '#94a3b8' : '#64748b';
+            const tickColor = document.documentElement.classList.contains('dark') ? '#475569' : '#cbd5e1';
+
+            // Top ruler (inches)
+            const startInX = Math.floor(-state.panX / pxPerInch) - 1;
+            const endInX = Math.ceil((topW - state.panX) / pxPerInch) + 1;
+            for (let i = startInX; i <= endInX; i++) {
+                const x = state.panX + i * pxPerInch;
+                if (x >= -20 && x <= topW + 20) {
+                    topSvg.appendChild(createSvgEl('line', { x1: x, y1: 0, x2: x, y2: 20, stroke: tickColor, 'stroke-width': 1 }));
+                    const lbl = createSvgEl('text', { x: x + 3, y: 12, 'font-size': 9.5, 'font-family': 'JetBrains Mono, monospace', fill: textColor });
+                    lbl.textContent = `${i}"`;
+                    topSvg.appendChild(lbl);
+                }
+                // Half-inch tick
+                const xHalf = x + pxPerInch * 0.5;
+                if (xHalf >= 0 && xHalf <= topW) {
+                    topSvg.appendChild(createSvgEl('line', { x1: xHalf, y1: 11, x2: xHalf, y2: 20, stroke: tickColor, 'stroke-width': 0.8 }));
+                }
+            }
+
+            // Left ruler (inches)
+            const startInY = Math.floor(-state.panY / pxPerInch) - 1;
+            const endInY = Math.ceil((leftH - state.panY) / pxPerInch) + 1;
+            for (let j = startInY; j <= endInY; j++) {
+                const y = state.panY + j * pxPerInch;
+                if (y >= -20 && y <= leftH + 20) {
+                    leftSvg.appendChild(createSvgEl('line', { x1: 0, y1: y, x2: 20, y2: y, stroke: tickColor, 'stroke-width': 1 }));
+                    const lbl = createSvgEl('text', { x: 2, y: y + 10, 'font-size': 8.5, 'font-family': 'JetBrains Mono, monospace', fill: textColor });
+                    lbl.textContent = String(j);
+                    leftSvg.appendChild(lbl);
+                }
+                const yHalf = y + pxPerInch * 0.5;
+                if (yHalf >= 0 && yHalf <= leftH) {
+                    leftSvg.appendChild(createSvgEl('line', { x1: 11, y1: yHalf, x2: 20, y2: yHalf, stroke: tickColor, 'stroke-width': 0.8 }));
+                }
+            }
+        }
+
+        function updateStageTransform() {
+            const stage = document.getElementById('canvas-stage');
+            stage.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+            const zl = document.getElementById('zoom-label');
+            if (zl) zl.textContent = `${Math.round(state.zoom * 100)}%`;
+            renderRulers();
+        }
+
+        function updateStatusCounts() {
+            const sc = document.getElementById('status-counts');
+            if (sc) sc.textContent = `อุปกรณ์ ${state.nodes.length} • เส้นเชื่อม ${state.links.length}`;
+        }
+
+        function renderAll() {
+            renderDefs();
+            renderPageBackground();
+            renderZonesAndNodes();
+            renderLinks();
+            renderUiOverlay();
+            updateStageTransform();
+            updateStatusCounts();
+        }
+
+        // ==========================================
+        // COORDINATES, ZOOM & PAN
+        // ==========================================
+        function screenToWorld(clientX, clientY) {
+            const vp = document.getElementById('canvas-viewport');
+            const rect = vp.getBoundingClientRect();
+            return {
+                x: (clientX - rect.left - state.panX) / state.zoom,
+                y: (clientY - rect.top - state.panY) / state.zoom
+            };
+        }
+
+        function snapVal(v) {
+            if (!state.snapGrid) return Math.round(v);
+            const g = state.gridSize || 12;
+            return Math.round(v / g) * g;
+        }
+
+        function fitPage() {
+            const vp = document.getElementById('canvas-viewport');
+            const rect = vp.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const pad = 48;
+            const z = Math.min((rect.width - pad) / state.page.w, (rect.height - pad) / state.page.h, 1.35);
+            state.zoom = Math.max(0.25, Math.round(z * 100) / 100);
+            state.panX = Math.round((rect.width - state.page.w * state.zoom) / 2);
+            state.panY = Math.round((rect.height - state.page.h * state.zoom) / 2);
+            updateStageTransform();
+        }
+
+        function zoomBy(delta, pivotClientX, pivotClientY) {
+            const vp = document.getElementById('canvas-viewport');
+            const rect = vp.getBoundingClientRect();
+            const px = pivotClientX !== undefined ? pivotClientX - rect.left : rect.width / 2;
+            const py = pivotClientY !== undefined ? pivotClientY - rect.top : rect.height / 2;
+            const wx = (px - state.panX) / state.zoom;
+            const wy = (py - state.panY) / state.zoom;
+            const nextZoom = Math.min(2.8, Math.max(0.25, Math.round((state.zoom + delta) * 100) / 100));
+            state.zoom = nextZoom;
+            state.panX = Math.round(px - wx * nextZoom);
+            state.panY = Math.round(py - wy * nextZoom);
+            updateStageTransform();
+        }
+
+        // ==========================================
+        // NODE / LINK CRUD & ACTIONS
+        // ==========================================
+        function addNodeAt(type, wx, wy) {
+            const tpl = STENCIL_MAP[type];
+            if (!tpl) return null;
+            pushHistory();
+            const w = tpl.w;
+            const h = tpl.h;
+            const node = {
+                id: nextId('n'),
+                type: tpl.type,
+                label: tpl.defaultName,
+                ip: tpl.defaultIp,
+                vlan: '',
+                color: tpl.color,
+                x: snapVal(wx - w / 2),
+                y: snapVal(wy - h / 2),
+                w,
+                h
+            };
+            state.nodes.push(node);
+            state.selectedIds = [node.id];
+            state.selectedType = 'node';
+            renderAll();
+            updateInspector();
+            scheduleAutoSave();
+            return node;
+        }
+
+        function addLink(fromId, toId, fromPort = 'auto', toPort = 'auto', opts = {}) {
+            if (!fromId || !toId || fromId === toId) return null;
+            pushHistory();
+            const link = {
+                id: nextId('l'),
+                from: fromId,
+                to: toId,
+                fromPort,
+                toPort,
+                label: opts.label || '1 Gbps',
+                routing: opts.routing || 'orthogonal',
+                style: opts.style || 'solid',
+                arrow: opts.arrow || 'end',
+                color: opts.color || '#475569',
+                width: opts.width || 2.2,
+                animated: Boolean(opts.animated)
+            };
+            state.links.push(link);
+            state.selectedIds = [link.id];
+            state.selectedType = 'link';
+            renderAll();
+            updateInspector();
+            scheduleAutoSave();
+            return link;
+        }
+
+        function duplicateSelected() {
+            if (state.selectedType !== 'node' || state.selectedIds.length === 0) return;
+            pushHistory();
+            const newIds = [];
+            for (const id of state.selectedIds) {
+                const src = state.nodes.find(n => n.id === id);
+                if (!src) continue;
+                const copy = {
+                    ...src,
+                    id: nextId('n'),
+                    x: src.x + 24,
+                    y: src.y + 24,
+                    label: `${src.label} (Copy)`
+                };
+                state.nodes.push(copy);
+                newIds.push(copy.id);
+            }
+            state.selectedIds = newIds;
+            renderAll();
+            updateInspector();
+            scheduleAutoSave();
+            showToast(`ทำซ้ำ ${newIds.length} รายการ`, 'success');
+        }
+
+        function deleteSelected() {
+            if (!state.selectedType || state.selectedIds.length === 0) return;
+            pushHistory();
+            if (state.selectedType === 'node') {
+                const delSet = new Set(state.selectedIds);
+                state.nodes = state.nodes.filter(n => !delSet.has(n.id));
+                state.links = state.links.filter(l => !delSet.has(l.from) && !delSet.has(l.to));
+            } else if (state.selectedType === 'link') {
+                const delSet = new Set(state.selectedIds);
+                state.links = state.links.filter(l => !delSet.has(l.id));
+            }
+            state.selectedIds = [];
+            state.selectedType = null;
+            renderAll();
+            updateInspector();
+            scheduleAutoSave();
+        }
+
+        function bringNodeOrder(dir) {
+            if (state.selectedType !== 'node' || state.selectedIds.length !== 1) return;
+            const id = state.selectedIds[0];
+            const idx = state.nodes.findIndex(n => n.id === id);
+            if (idx === -1) return;
+            pushHistory();
+            const [item] = state.nodes.splice(idx, 1);
+            if (dir === 'front') state.nodes.push(item);
+            else state.nodes.unshift(item);
+            renderAll();
+            scheduleAutoSave();
+        }
+
+        function centerDiagramOnPage() {
+            if (state.nodes.length === 0) return;
+            pushHistory();
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            for (const n of state.nodes) {
+                minX = Math.min(minX, n.x);
+                minY = Math.min(minY, n.y);
+                maxX = Math.max(maxX, n.x + n.w);
+                maxY = Math.max(maxY, n.y + n.h);
+            }
+            const curCx = (minX + maxX) / 2;
+            const curCy = (minY + maxY) / 2;
+            const dx = snapVal(state.page.w / 2 - curCx);
+            const dy = snapVal(state.page.h / 2 - curCy);
+            for (const n of state.nodes) {
+                n.x += dx;
+                n.y += dy;
+            }
+            renderAll();
+            updateInspector();
+            scheduleAutoSave();
+            showToast('จัดกึ่งกลางผังเครือข่ายบนกระดาษแล้ว', 'success');
+        }
+
+        function confirmBlankCanvas() {
+            if (state.nodes.length > 0 && !window.confirm('ต้องการล้างกระดาษเพื่อเริ่มวาดผังใหม่ทั้งหมดหรือไม่?')) return;
+            pushHistory();
+            state.title = 'Untitled Network Diagram';
+            document.getElementById('doc-title-input').value = state.title;
+            state.nodes = [];
+            state.links = [];
+            state.selectedIds = [];
+            state.selectedType = null;
+            renderAll();
+            updateInspector();
+            scheduleAutoSave();
+            showToast('เปิดหน้ากระดาษเปล่า 11 × 8.5 in แล้ว');
+        }
+
+        // ==========================================
+        // TOOL SWITCHING & TOGGLES
+        // ==========================================
+        function setTool(tool) {
+            state.tool = tool;
+            state.connectFrom = null;
+            ['select', 'connect', 'pan'].forEach(t => {
+                const btn = document.getElementById(`tool-${t}`);
+                if (btn) btn.classList.toggle('is-active', t === tool);
+            });
+            const banner = document.getElementById('connect-mode-banner');
+            if (banner) banner.classList.toggle('hidden', tool !== 'connect');
+            const vp = document.getElementById('canvas-viewport');
+            if (vp) {
+                vp.style.cursor = tool === 'pan' ? 'grab' : (tool === 'connect' ? 'crosshair' : 'default');
+            }
+            renderAll();
+        }
+
+        function toggleGridSnap() {
+            state.snapGrid = !state.snapGrid;
+            const btn = document.getElementById('btn-snap');
+            if (btn) {
+                btn.className = state.snapGrid
+                    ? 'px-2.5 py-1 rounded-lg border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition'
+                    : 'px-2.5 py-1 rounded-lg border border-google-border dark:border-google-dark-border text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition';
+            }
+        }
+
+        function toggleShowGrid() {
+            state.showGrid = !state.showGrid;
+            const btn = document.getElementById('btn-grid');
+            if (btn) {
+                btn.className = state.showGrid
+                    ? 'px-2.5 py-1 rounded-lg border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition'
+                    : 'px-2.5 py-1 rounded-lg border border-google-border dark:border-google-dark-border text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition';
+            }
+            renderPageBackground();
+        }
+
+        function toggleAllTrafficAnim() {
+            state.packetAnimGlobal = !state.packetAnimGlobal;
+            const btn = document.getElementById('btn-packet-flow');
+            if (btn) {
+                btn.className = state.packetAnimGlobal
+                    ? 'px-2.5 py-1 rounded-lg border border-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition'
+                    : 'px-2.5 py-1 rounded-lg border border-google-border dark:border-google-dark-border text-xs font-semibold inline-flex items-center gap-1 hover:bg-google-subtle dark:hover:bg-google-dark-subtle cursor-pointer transition';
+            }
+            renderLinks();
+        }
+
+        // ==========================================
+        // LEFT STENCIL PALETTE & DRAG-DROP
+        // ==========================================
+        function renderStencilPalette() {
+            const list = document.getElementById('stencil-palette-list');
+            const q = (document.getElementById('stencil-search')?.value || '').trim().toLowerCase();
+            list.textContent = '';
+
+            let insertOffset = 0;
+            for (const cat of STENCIL_CATEGORIES) {
+                const items = cat.items.filter(it => !q || (it.label + ' ' + it.type + ' ' + it.defaultName).toLowerCase().includes(q));
+                if (items.length === 0) continue;
+
+                const sec = document.createElement('div');
+                const h = document.createElement('div');
+                h.className = 'text-[11px] font-heading font-bold text-google-text-muted dark:text-google-dark-text-muted uppercase tracking-wider mb-2';
+                h.textContent = cat.title;
+                sec.appendChild(h);
+
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-2 gap-2';
+
+                for (const it of items) {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.draggable = true;
+                    card.className = 'stencil-item p-2 rounded-xl border border-google-border dark:border-google-dark-border bg-google-bg/60 dark:bg-google-dark-surface/70 flex flex-col items-center gap-1.5 text-center cursor-grab active:cursor-grabbing';
+                    card.appendChild(buildMiniStencilSvg(it.type, it.color));
+
+                    const lbl = document.createElement('span');
+                    lbl.className = 'text-[11px] font-semibold leading-tight line-clamp-2';
+                    lbl.textContent = it.label;
+                    card.appendChild(lbl);
+
+                    card.addEventListener('dragstart', (e) => {
+                        e.dataTransfer.setData('text/feel-stencil', it.type);
+                        e.dataTransfer.effectAllowed = 'copy';
+                    });
+
+                    card.addEventListener('click', () => {
+                        const vp = document.getElementById('canvas-viewport');
+                        const rect = vp.getBoundingClientRect();
+                        const center = screenToWorld(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                        const stagger = ((state.nodes.length + insertOffset) % 6) * 20 - 40;
+                        insertOffset++;
+                        addNodeAt(it.type, Math.max(80, Math.min(state.page.w - 80, center.x + stagger)), Math.max(80, Math.min(state.page.h - 80, center.y + stagger)));
+                        if (window.innerWidth < 1024) closeMobileDrawers();
+                    });
+
+                    grid.appendChild(card);
+                }
+
+                sec.appendChild(grid);
+                list.appendChild(sec);
+            }
+        }
+
+        // ==========================================
+        // POINTER INTERACTIONS ON CANVAS
+        // ==========================================
+        function bindCanvasInteractions() {
+            const vp = document.getElementById('canvas-viewport');
+
+            vp.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'copy';
+            });
+
+            vp.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const type = e.dataTransfer.getData('text/feel-stencil');
+                if (!type) return;
+                const pt = screenToWorld(e.clientX, e.clientY);
+                addNodeAt(type, pt.x, pt.y);
+            });
+
+            vp.addEventListener('pointerdown', (e) => {
+                closeInlineEdit();
+                const target = e.target;
+
+                // Pan via middle mouse, spacebar, or pan tool
+                if (e.button === 1 || spacePressed || state.tool === 'pan') {
+                    interaction = {
+                        type: 'pan',
+                        startX: e.clientX,
+                        startY: e.clientY,
+                        origPanX: state.panX,
+                        origPanY: state.panY
+                    };
+                    vp.style.cursor = 'grabbing';
+                    vp.setPointerCapture(e.pointerId);
+                    return;
+                }
+
+                if (e.button !== 0) return;
+
+                // 1. Port drag to create connection
+                const portEl = target.closest('[data-port-node]');
+                if (portEl) {
+                    const nodeId = portEl.getAttribute('data-port-node');
+                    const portDir = portEl.getAttribute('data-port-dir');
+                    const n = state.nodes.find(x => x.id === nodeId);
+                    if (n) {
+                        const pt = getPortPoint(n, portDir);
+                        interaction = {
+                            type: 'connect-drag',
+                            fromId: nodeId,
+                            fromPort: portDir,
+                            x1: pt.x,
+                            y1: pt.y,
+                            x2: pt.x,
+                            y2: pt.y
+                        };
+                        vp.setPointerCapture(e.pointerId);
+                        renderUiOverlay();
+                    }
+                    return;
+                }
+
+                // 2. Resize handle
+                const handleEl = target.closest('[data-handle]');
+                if (handleEl) {
+                    const nodeId = handleEl.getAttribute('data-node-id');
+                    const handle = handleEl.getAttribute('data-handle');
+                    const n = state.nodes.find(x => x.id === nodeId);
+                    if (n) {
+                        pushHistory();
+                        const wpt = screenToWorld(e.clientX, e.clientY);
+                        interaction = {
+                            type: 'resize',
+                            nodeId,
+                            handle,
+                            startX: wpt.x,
+                            startY: wpt.y,
+                            orig: { x: n.x, y: n.y, w: n.w, h: n.h }
+                        };
+                        vp.setPointerCapture(e.pointerId);
+                    }
+                    return;
+                }
+
+                // 3. Click on Node
+                const nodeEl = target.closest('[data-node-id]');
+                if (nodeEl) {
+                    const nid = nodeEl.getAttribute('data-node-id');
+
+                    if (state.tool === 'connect') {
+                        if (!state.connectFrom) {
+                            state.connectFrom = { nodeId: nid, port: 'auto' };
+                            document.getElementById('connect-mode-text').textContent = 'เลือกต้นทางแล้ว — คลิกที่อุปกรณ์ปลายทางเพื่อเชื่อมสาย';
+                            renderUiOverlay();
+                        } else {
+                            if (state.connectFrom.nodeId !== nid) {
+                                addLink(state.connectFrom.nodeId, nid, 'auto', 'auto');
+                            }
+                            state.connectFrom = null;
+                            document.getElementById('connect-mode-text').textContent = 'โหมดเชื่อมสาย: คลิกอุปกรณ์ต้นทาง แล้วคลิกอุปกรณ์ปลายทาง (Esc เพื่อยกเลิก)';
+                            renderUiOverlay();
+                        }
+                        return;
+                    }
+
+                    if (e.shiftKey) {
+                        if (state.selectedType !== 'node') {
+                            state.selectedType = 'node';
+                            state.selectedIds = [];
+                        }
+                        if (state.selectedIds.includes(nid)) {
+                            state.selectedIds = state.selectedIds.filter(x => x !== nid);
+                        } else {
+                            state.selectedIds.push(nid);
+                        }
+                    } else if (!(state.selectedType === 'node' && state.selectedIds.includes(nid))) {
+                        state.selectedType = 'node';
+                        state.selectedIds = [nid];
+                    }
+
+                    const wpt = screenToWorld(e.clientX, e.clientY);
+                    const origPos = {};
+                    for (const id of state.selectedIds) {
+                        const nd = state.nodes.find(x => x.id === id);
+                        if (nd) origPos[id] = { x: nd.x, y: nd.y };
+                    }
+                    interaction = {
+                        type: 'move',
+                        startX: wpt.x,
+                        startY: wpt.y,
+                        origPos,
+                        moved: false,
+                        guides: []
+                    };
+                    vp.setPointerCapture(e.pointerId);
+                    renderAll();
+                    updateInspector();
+                    return;
+                }
+
+                // 4. Click on Link
+                const linkEl = target.closest('[data-link-id]');
+                if (linkEl) {
+                    const lid = linkEl.getAttribute('data-link-id');
+                    state.selectedType = 'link';
+                    state.selectedIds = [lid];
+                    renderAll();
+                    updateInspector();
+                    return;
+                }
+
+                // 5. Empty canvas -> Deselect & Marquee selection
+                state.connectFrom = null;
+                state.selectedType = null;
+                state.selectedIds = [];
+                const wpt = screenToWorld(e.clientX, e.clientY);
+                interaction = {
+                    type: 'marquee',
+                    x1: wpt.x,
+                    y1: wpt.y,
+                    x2: wpt.x,
+                    y2: wpt.y
+                };
+                vp.setPointerCapture(e.pointerId);
+                renderAll();
+                updateInspector();
+            });
+
+            vp.addEventListener('pointermove', (e) => {
+                const wpt = screenToWorld(e.clientX, e.clientY);
+                const sc = document.getElementById('status-cursor');
+                if (sc) {
+                    sc.textContent = `X: ${(wpt.x / DPI).toFixed(2)}" Y: ${(wpt.y / DPI).toFixed(2)}"`;
+                }
+
+                if (!interaction) {
+                    // Track hover node to reveal connection ports
+                    const nodeEl = e.target.closest('[data-node-id]');
+                    const hoverId = nodeEl ? nodeEl.getAttribute('data-node-id') : null;
+                    if (hoverId !== state.hoveredNodeId) {
+                        state.hoveredNodeId = hoverId;
+                        renderUiOverlay();
+                    }
+                    return;
+                }
+
+                if (interaction.type === 'pan') {
+                    state.panX = interaction.origPanX + (e.clientX - interaction.startX);
+                    state.panY = interaction.origPanY + (e.clientY - interaction.startY);
+                    updateStageTransform();
+                    return;
+                }
+
+                if (interaction.type === 'move') {
+                    const dx = wpt.x - interaction.startX;
+                    const dy = wpt.y - interaction.startY;
+                    if (!interaction.moved && (Math.abs(dx) > 2 || Math.abs(dy) > 2)) {
+                        pushHistory();
+                        interaction.moved = true;
+                    }
+                    if (!interaction.moved) return;
+
+                    let snapDx = dx;
+                    let snapDy = dy;
+                    interaction.guides = [];
+
+                    // Alignment guides when moving single node
+                    if (state.selectedIds.length === 1) {
+                        const moving = state.nodes.find(n => n.id === state.selectedIds[0]);
+                        const orig = interaction.origPos[moving.id];
+                        const rawX = orig.x + dx;
+                        const rawY = orig.y + dy;
+                        const cx = rawX + moving.w / 2;
+                        const cy = rawY + moving.h / 2;
+                        const tol = 6;
+                        let snappedX = false, snappedY = false;
+
+                        for (const other of state.nodes) {
+                            if (other.id === moving.id) continue;
+                            const ocx = other.x + other.w / 2;
+                            const ocy = other.y + other.h / 2;
+                            if (!snappedX && Math.abs(cx - ocx) < tol) {
+                                snapDx = (ocx - moving.w / 2) - orig.x;
+                                interaction.guides.push({ x: ocx });
+                                snappedX = true;
+                            }
+                            if (!snappedY && Math.abs(cy - ocy) < tol) {
+                                snapDy = (ocy - moving.h / 2) - orig.y;
+                                interaction.guides.push({ y: ocy });
+                                snappedY = true;
+                            }
+                        }
+                        if (!snappedX) snapDx = snapVal(rawX) - orig.x;
+                        if (!snappedY) snapDy = snapVal(rawY) - orig.y;
+                    } else if (state.snapGrid) {
+                        const firstId = state.selectedIds[0];
+                        const orig = interaction.origPos[firstId];
+                        if (orig) {
+                            snapDx = snapVal(orig.x + dx) - orig.x;
+                            snapDy = snapVal(orig.y + dy) - orig.y;
+                        }
+                    }
+
+                    for (const id of state.selectedIds) {
+                        const nd = state.nodes.find(x => x.id === id);
+                        const orig = interaction.origPos[id];
+                        if (nd && orig) {
+                            nd.x = Math.round(orig.x + snapDx);
+                            nd.y = Math.round(orig.y + snapDy);
+                        }
+                    }
+                    renderZonesAndNodes();
+                    renderLinks();
+                    renderUiOverlay();
+                    return;
+                }
+
+                if (interaction.type === 'resize') {
+                    const n = state.nodes.find(x => x.id === interaction.nodeId);
+                    if (!n) return;
+                    const dx = wpt.x - interaction.startX;
+                    const dy = wpt.y - interaction.startY;
+                    const o = interaction.orig;
+                    const minW = 56, minH = 40;
+
+                    if (interaction.handle.includes('e')) n.w = Math.max(minW, snapVal(o.w + dx));
+                    if (interaction.handle.includes('s')) n.h = Math.max(minH, snapVal(o.h + dy));
+                    if (interaction.handle.includes('w')) {
+                        const nw = Math.max(minW, snapVal(o.w - dx));
+                        n.x = o.x + (o.w - nw);
+                        n.w = nw;
+                    }
+                    if (interaction.handle.includes('n')) {
+                        const nh = Math.max(minH, snapVal(o.h - dy));
+                        n.y = o.y + (o.h - nh);
+                        n.h = nh;
+                    }
+                    renderZonesAndNodes();
+                    renderLinks();
+                    renderUiOverlay();
+                    return;
+                }
+
+                if (interaction.type === 'connect-drag') {
+                    interaction.x2 = wpt.x;
+                    interaction.y2 = wpt.y;
+                    renderUiOverlay();
+                    return;
+                }
+
+                if (interaction.type === 'marquee') {
+                    interaction.x2 = wpt.x;
+                    interaction.y2 = wpt.y;
+                    renderUiOverlay();
+                }
+            });
+
+            vp.addEventListener('pointerup', (e) => {
+                if (!interaction) return;
+                const act = interaction;
+                interaction = null;
+
+                if (act.type === 'pan') {
+                    vp.style.cursor = state.tool === 'pan' ? 'grab' : (state.tool === 'connect' ? 'crosshair' : 'default');
+                    return;
+                }
+
+                if (act.type === 'connect-drag') {
+                    const wpt = screenToWorld(e.clientX, e.clientY);
+                    // Find target node under pointer (prefer top-most non-zone node, fallback to any node)
+                    const candidates = state.nodes.filter(n =>
+                        n.id !== act.fromId &&
+                        wpt.x >= n.x - 8 && wpt.x <= n.x + n.w + 8 &&
+                        wpt.y >= n.y - 8 && wpt.y <= n.y + n.h + 8
+                    );
+                    const target = candidates[candidates.length - 1];
+                    if (target) {
+                        // Snap to closest port on target
+                        let bestPort = 'auto';
+                        let bestDist = Infinity;
+                        for (const pk of ['n', 'e', 's', 'w']) {
+                            const pp = getPortPoint(target, pk);
+                            const d = Math.hypot(pp.x - wpt.x, pp.y - wpt.y);
+                            if (d < bestDist) { bestDist = d; bestPort = pk; }
+                        }
+                        addLink(act.fromId, target.id, act.fromPort, bestPort);
+                    }
+                    renderUiOverlay();
+                    return;
+                }
+
+                if (act.type === 'marquee') {
+                    const rx = Math.min(act.x1, act.x2);
+                    const ry = Math.min(act.y1, act.y2);
+                    const rw = Math.abs(act.x2 - act.x1);
+                    const rh = Math.abs(act.y2 - act.y1);
+                    if (rw > 6 && rh > 6) {
+                        const hit = state.nodes.filter(n =>
+                            n.x + n.w >= rx && n.x <= rx + rw && n.y + n.h >= ry && n.y <= ry + rh && n.type !== 'zone' && n.type !== 'dmz'
+                        ).map(n => n.id);
+                        if (hit.length > 0) {
+                            state.selectedType = 'node';
+                            state.selectedIds = hit;
+                        }
+                    }
+                    renderAll();
+                    updateInspector();
+                    return;
+                }
+
+                if (act.moved || act.type === 'resize') {
+                    renderUiOverlay();
+                    updateInspector();
+                    scheduleAutoSave();
+                }
+            });
+
+            // Double-click quick inline rename
+            vp.addEventListener('dblclick', (e) => {
+                const nodeEl = e.target.closest('[data-node-id]');
+                if (nodeEl) {
+                    const nid = nodeEl.getAttribute('data-node-id');
+                    const n = state.nodes.find(x => x.id === nid);
+                    if (n) openInlineEdit('node', n, e.clientX, e.clientY);
+                    return;
+                }
+                const linkEl = e.target.closest('[data-link-id]');
+                if (linkEl) {
+                    const lid = linkEl.getAttribute('data-link-id');
+                    const l = state.links.find(x => x.id === lid);
+                    if (l) openInlineEdit('link', l, e.clientX, e.clientY);
+                }
+            });
+
+            // Wheel zoom / scroll pan
+            vp.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                if (e.ctrlKey || e.metaKey) {
+                    zoomBy(e.deltaY < 0 ? 0.08 : -0.08, e.clientX, e.clientY);
+                } else {
+                    state.panX -= e.deltaX;
+                    state.panY -= e.deltaY;
+                    updateStageTransform();
+                }
+            }, { passive: false });
+        }
+
+        function openInlineEdit(kind, obj, clientX, clientY) {
+            const vp = document.getElementById('canvas-viewport');
+            const rect = vp.getBoundingClientRect();
+            const box = document.getElementById('inline-edit-box');
+            const input = document.getElementById('inline-edit-input');
+            inlineEditTarget = { kind, id: obj.id };
+            input.value = obj.label || '';
+            box.style.left = `${Math.max(12, Math.min(rect.width - 260, clientX - rect.left - 90))}px`;
+            box.style.top = `${Math.max(12, Math.min(rect.height - 56, clientY - rect.top - 22))}px`;
+            box.classList.remove('hidden');
+            input.focus();
+            input.select();
+        }
+
+        function commitInlineEdit() {
+            const box = document.getElementById('inline-edit-box');
+            if (!inlineEditTarget || box.classList.contains('hidden')) return;
+            const val = document.getElementById('inline-edit-input').value.trim();
+            pushHistory();
+            if (inlineEditTarget.kind === 'node') {
+                const n = state.nodes.find(x => x.id === inlineEditTarget.id);
+                if (n && val) n.label = val;
+            } else if (inlineEditTarget.kind === 'link') {
+                const l = state.links.find(x => x.id === inlineEditTarget.id);
+                if (l) l.label = val;
+            }
+            inlineEditTarget = null;
+            box.classList.add('hidden');
+            renderAll();
+            updateInspector();
+            scheduleAutoSave();
+        }
+
+        function closeInlineEdit() {
+            inlineEditTarget = null;
+            document.getElementById('inline-edit-box')?.classList.add('hidden');
+        }
+
+        // ==========================================
+        // RIGHT INSPECTOR PANEL
+        // ==========================================
+        function updateInspector() {
+            const body = document.getElementById('inspector-body');
+            const titleEl = document.getElementById('inspector-title');
+            const iconEl = document.getElementById('inspector-icon');
+            body.textContent = '';
+
+            // 1. Single Node Selected
+            if (state.selectedType === 'node' && state.selectedIds.length === 1) {
+                const n = state.nodes.find(x => x.id === state.selectedIds[0]);
+                if (!n) return;
+                titleEl.textContent = 'คุณสมบัติอุปกรณ์ / โซน';
+                iconEl.className = 'fa-solid fa-cube text-google-blue text-xs';
+
+                body.innerHTML = `
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-bold mb-1">ชื่ออุปกรณ์ / หัวข้อ</label>
+                            <input type="text" id="prop-node-label" class="w-full px-3 py-1.5 rounded-lg bg-google-subtle dark:bg-google-dark-subtle border border-google-border dark:border-google-dark-border focus:border-google-blue focus:outline-none text-xs font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold mb-1">${n.type === 'note' ? 'ข้อความโน้ต (คั่นบรรทัดด้วย | )' : 'IP Address / CIDR / หมายเหตุ'}</label>
+                            <input type="text" id="prop-node-ip" placeholder="เช่น 192.168.10.1/24" class="w-full px-3 py-1.5 rounded-lg bg-google-subtle dark:bg-google-dark-subtle border border-google-border dark:border-google-dark-border focus:border-google-blue focus:outline-none text-xs font-mono">
+                        </div>
+                        ${n.type !== 'zone' && n.type !== 'dmz' && n.type !== 'note' && n.type !== 'text' ? `
+                        <div>
+                            <label class="block text-[11px] font-bold mb-1">ป้ายกำกับ VLAN / Port</label>
+                            <input type="text" id="prop-node-vlan" placeholder="เช่น VLAN 10, Trunk" class="w-full px-3 py-1.5 rounded-lg bg-google-subtle dark:bg-google-dark-subtle border border-google-border dark:border-google-dark-border focus:border-google-blue focus:outline-none text-xs font-mono">
+                        </div>` : ''}
+                        <div>
+                            <label class="block text-[11px] font-bold mb-1.5">สีประจำอุปกรณ์ / โซน</label>
+                            <div class="flex flex-wrap gap-1.5" id="prop-node-colors"></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <div>
+                                <label class="block text-[10px] opacity-75 mb-0.5">กว้าง (px)</label>
+                                <input type="number" id="prop-node-w" min="48" max="1200" class="w-full px-2.5 py-1 rounded-lg bg-google-subtle dark:bg-google-dark-subtle border border-google-border dark:border-google-dark-border text-xs font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] opacity-75 mb-0.5">สูง (px)</label>
+                                <input type="number" id="prop-node-h" min="36" max="1000" class="w-full px-2.5 py-1 rounded-lg bg-google-subtle dark:bg-google-dark-subtle border border-google-border dark:border-google-dark-border text-xs font-mono">
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-google-border dark:border-google-dark-border grid grid-cols-2 gap-2">
+                            <button type="button" onclick="bringNodeOrder('front')" class="px-2.5 py-1.5 rounded-lg border border-google-border dark:border-google-dark-border hover:bg-google-subtle dark:hover:bg-google-dark-subtle font-semibold cursor-pointer"><i class="fa-solid fa-arrow-up mr-1"></i>ไว้ด้านหน้า</button>
+                            <button type="button" onclick="bringNodeOrder('back')" class="px-2.5 py-1.5 rounded-lg border border-google-border dark:border-google-dark-border hover:bg-google-subtle dark:hover:bg-google-dark-subtle font-semibold cursor-pointer"><i class="fa-solid fa-arrow-down mr-1"></i>ไว้ด้านหลัง</button>
+                            <button type="button" onclick="duplicateSelected()" class="px-2.5 py-1.5 rounded-lg border border-google-border dark:border-google-dark-border hover:bg-google-subtle dark:hover:bg-google-dark-subtle font-semibold cursor-pointer"><i class="fa-regular fa-clone mr-1"></i>ทำซ้ำ</button>
+                            <button type="button" onclick="deleteSelected()" class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 font-semibold cursor-pointer"><i class="fa-solid fa-trash mr-1"></i>ลบออก</button>
+                        </div>
+                    </div>
+                `;
+
+                const lblInput = document.getElementById('prop-node-label');
+                const ipInput = document.getElementById('prop-node-ip');
+                const vlanInput = document.getElementById('prop-node-vlan');
+                const wInput = document.getElementById('prop-node-w');
+                const hInput = document.getElementById('prop-node-h');
+                lblInput.value = n.label || '';
+                ipInput.value = n.ip || '';
+                if (vlanInput) vlanInput.value = n.vlan || '';
+                wInput.value = n.w;
+                hInput.value = n.h;
+
+                const commitProp = () => {
+                    n.label = lblInput.value;
+                    n.ip = ipInput.value;
+                    if (vlanInput) n.vlan = vlanInput.value;
+                    n.w = Math.max(48, Number(wInput.value) || n.w);
+                    n.h = Math.max(36, Number(hInput.value) || n.h);
+                    renderAll();
+                    scheduleAutoSave();
+                };
+                [lblInput, ipInput, vlanInput, wInput, hInput].forEach(el => {
+                    if (!el) return;
+                    el.addEventListener('focus', () => pushHistory(), { once: true });
+                    el.addEventListener('input', commitProp);
+                });
+
+                const colorWrap = document.getElementById('prop-node-colors');
+                for (const c of ACCENT_PALETTE) {
+                    const sw = document.createElement('button');
+                    sw.type = 'button';
+                    sw.title = c.name;
+                    sw.className = `w-6 h-6 rounded-full border-2 cursor-pointer transition ${n.color === c.hex ? 'border-slate-900 dark:border-white scale-110' : 'border-transparent'}`;
+                    sw.style.backgroundColor = c.hex;
+                    sw.addEventListener('click', () => {
+                        pushHistory();
+                        n.color = c.hex;
+                        renderAll();
+                        updateInspector();
+                        scheduleAutoSave();
+                    });
+                    colorWrap.appendChild(sw);
+                }
+                return;
+            }
+
+            // 2. Multi-Node Selection
+            if (state.selectedType === 'node' && state.selectedIds.length > 1) {
+                titleEl.textContent = `เลือกหลายรายการ (${state.selectedIds.length})`;
+                iconEl.className = 'fa-solid fa-object-group text-google-blue text-xs';
+                body.innerHTML = `
+                    <div class="space-y-3">
+                        <p class="text-xs opacity-80">กำลังเลือกอุปกรณ์ ${state.selectedIds.length} ชิ้นพร้อมกัน สามารถลากย้าย หรือกดจัดแถวอัตโนมัติได้</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="alignSelectedNodes('centerY')" class="px-2.5 py-2 rounded-lg border border-google-border dark:border-google-dark-border hover:bg-google-subtle dark:hover:bg-google-dark-subtle font-semibold cursor-pointer">จัดเรียงแนวนอน</button>
+                            <button type="button" onclick="alignSelectedNodes('centerX')" class="px-2.5 py-2 rounded-lg border border-google-border dark:border-google-dark-border hover:bg-google-subtle dark:hover:bg-google-dark-subtle font-semibold cursor-pointer">จัดเรียงแนวตั้ง</button>
+                            <button type="button" onclick="duplicateSelected()" class="px-2.5 py-2 rounded-lg border border-google-border dark:border-google-dark-border hover:bg-google-subtle dark:hover:bg-google-dark-subtle font-semibold cursor-pointer">ทำซ้ำทั้งหมด</button>
+                            <button type="button" onclick="deleteSelected()" class="px-2.5 py-2 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 font-semibold cursor-pointer">ลบทั้งหมด</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // 3. Link Selected
+            if (state.selectedType === 'link' && state.selectedIds.length === 1) {
+                const l = state.links.find(x => x.id === state.selectedIds[0]);
+                if (!l) return;
+                titleEl.textContent = 'คุณสมบัติเส้นเชื่อม (Link)';
+                iconEl.className = 'fa-solid fa-bezier-curve text-google-blue text-xs';
+
+                body.innerHTML = `
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-bold mb-1">ป้ายกำกับสาย / Speed / VLAN</label>
+                            <input type="text" id="prop-link-label" placeholder="เช่น 1Gbps Cat6, Trunk, Wi-Fi 6" class="w-full px-3 py-1.5 rounded-lg bg-google-subtle dark:bg-google-dark-subtle border border-google-border dark:border-google-dark-border focus:border-google-blue focus:outline-none text-xs font-mono">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">รูปแบบเส้น</label>
+                                <select id="prop-link-routing" class="w-full px-2 py-1.5 rounded-lg bg-google-subtle dark:bg-google-dark-subtle border border-google-border dark:border-google-dark-border text-xs">
+                                    <option value="orthogonal">หักมุม 90° (Elbow)</option>
+                                    <option value="straight">เส้นตรง (Straight)</option>
+                                    <option value="curved">เส้นโค้ง (Bezier)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">ลักษณะเส้น</label>
+                                <select id="prop-link-style" class="w-full px-2 py-1.5 rounded-lg bg-google-subtle dark:bg-google-dark-subtle border border-google-border dark:border-google-dark-border text-xs">
+                                    <option value="solid">เส้นทึบ (Solid)</option>
+                                    <option value="dashed">เส้นประ (Dashed)</option>
+                                    <option value="dotted">เส้นจุด (Wireless)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">หัวลูกศร</label>
+                                <select id="prop-link-arrow" class="w-full px-2 py-1.5 rounded-lg bg-google-subtle dark:bg-google-dark-subtle border border-google-border dark:border-google-dark-border text-xs">
+                                    <option value="end">ปลายทาง (→)</option>
+                                    <option value="both">สองทาง (↔)</option>
+                                    <option value="none">ไม่มีลูกศร (—)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold mb-1">ความหนา (px)</label>
+                                <input type="number" id="prop-link-width" min="1" max="6" step="0.5" class="w-full px-2.5 py-1.5 rounded-lg bg-google-subtle dark:bg-google-dark-subtle border border-google-border dark:border-google-dark-border text-xs font-mono">
+                            </div>
+                        </div>
+                        <label class="flex items-center justify-between p-2.5 rounded-xl border border-google-border dark:border-google-dark-border cursor-pointer">
+                            <span class="font-semibold">แอนิเมชัน Packet วิ่งตามสาย</span>
+                            <input type="checkbox" id="prop-link-anim" class="w-4 h-4 accent-google-blue">
+                        </label>
+                        <div>
+                            <label class="block text-[11px] font-bold mb-1.5">สีเส้นเชื่อม</label>
+                            <div class="flex flex-wrap gap-1.5" id="prop-link-colors"></div>
+                        </div>
+                        <div class="pt-2 border-t border-google-border dark:border-google-dark-border grid grid-cols-2 gap-2">
+                            <button type="button" onclick="reverseSelectedLink()" class="px-2.5 py-1.5 rounded-lg border border-google-border dark:border-google-dark-border hover:bg-google-subtle dark:hover:bg-google-dark-subtle font-semibold cursor-pointer"><i class="fa-solid fa-arrows-left-right mr-1"></i>สลับทิศ</button>
+                            <button type="button" onclick="deleteSelected()" class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 font-semibold cursor-pointer"><i class="fa-solid fa-trash mr-1"></i>ลบเส้น</button>
+                        </div>
+                    </div>
+                `;
+
+                const lbl = document.getElementById('prop-link-label');
+                const rSel = document.getElementById('prop-link-routing');
+                const sSel = document.getElementById('prop-link-style');
+                const aSel = document.getElementById('prop-link-arrow');
+                const wInp = document.getElementById('prop-link-width');
+                const animChk = document.getElementById('prop-link-anim');
+                lbl.value = l.label || '';
+                rSel.value = l.routing || 'orthogonal';
+                sSel.value = l.style || 'solid';
+                aSel.value = l.arrow || 'end';
+                wInp.value = l.width || 2.2;
+                animChk.checked = Boolean(l.animated);
+
+                lbl.addEventListener('focus', () => pushHistory(), { once: true });
+                lbl.addEventListener('input', () => { l.label = lbl.value; renderLinks(); scheduleAutoSave(); });
+                [rSel, sSel, aSel, wInp, animChk].forEach(el => {
+                    el.addEventListener('change', () => {
+                        pushHistory();
+                        l.routing = rSel.value;
+                        l.style = sSel.value;
+                        l.arrow = aSel.value;
+                        l.width = Math.max(1, Math.min(8, Number(wInp.value) || 2.2));
+                        l.animated = animChk.checked;
+                        renderLinks();
+                        scheduleAutoSave();
+                    });
+                });
+
+                const cWrap = document.getElementById('prop-link-colors');
+                for (const c of ACCENT_PALETTE) {
+                    const sw = document.createElement('button');
+                    sw.type = 'button';
+                    sw.className = `w-6 h-6 rounded-full border-2 cursor-pointer transition ${l.color === c.hex ? 'border-slate-900 dark:border-white scale-110' : 'border-transparent'}`;
+                    sw.style.backgroundColor = c.hex;
+                    sw.addEventListener('click', () => {
+                        pushHistory();
+                        l.color = c.hex;
+                        renderLinks();
+                        updateInspector();
+                        scheduleAutoSave();
+                    });
+                    cWrap.appendChild(sw);
+                }
+                return;
+            }
+
+            // 4. Default: Page & Diagram Inspector
+            titleEl.textContent = 'ตั้งค่าหน้ากระดาษ & สรุปผัง';
+            iconEl.className = 'fa-solid fa-file-lines text-google-blue text-xs';
+
+            const pageOptions = PAGE_PRESETS.map(p => `<option value="${p.id}" ${state.page.preset === p.id ? 'selected' : ''}>${p.label}</option>`).join('');
+            const themeOptions = Object.entries(PAPER_THEMES).map(([k, v]) => `<option value="${k}" ${state.theme === k ? 'selected' : ''}>${v.label}</option>`).join('');
+
+            const deviceRows = state.nodes
+                .filter(n => !['zone', 'dmz', 'note', 'text'].includes(n.type))
+                .map(n => `
+                    <tr class="border-b border-google-border/50 dark:border-google-dark-border/60 hover:bg-google-subtle/60 dark:hover:bg-google-dark-subtle/60 cursor-pointer" data-jump-node="${n.id}">
+                        <td class="py-1.5 pr-2 font-semibold truncate max-w-[110px]">${escapeHtml(n.label)}</td>
+                        <td class="py-1.5 font-mono text-[10.5px] text-sky-600 dark:text-sky-400 truncate max-w-[110px]">${escapeHtml(n.ip || '-')}</td>
+                    </tr>
+                `).join('');
+
+            body.innerHTML = `
+                <div class="space-y-4">
+                    <div class="space-y-2.5">
+                        <div class="text-[11px] font-heading font-bold uppercase tracking-wider text-google-text-muted dark:text-google-dark-text-muted">ขนาดกระดาษ (Diagram Page)</div>
+                        <select id="page-preset-select" class="w-full px-2.5 py-1.5 rounded-lg bg-google-subtle dark:bg-google-dark-subtle border border-google-border dark:border-google-dark-border text-xs font-medium">
+                            ${pageOptions}
+                        </select>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[10px] opacity-75 mb-0.5">กว้าง (inch)</label>
+                                <input type="number" id="page-win" step="0.5" min="4" max="30" value="${state.page.wIn}" class="w-full px-2.5 py-1 rounded-lg bg-google-subtle dark:bg-google-dark-subtle border border-google-border dark:border-google-dark-border text-xs font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] opacity-75 mb-0.5">สูง (inch)</label>
+                                <input type="number" id="page-hin" step="0.5" min="4" max="30" value="${state.page.hIn}" class="w-full px-2.5 py-1 rounded-lg bg-google-subtle dark:bg-google-dark-subtle border border-google-border dark:border-google-dark-border text-xs font-mono">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-google-border dark:border-google-dark-border">
+                        <div class="text-[11px] font-heading font-bold uppercase tracking-wider text-google-text-muted dark:text-google-dark-text-muted">ธีมกระดาษ &amp; ตาราง</div>
+                        <select id="paper-theme-select" class="w-full px-2.5 py-1.5 rounded-lg bg-google-subtle dark:bg-google-dark-subtle border border-google-border dark:border-google-dark-border text-xs font-medium">
+                            ${themeOptions}
+                        </select>
+                        <label class="flex items-center justify-between pt-1 cursor-pointer">
+                            <span>แสดงไม้บรรทัด (Rulers inch)</span>
+                            <input type="checkbox" id="chk-rulers" ${state.showRulers ? 'checked' : ''} class="w-4 h-4 accent-google-blue">
+                        </label>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-google-border dark:border-google-dark-border">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-heading font-bold uppercase tracking-wider text-google-text-muted dark:text-google-dark-text-muted">ตารางอุปกรณ์ &amp; IP (${state.nodes.filter(n => !['zone', 'dmz', 'note', 'text'].includes(n.type)).length})</span>
+                        </div>
+                        <div class="max-h-56 overflow-y-auto rounded-xl border border-google-border dark:border-google-dark-border px-2.5 py-1 bg-google-bg/60 dark:bg-google-dark-bg/40">
+                            ${deviceRows ? `<table class="w-full text-left text-[11px]"><tbody>${deviceRows}</tbody></table>` : '<div class="py-4 text-center opacity-60 text-[11px]">ยังไม่มีอุปกรณ์บนกระดาษ</div>'}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('page-preset-select').addEventListener('change', (e) => {
+                const p = PAGE_PRESETS.find(x => x.id === e.target.value);
+                if (!p) return;
+                pushHistory();
+                state.page = { preset: p.id, wIn: p.wIn, hIn: p.hIn, w: Math.round(p.wIn * DPI), h: Math.round(p.hIn * DPI) };
+                renderAll();
+                fitPage();
+                updateInspector();
+                scheduleAutoSave();
+            });
+
+            const applyCustomInch = () => {
+                const wIn = Math.max(4, Math.min(30, Number(document.getElementById('page-win').value) || 11));
+                const hIn = Math.max(4, Math.min(30, Number(document.getElementById('page-hin').value) || 8.5));
+                state.page = { preset: 'custom', wIn, hIn, w: Math.round(wIn * DPI), h: Math.round(hIn * DPI) };
+                renderAll();
+                fitPage();
+                scheduleAutoSave();
+            };
+            document.getElementById('page-win').addEventListener('change', applyCustomInch);
+            document.getElementById('page-hin').addEventListener('change', applyCustomInch);
+
+            document.getElementById('paper-theme-select').addEventListener('change', (e) => {
+                pushHistory();
+                state.theme = e.target.value;
+                renderAll();
+                scheduleAutoSave();
+            });
+
+            document.getElementById('chk-rulers').addEventListener('change', (e) => {
+                state.showRulers = e.target.checked;
+                renderRulers();
+            });
+
+            body.querySelectorAll('[data-jump-node]').forEach(row => {
+                row.addEventListener('click', () => {
+                    state.selectedType = 'node';
+                    state.selectedIds = [row.getAttribute('data-jump-node')];
+                    renderAll();
+                    updateInspector();
+                });
+            });
+        }
+
+        function escapeHtml(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function alignSelectedNodes(mode) {
+            if (state.selectedType !== 'node' || state.selectedIds.length < 2) return;
+            pushHistory();
+            const sel = state.nodes.filter(n => state.selectedIds.includes(n.id));
+            if (mode === 'centerY') {
+                const avgCy = sel.reduce((a, n) => a + n.y + n.h / 2, 0) / sel.length;
+                sel.forEach(n => { n.y = snapVal(avgCy - n.h / 2); });
+            } else if (mode === 'centerX') {
+                const avgCx = sel.reduce((a, n) => a + n.x + n.w / 2, 0) / sel.length;
+                sel.forEach(n => { n.x = snapVal(avgCx - n.w / 2); });
+            }
+            renderAll();
+            scheduleAutoSave();
+        }
+
+        function reverseSelectedLink() {
+            if (state.selectedType !== 'link' || state.selectedIds.length !== 1) return;
+            const l = state.links.find(x => x.id === state.selectedIds[0]);
+            if (!l) return;
+            pushHistory();
+            [l.from, l.to] = [l.to, l.from];
+            [l.fromPort, l.toPort] = [l.toPort, l.fromPort];
+            renderLinks();
+            scheduleAutoSave();
+        }
+
+        // ==========================================
+        // EXPORT PNG / SVG / PDF / JSON
+        // ==========================================
+        function buildCleanExportSvg() {
+            const orig = document.getElementById('diagram-svg');
+            const clone = orig.cloneNode(true);
+            clone.querySelector('#layer-ui')?.remove();
+            clone.querySelector('#page-margin-guide')?.remove();
+            const gridEl = clone.querySelector('#grid-overlay');
+            if (gridEl) gridEl.remove();
+
+            // Strip any animateMotion for static PNG snapshot if needed, keep clean XML
+            const style = createSvgEl('style');
+            style.textContent = `text { font-family: 'Sarabun', 'Kanit', 'Inter', system-ui, sans-serif; }`;
+            clone.insertBefore(style, clone.firstChild);
+            return clone;
+        }
+
+        function downloadBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function safeSlug() {
+            return (state.title || 'network-diagram').toLowerCase().replace(/[^a-z0-9ก-๙_-]+/gi, '-').replace(/^-|-$/g, '') || 'network-diagram';
+        }
+
+        function exportSvg() {
+            const cleanSvg = buildCleanExportSvg();
+            const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(cleanSvg);
+            downloadBlob(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }), `${safeSlug()}.svg`);
+            showToast('ส่งออกไฟล์ SVG เวกเตอร์แล้ว', 'success');
+        }
+
+        function exportPng(scale = 2) {
+            const cleanSvg = buildCleanExportSvg();
+            const xml = new XMLSerializer().serializeToString(cleanSvg);
+            const svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(svgBlob);
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = state.page.w * scale;
+                canvas.height = state.page.h * scale;
+                const ctx = canvas.getContext('2d');
+                ctx.scale(scale, scale);
+                ctx.drawImage(img, 0, 0);
+                URL.revokeObjectURL(url);
+                canvas.toBlob((pngBlob) => {
+                    if (pngBlob) {
+                        downloadBlob(pngBlob, `${safeSlug()}-${scale}x.png`);
+                        showToast(`ส่งออกภาพ PNG (${canvas.width}×${canvas.height} px) สำเร็จ`, 'success');
+                    }
+                }, 'image/png');
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(url);
+                showToast('ไม่สามารถแปลงภาพ PNG ได้', 'error');
+            };
+            img.src = url;
+        }
+
+        function printPdf() {
+            const pc = document.getElementById('print-container');
+            pc.textContent = '';
+            const cleanSvg = buildCleanExportSvg();
+            cleanSvg.removeAttribute('width');
+            cleanSvg.removeAttribute('height');
+            pc.appendChild(cleanSvg);
+            setTimeout(() => window.print(), 80);
+        }
+
+        function exportJson() {
+            const payload = {
+                app: 'Feel Network Diagram Studio',
+                version: 1,
+                exportedAt: new Date().toISOString(),
+                diagram: JSON.parse(cloneDiagramSnapshot())
+            };
+            downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' }), `${safeSlug()}.json`);
+            showToast('บันทึกไฟล์โปรเจกต์ .json แล้ว', 'success');
+        }
+
+        function importJsonFile(event) {
+            const file = event.target.files && event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || '{}'));
+                    const diag = parsed.diagram || parsed;
+                    if (!Array.isArray(diag.nodes) || !Array.isArray(diag.links)) {
+                        throw new Error('Invalid diagram format');
+                    }
+                    pushHistory();
+                    applySnapshot(JSON.stringify(diag));
+                    fitPage();
+                    showToast(`เปิดไฟล์ ${file.name} สำเร็จ`, 'success');
+                } catch (_) {
+                    showToast('ไฟล์ .json ไม่ใช่รูปแบบ Network Diagram ที่รองรับ', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // ==========================================
+        // 5 READY-TO-USE NETWORK TEMPLATES
+        // ==========================================
+        const TEMPLATES = [
+            {
+                id: 'campus-vlan',
+                name: 'Enterprise Campus VLAN & DMZ',
+                badge: 'ยอดนิยม • 11×8.5 in',
+                desc: 'ผังเครือข่ายองค์กรมาตรฐาน: Internet → Firewall → L3 Core Switch + DMZ Web Server → Access Switches, Wi-Fi AP & Office VLANs',
+                color: '#1a73e8',
+                build: () => ({
+                    title: 'Enterprise Campus VLAN & DMZ',
+                    theme: 'white',
+                    page: { preset: 'letter-land', wIn: 11, hIn: 8.5, w: 1056, h: 816 },
+                    nodes: [
+                        { id: 'z_dmz', type: 'dmz', label: 'DMZ Segment (Public Services)', ip: '10.0.20.0/24', color: '#dc2626', x: 708, y: 120, w: 300, h: 252 },
+                        { id: 'z_v10', type: 'zone', label: 'VLAN 10 — Office & Admin', ip: '192.168.10.0/24', color: '#1a73e8', x: 48, y: 456, w: 468, h: 312 },
+                        { id: 'z_v20', type: 'zone', label: 'VLAN 20 — Wireless & Staff', ip: '192.168.20.0/24', color: '#059669', x: 540, y: 456, w: 468, h: 312 },
+                        { id: 'n_cloud', type: 'cloud', label: 'Internet WAN', ip: '203.0.113.0/29', color: '#0284c7', x: 120, y: 48, w: 132, h: 96 },
+                        { id: 'n_fw', type: 'firewall', label: 'Edge-Firewall', ip: '203.0.113.1', vlan: 'NAT/ACL', color: '#dc2626', x: 324, y: 48, w: 108, h: 96 },
+                        { id: 'n_core', type: 'l3switch', label: 'Core-L3-Switch', ip: '10.0.0.1/16', vlan: 'OSPF', color: '#4f46e5', x: 480, y: 216, w: 112, h: 96 },
+                        { id: 'n_lb', type: 'loadbalancer', label: 'Nginx-LB', ip: '10.0.20.10', vlan: 'HTTPS', color: '#7c3aed', x: 732, y: 168, w: 108, h: 92 },
+                        { id: 'n_web', type: 'server', label: 'Web-App-SRV', ip: '10.0.20.11', vlan: 'Ubuntu', color: '#1a73e8', x: 876, y: 168, w: 108, h: 96 },
+                        { id: 'n_db', type: 'database', label: 'PostgreSQL-DB', ip: '10.0.30.20', vlan: 'Private', color: '#059669', x: 876, y: 276, w: 108, h: 90 },
+                        { id: 'n_sw1', type: 'switch', label: 'Access-SW-01', ip: '192.168.10.2', vlan: 'VLAN 10', color: '#0284c7', x: 228, y: 492, w: 108, h: 88 },
+                        { id: 'n_pc1', type: 'pc', label: 'Admin-PC-01', ip: '192.168.10.101', color: '#475569', x: 72, y: 636, w: 104, h: 92 },
+                        { id: 'n_nas', type: 'nas', label: 'Backup-NAS', ip: '192.168.10.50', color: '#d97706', x: 228, y: 636, w: 108, h: 92 },
+                        { id: 'n_prt', type: 'printer', label: 'Office-Printer', ip: '192.168.10.88', color: '#475569', x: 384, y: 636, w: 104, h: 92 },
+                        { id: 'n_sw2', type: 'switch', label: 'PoE-SW-02', ip: '192.168.20.2', vlan: 'VLAN 20', color: '#059669', x: 720, y: 492, w: 108, h: 88 },
+                        { id: 'n_ap', type: 'ap', label: 'WiFi-6-AP', ip: '192.168.20.10', vlan: 'SSID Staff', color: '#059669', x: 564, y: 636, w: 108, h: 92 },
+                        { id: 'n_nb', type: 'laptop', label: 'Engineer-NB', ip: '192.168.20.55', color: '#334155', x: 720, y: 636, w: 108, h: 92 },
+                        { id: 'n_ph', type: 'mobile', label: 'Mobile-Client', ip: 'DHCP Wi-Fi', color: '#059669', x: 876, y: 636, w: 104, h: 92 }
+                    ],
+                    links: [
+                        { id: 'l1', from: 'n_cloud', to: 'n_fw', fromPort: 'e', toPort: 'w', label: 'Fiber 1G', routing: 'straight', style: 'solid', arrow: 'both', color: '#0284c7', width: 2.5, animated: true },
+                        { id: 'l2', from: 'n_fw', to: 'n_core', fromPort: 's', toPort: 'n', label: '10G Trunk', routing: 'orthogonal', style: 'solid', arrow: 'both', color: '#dc2626', width: 2.6, animated: true },
+                        { id: 'l3', from: 'n_core', to: 'n_lb', fromPort: 'e', toPort: 'w', label: 'DMZ VLAN 200', routing: 'orthogonal', style: 'solid', arrow: 'both', color: '#7c3aed', width: 2.2 },
+                        { id: 'l4', from: 'n_lb', to: 'n_web', fromPort: 'e', toPort: 'w', label: 'HTTP/80', routing: 'straight', style: 'solid', arrow: 'end', color: '#1a73e8', width: 2 },
+                        { id: 'l5', from: 'n_web', to: 'n_db', fromPort: 's', toPort: 'n', label: 'SQL :5432', routing: 'straight', style: 'dashed', arrow: 'both', color: '#059669', width: 2 },
+                        { id: 'l6', from: 'n_core', to: 'n_sw1', fromPort: 's', toPort: 'n', label: '802.1Q Trunk', routing: 'orthogonal', style: 'solid', arrow: 'both', color: '#1a73e8', width: 2.4 },
+                        { id: 'l7', from: 'n_core', to: 'n_sw2', fromPort: 's', toPort: 'n', label: '802.1Q Trunk', routing: 'orthogonal', style: 'solid', arrow: 'both', color: '#059669', width: 2.4 },
+                        { id: 'l8', from: 'n_sw1', to: 'n_pc1', fromPort: 's', toPort: 'n', label: 'Cat6', routing: 'orthogonal', style: 'solid', arrow: 'none', color: '#475569', width: 1.8 },
+                        { id: 'l9', from: 'n_sw1', to: 'n_nas', fromPort: 's', toPort: 'n', label: '1Gbps', routing: 'straight', style: 'solid', arrow: 'both', color: '#d97706', width: 2 },
+                        { id: 'l10', from: 'n_sw1', to: 'n_prt', fromPort: 's', toPort: 'n', label: 'Cat6', routing: 'orthogonal', style: 'solid', arrow: 'none', color: '#475569', width: 1.8 },
+                        { id: 'l11', from: 'n_sw2', to: 'n_ap', fromPort: 's', toPort: 'n', label: 'PoE+ 1G', routing: 'orthogonal', style: 'solid', arrow: 'none', color: '#059669', width: 2 },
+                        { id: 'l12', from: 'n_ap', to: 'n_nb', fromPort: 'e', toPort: 'w', label: 'Wi-Fi 6', routing: 'straight', style: 'dotted', arrow: 'both', color: '#059669', width: 2 },
+                        { id: 'l13', from: 'n_nb', to: 'n_ph', fromPort: 'e', toPort: 'w', label: 'Wi-Fi 6', routing: 'straight', style: 'dotted', arrow: 'both', color: '#059669', width: 2 }
+                    ]
+                })
+            },
+            {
+                id: 'iot-vending',
+                name: 'IoT ESP32 & Smart Vending System',
+                badge: 'โครงงาน ปวช./ปวส.',
+                desc: 'สถาปัตยกรรมตู้กดสินค้าอัตโนมัติ QR PromptPay + หยอดเหรียญ ควบคุมด้วย ESP32/ESP8266 เชื่อมต่อ Wi-Fi Router และ Cloud API',
+                color: '#d97706',
+                build: () => ({
+                    title: 'IoT ESP32 Smart Vending Architecture',
+                    theme: 'white',
+                    page: { preset: 'letter-land', wIn: 11, hIn: 8.5, w: 1056, h: 816 },
+                    nodes: [
+                        { id: 'z_hw', type: 'zone', label: 'Hardware Layer — ตู้กดอัตโนมัติ (ESP32)', ip: 'GPIO Pinout Control', color: '#d97706', x: 372, y: 396, w: 612, h: 360 },
+                        { id: 'n_cloud', type: 'cloud', label: 'PromptPay & Webhook API', ip: 'HTTPS / MQTT', color: '#0284c7', x: 108, y: 84, w: 144, h: 96 },
+                        { id: 'n_rtr', type: 'router', label: 'Wi-Fi Router', ip: '192.168.40.1', vlan: '2.4GHz', color: '#1a73e8', x: 396, y: 84, w: 108, h: 96 },
+                        { id: 'n_srv', type: 'server', label: 'Telemetry Web Server', ip: '192.168.40.10', vlan: 'Dashboard', color: '#4f46e5', x: 744, y: 84, w: 112, h: 96 },
+                        { id: 'n_ph', type: 'mobile', label: 'ลูกค้าสแกน QR จ่าย', ip: 'Mobile Banking', color: '#059669', x: 120, y: 276, w: 116, h: 96 },
+                        { id: 'n_esp', type: 'iot', label: 'ESP32 Main MCU', ip: '192.168.40.25', vlan: 'Wi-Fi STA', color: '#d97706', x: 612, y: 444, w: 120, h: 96 },
+                        { id: 'n_coin', type: 'vm', label: 'Coin Acceptor', ip: 'GPIO 14 (Pulse)', color: '#059669', x: 420, y: 624, w: 112, h: 92 },
+                        { id: 'n_srv1', type: 'vm', label: 'Servo MG996R', ip: 'GPIO 26 (PWM)', color: '#dc2626', x: 616, y: 624, w: 112, h: 92 },
+                        { id: 'n_ir', type: 'vm', label: 'IR Sensor + I2C LCD', ip: 'GPIO 27 / SDA-SCL', color: '#7c3aed', x: 816, y: 624, w: 128, h: 92 },
+                        { id: 'n_note', type: 'note', label: 'สรุปขั้นตอนการทำงาน', ip: '1. สแกน QR หรือหยอดเหรียญ|2. Cloud แจ้งยืนยันยอดเข้า ESP32|3. Servo หมุนจ่าย & IR ตรวจรับสินค้า', color: '#d97706', x: 60, y: 504, w: 264, h: 120 }
+                    ],
+                    links: [
+                        { id: 'li1', from: 'n_cloud', to: 'n_rtr', fromPort: 'e', toPort: 'w', label: 'Internet', routing: 'straight', style: 'solid', arrow: 'both', color: '#0284c7', width: 2.4, animated: true },
+                        { id: 'li2', from: 'n_rtr', to: 'n_srv', fromPort: 'e', toPort: 'w', label: 'LAN 1Gbps', routing: 'straight', style: 'solid', arrow: 'both', color: '#4f46e5', width: 2.2 },
+                        { id: 'li3', from: 'n_ph', to: 'n_cloud', fromPort: 'n', toPort: 's', label: 'QR Payment', routing: 'straight', style: 'dotted', arrow: 'end', color: '#059669', width: 2.4, animated: true },
+                        { id: 'li4', from: 'n_rtr', to: 'n_esp', fromPort: 's', toPort: 'n', label: 'Wi-Fi 2.4GHz / MQTT', routing: 'orthogonal', style: 'dotted', arrow: 'both', color: '#d97706', width: 2.4, animated: true },
+                        { id: 'li5', from: 'n_coin', to: 'n_esp', fromPort: 'n', toPort: 's', label: 'Interrupt', routing: 'orthogonal', style: 'solid', arrow: 'end', color: '#059669', width: 2 },
+                        { id: 'li6', from: 'n_esp', to: 'n_srv1', fromPort: 's', toPort: 'n', label: 'PWM 50Hz', routing: 'straight', style: 'solid', arrow: 'end', color: '#dc2626', width: 2.2 },
+                        { id: 'li7', from: 'n_esp', to: 'n_ir', fromPort: 's', toPort: 'n', label: 'Feedback / I2C', routing: 'orthogonal', style: 'solid', arrow: 'both', color: '#7c3aed', width: 2 }
+                    ]
+                })
+            },
+            {
+                id: 'cctv-subnet',
+                name: 'Municipal CCTV Surveillance Network',
+                badge: 'ระบบกล้องเทศบาล',
+                desc: 'เครือข่ายกล้องวงจรปิด IP Camera ผ่าน PoE Switch & Fiber Ring เข้าเครื่องบันทึก NVR และศูนย์มอนิเตอร์',
+                color: '#dc2626',
+                build: () => ({
+                    title: 'Municipal CCTV Surveillance Subnet',
+                    theme: 'white',
+                    page: { preset: 'letter-land', wIn: 11, hIn: 8.5, w: 1056, h: 816 },
+                    nodes: [
+                        { id: 'zc1', type: 'zone', label: 'Monitoring & NVR Core (VLAN 30)', ip: '192.168.30.0/24', color: '#4f46e5', x: 60, y: 60, w: 936, h: 264 },
+                        { id: 'zc2', type: 'zone', label: 'Field PoE Edge Cameras (RTSP / HLS)', ip: 'PoE+ 802.3at', color: '#dc2626', x: 60, y: 408, w: 936, h: 336 },
+                        { id: 'nc_srv', type: 'server', label: 'VMS / HLS Streamer', ip: '192.168.30.5', color: '#4f46e5', x: 132, y: 144, w: 120, h: 96 },
+                        { id: 'nc_nvr', type: 'nas', label: 'NVR RAID Storage', ip: '192.168.30.10', color: '#d97706', x: 384, y: 144, w: 120, h: 96 },
+                        { id: 'nc_core', type: 'l3switch', label: 'CCTV Core Fiber SW', ip: '192.168.30.1', color: '#1a73e8', x: 648, y: 144, w: 120, h: 96 },
+                        { id: 'nc_pc', type: 'pc', label: 'Control Center 20-Ch', ip: '192.168.30.20', color: '#475569', x: 852, y: 144, w: 116, h: 96 },
+                        { id: 'nc_sw1', type: 'switch', label: 'Zone-North PoE SW', ip: '192.168.30.31', color: '#0284c7', x: 228, y: 456, w: 120, h: 88 },
+                        { id: 'nc_sw2', type: 'switch', label: 'Zone-South PoE SW', ip: '192.168.30.32', color: '#0284c7', x: 696, y: 456, w: 120, h: 88 },
+                        { id: 'nc_c1', type: 'cctv', label: 'Water-Level CAM-01', ip: '192.168.30.101', color: '#dc2626', x: 108, y: 612, w: 112, h: 92 },
+                        { id: 'nc_c2', type: 'cctv', label: 'Traffic CAM-02', ip: '192.168.30.102', color: '#dc2626', x: 324, y: 612, w: 112, h: 92 },
+                        { id: 'nc_c3', type: 'cctv', label: 'School Zone CAM-03', ip: '192.168.30.103', color: '#dc2626', x: 588, y: 612, w: 112, h: 92 },
+                        { id: 'nc_c4', type: 'cctv', label: 'Safety Zone CAM-04', ip: '192.168.30.104', color: '#dc2626', x: 804, y: 612, w: 112, h: 92 }
+                    ],
+                    links: [
+                        { id: 'lc1', from: 'nc_core', to: 'nc_nvr', fromPort: 'w', toPort: 'e', label: '10G SFP+', routing: 'straight', style: 'solid', arrow: 'both', color: '#d97706', width: 2.5, animated: true },
+                        { id: 'lc2', from: 'nc_nvr', to: 'nc_srv', fromPort: 'w', toPort: 'e', label: 'RTSP → HLS', routing: 'straight', style: 'solid', arrow: 'end', color: '#4f46e5', width: 2.2 },
+                        { id: 'lc3', from: 'nc_core', to: 'nc_pc', fromPort: 'e', toPort: 'w', label: '1Gbps', routing: 'straight', style: 'solid', arrow: 'end', color: '#475569', width: 2 },
+                        { id: 'lc4', from: 'nc_sw1', to: 'nc_core', fromPort: 'n', toPort: 's', label: 'Fiber Optic', routing: 'orthogonal', style: 'solid', arrow: 'end', color: '#0284c7', width: 2.5, animated: true },
+                        { id: 'lc5', from: 'nc_sw2', to: 'nc_core', fromPort: 'n', toPort: 's', label: 'Fiber Optic', routing: 'orthogonal', style: 'solid', arrow: 'end', color: '#0284c7', width: 2.5, animated: true },
+                        { id: 'lc6', from: 'nc_c1', to: 'nc_sw1', fromPort: 'n', toPort: 's', label: 'PoE', routing: 'orthogonal', style: 'solid', arrow: 'end', color: '#dc2626', width: 2 },
+                        { id: 'lc7', from: 'nc_c2', to: 'nc_sw1', fromPort: 'n', toPort: 's', label: 'PoE', routing: 'orthogonal', style: 'solid', arrow: 'end', color: '#dc2626', width: 2 },
+                        { id: 'lc8', from: 'nc_c3', to: 'nc_sw2', fromPort: 'n', toPort: 's', label: 'PoE', routing: 'orthogonal', style: 'solid', arrow: 'end', color: '#dc2626', width: 2 },
+                        { id: 'lc9', from: 'nc_c4', to: 'nc_sw2', fromPort: 'n', toPort: 's', label: 'PoE', routing: 'orthogonal', style: 'solid', arrow: 'end', color: '#dc2626', width: 2 }
+                    ]
+                })
+            },
+            {
+                id: 'soho-home',
+                name: 'Home / SOHO Fiber & Mesh Wi-Fi',
+                badge: 'เครือข่ายบ้าน / ออฟฟิศ',
+                desc: 'ผังอินเทอร์เน็ตบ้านและโฮมออฟฟิศ: ISP ONT Bridge → Main Router → NAS Storage, Desktop PC และ Mesh Wi-Fi',
+                color: '#059669',
+                build: () => ({
+                    title: 'Home & SOHO Fiber Mesh Topology',
+                    theme: 'white',
+                    page: { preset: 'letter-land', wIn: 11, hIn: 8.5, w: 1056, h: 816 },
+                    nodes: [
+                        { id: 'ns_isp', type: 'cloud', label: 'AIS / True Fiber ISP', ip: '1000/500 Mbps', color: '#0284c7', x: 96, y: 144, w: 144, h: 96 },
+                        { id: 'ns_ont', type: 'modem', label: 'Fiber ONT (Bridge)', ip: 'Optical GPON', color: '#0891b2', x: 324, y: 144, w: 108, h: 96 },
+                        { id: 'ns_rtr', type: 'router', label: 'Main Gigabit Router', ip: '192.168.1.1/24', vlan: 'DHCP', color: '#1a73e8', x: 540, y: 144, w: 112, h: 96 },
+                        { id: 'ns_vpn', type: 'vpn', label: 'WireGuard Home VPN', ip: '10.8.0.1/24', color: '#4338ca', x: 780, y: 144, w: 116, h: 96 },
+                        { id: 'ns_pc', type: 'pc', label: 'Workstation PC', ip: '192.168.1.10', color: '#475569', x: 180, y: 468, w: 112, h: 96 },
+                        { id: 'ns_nas', type: 'nas', label: 'Home NAS Server', ip: '192.168.1.50', color: '#d97706', x: 396, y: 468, w: 112, h: 96 },
+                        { id: 'ns_ap', type: 'ap', label: 'Mesh Wi-Fi 6 Node', ip: '192.168.1.2', color: '#059669', x: 636, y: 468, w: 116, h: 96 },
+                        { id: 'ns_nb', type: 'laptop', label: 'MacBook / Notebook', ip: '192.168.1.112', color: '#334155', x: 540, y: 648, w: 112, h: 92 },
+                        { id: 'ns_ph', type: 'mobile', label: 'Smartphones', ip: '192.168.1.115', color: '#059669', x: 744, y: 648, w: 108, h: 92 }
+                    ],
+                    links: [
+                        { id: 'ls1', from: 'ns_isp', to: 'ns_ont', fromPort: 'e', toPort: 'w', label: 'Fiber FTTH', routing: 'straight', style: 'solid', arrow: 'both', color: '#0284c7', width: 2.5, animated: true },
+                        { id: 'ls2', from: 'ns_ont', to: 'ns_rtr', fromPort: 'e', toPort: 'w', label: 'PPPoE 2.5G', routing: 'straight', style: 'solid', arrow: 'both', color: '#1a73e8', width: 2.5 },
+                        { id: 'ls3', from: 'ns_rtr', to: 'ns_vpn', fromPort: 'e', toPort: 'w', label: 'UDP :51820', routing: 'straight', style: 'dashed', arrow: 'both', color: '#4338ca', width: 2 },
+                        { id: 'ls4', from: 'ns_rtr', to: 'ns_pc', fromPort: 's', toPort: 'n', label: 'Cat6A 2.5G', routing: 'orthogonal', style: 'solid', arrow: 'both', color: '#475569', width: 2.2 },
+                        { id: 'ls5', from: 'ns_rtr', to: 'ns_nas', fromPort: 's', toPort: 'n', label: 'Cat6 1G', routing: 'orthogonal', style: 'solid', arrow: 'both', color: '#d97706', width: 2.2 },
+                        { id: 'ls6', from: 'ns_rtr', to: 'ns_ap', fromPort: 's', toPort: 'n', label: 'Wired Backhaul', routing: 'orthogonal', style: 'solid', arrow: 'both', color: '#059669', width: 2.4 },
+                        { id: 'ls7', from: 'ns_ap', to: 'ns_nb', fromPort: 's', toPort: 'n', label: '5GHz AX', routing: 'orthogonal', style: 'dotted', arrow: 'both', color: '#059669', width: 2 },
+                        { id: 'ls8', from: 'ns_ap', to: 'ns_ph', fromPort: 's', toPort: 'n', label: 'Wi-Fi 6', routing: 'orthogonal', style: 'dotted', arrow: 'both', color: '#059669', width: 2 }
+                    ]
+                })
+            },
+            {
+                id: 'blueprint-cloud',
+                name: 'Cloud Web Stack & DB Replication (Blueprint)',
+                badge: 'ธีม Blueprint',
+                desc: 'ผัง Production Web Architecture แบบพิมพ์เขียว: CDN/WAF → Load Balancer → Docker App Cluster → Primary/Replica Database',
+                color: '#4f46e5',
+                build: () => ({
+                    title: 'Production Cloud Stack (Blueprint)',
+                    theme: 'blueprint',
+                    page: { preset: 'letter-land', wIn: 11, hIn: 8.5, w: 1056, h: 816 },
+                    nodes: [
+                        { id: 'zb1', type: 'zone', label: 'VPC Private Subnet — Application Tier', ip: '10.20.0.0/16', color: '#38bdf8', x: 372, y: 120, w: 300, h: 552 },
+                        { id: 'zb2', type: 'zone', label: 'Database Tier (Encrypted)', ip: '10.20.30.0/24', color: '#34d399', x: 720, y: 120, w: 276, h: 552 },
+                        { id: 'nb_cl', type: 'cloud', label: 'Cloudflare WAF/CDN', ip: 'Anycast DNS', color: '#38bdf8', x: 72, y: 348, w: 144, h: 96 },
+                        { id: 'nb_lb', type: 'loadbalancer', label: 'HAProxy / Nginx LB', ip: '10.20.1.10', color: '#a78bfa', x: 252, y: 348, w: 108, h: 96 },
+                        { id: 'nb_a1', type: 'vm', label: 'App-Cluster-01', ip: '10.20.10.11', vlan: 'Docker', color: '#38bdf8', x: 456, y: 204, w: 120, h: 96 },
+                        { id: 'nb_a2', type: 'vm', label: 'App-Cluster-02', ip: '10.20.10.12', vlan: 'Docker', color: '#38bdf8', x: 456, y: 492, w: 120, h: 96 },
+                        { id: 'nb_d1', type: 'database', label: 'DB-Primary (RW)', ip: '10.20.30.10', color: '#10b981', x: 792, y: 204, w: 120, h: 96 },
+                        { id: 'nb_d2', type: 'database', label: 'DB-Replica (RO)', ip: '10.20.30.11', color: '#059669', x: 792, y: 492, w: 120, h: 96 }
+                    ],
+                    links: [
+                        { id: 'lb1', from: 'nb_cl', to: 'nb_lb', fromPort: 'e', toPort: 'w', label: 'TLS 1.3', routing: 'straight', style: 'solid', arrow: 'end', color: '#38bdf8', width: 2.5, animated: true },
+                        { id: 'lb2', from: 'nb_lb', to: 'nb_a1', fromPort: 'e', toPort: 'w', label: 'HTTP/2', routing: 'curved', style: 'solid', arrow: 'end', color: '#a78bfa', width: 2.2, animated: true },
+                        { id: 'lb3', from: 'nb_lb', to: 'nb_a2', fromPort: 'e', toPort: 'w', label: 'HTTP/2', routing: 'curved', style: 'solid', arrow: 'end', color: '#a78bfa', width: 2.2, animated: true },
+                        { id: 'lb4', from: 'nb_a1', to: 'nb_d1', fromPort: 'e', toPort: 'w', label: 'Write :5432', routing: 'straight', style: 'solid', arrow: 'both', color: '#34d399', width: 2.2 },
+                        { id: 'lb5', from: 'nb_a2', to: 'nb_d1', fromPort: 'e', toPort: 'w', label: 'Write :5432', routing: 'curved', style: 'solid', arrow: 'both', color: '#34d399', width: 2 },
+                        { id: 'lb6', from: 'nb_d1', to: 'nb_d2', fromPort: 's', toPort: 'n', label: 'WAL Sync', routing: 'straight', style: 'dashed', arrow: 'end', color: '#fbbf24', width: 2.2, animated: true }
+                    ]
+                })
+            }
+        ];
+
+        function openTemplatesModal() {
+            const modal = document.getElementById('templates-modal');
+            const grid = document.getElementById('templates-grid');
+            grid.textContent = '';
+
+            for (const tpl of TEMPLATES) {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'p-4 rounded-2xl border border-google-border dark:border-google-dark-border bg-google-bg/60 dark:bg-google-dark-surface/60 hover:border-google-blue text-left transition flex flex-col gap-2 cursor-pointer group';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold text-white" style="background:${tpl.color}">${tpl.badge}</span>
+                        <i class="fa-solid fa-arrow-right text-xs opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 transition"></i>
+                    </div>
+                    <div class="font-heading font-bold text-sm group-hover:text-google-blue transition">${tpl.name}</div>
+                    <p class="text-xs text-google-text-muted dark:text-google-dark-text-muted leading-relaxed">${tpl.desc}</p>
+                `;
+                card.addEventListener('click', () => {
+                    pushHistory();
+                    applySnapshot(JSON.stringify(tpl.build()));
+                    fitPage();
+                    closeTemplatesModal();
+                    showToast(`โหลดเทมเพลต "${tpl.name}" แล้ว`, 'success');
+                });
+                grid.appendChild(card);
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeTemplatesModal() {
+            document.getElementById('templates-modal').classList.add('hidden');
+        }
+
+        // ==========================================
+        // MENUS, DRAWERS & KEYBOARD SHORTCUTS
+        // ==========================================
+        function toggleExportMenu() {
+            const menu = document.getElementById('export-menu');
+            const btn = document.getElementById('export-menu-btn');
+            const open = menu.classList.toggle('hidden') === false;
+            btn.setAttribute('aria-expanded', String(open));
+        }
+
+        function closeExportMenu() {
+            document.getElementById('export-menu').classList.add('hidden');
+            document.getElementById('export-menu-btn').setAttribute('aria-expanded', 'false');
+        }
+
+        function toggleMobileDrawer(side) {
+            const left = document.getElementById('left-sidebar');
+            const right = document.getElementById('right-sidebar');
+            const bd = document.getElementById('drawer-backdrop');
+            if (side === 'left') {
+                right.classList.add('translate-x-full');
+                const open = left.classList.toggle('-translate-x-full') === false;
+                bd.classList.toggle('hidden', !open);
+            } else {
+                left.classList.add('-translate-x-full');
+                const open = right.classList.toggle('translate-x-full') === false;
+                bd.classList.toggle('hidden', !open);
+            }
+        }
+
+        function closeMobileDrawers() {
+            document.getElementById('left-sidebar').classList.add('-translate-x-full');
+            document.getElementById('right-sidebar').classList.add('translate-x-full');
+            document.getElementById('drawer-backdrop').classList.add('hidden');
+        }
+
+        function bindShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                const tag = (document.activeElement?.tagName || '').toUpperCase();
+                const isInput = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+                if (e.key === 'Enter' && document.activeElement?.id === 'inline-edit-input') {
+                    e.preventDefault();
+                    commitInlineEdit();
+                    return;
+                }
+                if (e.key === 'Escape') {
+                    closeInlineEdit();
+                    closeExportMenu();
+                    closeTemplatesModal();
+                    state.connectFrom = null;
+                    if (state.tool === 'connect') setTool('select');
+                    return;
+                }
+                if (isInput) return;
+
+                if (e.code === 'Space' && !spacePressed) {
+                    spacePressed = true;
+                    document.getElementById('canvas-viewport').style.cursor = 'grab';
+                    e.preventDefault();
+                    return;
+                }
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+                    e.preventDefault();
+                    if (e.shiftKey) redo();
+                    else undo();
+                    return;
+                }
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+                    e.preventDefault();
+                    redo();
+                    return;
+                }
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {
+                    e.preventDefault();
+                    duplicateSelected();
+                    return;
+                }
+                if (e.key === 'Delete' || e.key === 'Backspace') {
+                    e.preventDefault();
+                    deleteSelected();
+                    return;
+                }
+                if (e.key.toLowerCase() === 'v') { setTool('select'); return; }
+                if (e.key.toLowerCase() === 'c') { setTool('connect'); return; }
+                if (e.key.toLowerCase() === 'h') { setTool('pan'); return; }
+
+                // Arrow key nudging
+                if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key) && state.selectedType === 'node' && state.selectedIds.length > 0) {
+                    e.preventDefault();
+                    const step = e.shiftKey ? 10 : 2;
+                    const dx = e.key === 'ArrowLeft' ? -step : (e.key === 'ArrowRight' ? step : 0);
+                    const dy = e.key === 'ArrowUp' ? -step : (e.key === 'ArrowDown' ? step : 0);
+                    for (const id of state.selectedIds) {
+                        const n = state.nodes.find(x => x.id === id);
+                        if (n) { n.x += dx; n.y += dy; }
+                    }
+                    renderZonesAndNodes();
+                    renderLinks();
+                    renderUiOverlay();
+                    scheduleAutoSave();
+                }
+            });
+
+            document.addEventListener('keyup', (e) => {
+                if (e.code === 'Space') {
+                    spacePressed = false;
+                    document.getElementById('canvas-viewport').style.cursor = state.tool === 'pan' ? 'grab' : (state.tool === 'connect' ? 'crosshair' : 'default');
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#export-dropdown-wrap')) {
+                    closeExportMenu();
+                }
+            });
+        }
+
+        // ==========================================
+        // THEME & INITIALIZATION
+        // ==========================================
+        function initTheme() {
+            const saved = localStorage.getItem('feel_theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+        }
+
+        function applyTheme(theme) {
+            const icon = document.getElementById('theme-icon');
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                if (icon) icon.className = 'fa-solid fa-sun text-amber-400 text-xs';
+            } else {
+                document.documentElement.classList.remove('dark');
+                if (icon) icon.className = 'fa-solid fa-moon text-xs';
+            }
+            try { localStorage.setItem('feel_theme', theme); } catch (_) {}
+            renderRulers();
+        }
+
+        function toggleTheme() {
+            applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+        }
+
+        // Expose functions used by HTML attributes
+        Object.assign(window, {
+            toggleTheme,
+            setTool,
+            undo,
+            redo,
+            duplicateSelected,
+            deleteSelected,
+            bringNodeOrder,
+            centerDiagramOnPage,
+            confirmBlankCanvas,
+            toggleGridSnap,
+            toggleShowGrid,
+            toggleAllTrafficAnim,
+            zoomBy,
+            fitPage,
+            renderStencilPalette,
+            openTemplatesModal,
+            closeTemplatesModal,
+            toggleExportMenu,
+            closeExportMenu,
+            exportPng,
+            exportSvg,
+            printPdf,
+            exportJson,
+            importJsonFile,
+            toggleMobileDrawer,
+            closeMobileDrawers,
+            commitInlineEdit,
+            alignSelectedNodes,
+            reverseSelectedLink
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderStencilPalette();
+            bindCanvasInteractions();
+            bindShortcuts();
+
+            document.getElementById('doc-title-input').addEventListener('input', (e) => {
+                state.title = e.target.value;
+                scheduleAutoSave();
+            });
+
+            // Restore from localStorage or load default Campus VLAN & DMZ template (11 x 8.5 in)
+            let loaded = false;
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed.nodes)) {
+                        applySnapshot(raw);
+                        loaded = true;
+                    }
+                }
+            } catch (_) {}
+
+            if (!loaded) {
+                applySnapshot(JSON.stringify(TEMPLATES[0].build()));
+            }
+
+            requestAnimationFrame(() => fitPage());
+            window.addEventListener('resize', renderRulers);
+        });
+    })();
+    </script>
+</body>
+</html>

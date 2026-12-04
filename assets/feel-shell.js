@@ -9,7 +9,7 @@
     var ALT_THEME_KEY_2 = 'theme';
 
     var CATEGORIES = [
-        { id: 'all', label: 'ทั้งหมด (23)', icon: 'fa-grip' },
+        { id: 'all', label: 'ทั้งหมด (24)', icon: 'fa-grip' },
         { id: 'ai-docs', label: 'AI & เอกสาร', icon: 'fa-wand-magic-sparkles' },
         { id: 'media-vault', label: 'สื่อ รูปภาพ & เซฟ', icon: 'fa-photo-film' },
         { id: 'dev-hw', label: 'Dev & อุปกรณ์', icon: 'fa-code' },
@@ -39,7 +39,7 @@
         { file: 'e-portfolio.html', title: 'E-Portfolio & A4 Booklet', sub: 'พอร์ตเรียนต่อวิศวะ 4 ปก 12 ธีม เซ็นชื่อ & รูปเล่ม A4 6–7 หน้า', badge: 'E-Portfolio', cat: 'ai-docs', icon: 'fa-book-open-reader', color: '#4f46e5', bg: 'rgba(79,70,229,0.12)', kw: 'e-portfolio booklet rmutsv มทร ศรีวิชัย พอร์ต วิศวกรรมคอมพิวเตอร์ โควตา ปวส sop gpax pdf a4 custom theme cover signature' },
         { file: 'hardware-tester.html', title: 'Hardware Tester เช็กเครื่อง', sub: 'Dead Pixel 12 สี, ไมค์ FFT, กล้อง & คีย์บอร์ด NKRO', badge: 'Hardware', cat: 'dev-hw', icon: 'fa-microchip', color: '#0284c7', bg: 'rgba(2,132,199,0.12)', kw: 'hardware dead pixel refresh mic fft webcam keyboard nkro' },
         { file: 'web-cloner.html', title: 'Web Source Cloner & ZIP', sub: 'ดึง HTML/CSS/JS/รูปภาพผ่าน Proxy/Bookmarklet -> .ZIP', badge: 'Cloner', cat: 'dev-hw', icon: 'fa-file-zipper', color: '#0284c7', bg: 'rgba(2,132,199,0.12)', kw: 'web cloner source html css js zip proxy bookmarklet' },
-        { file: 'music.html', title: 'Feel Music ไร้โฆษณา', sub: 'ค้นหาสตรีม Audius Direct MP3 & ปิดหน้าจอฟังต่อได้', badge: 'Ad-Free', cat: 'media-vault', icon: 'fa-headphones', color: '#059669', bg: 'rgba(5,150,105,0.12)', kw: 'music audio mp3 audius stream lofi ad free background lock screen ฟังเพลง ไร้โฆษณา ปิดหน้าจอ' }
+        { file: 'network-diagram.html', title: 'Network Diagram Studio', sub: 'วาดผังเครือข่าย Topology 11×8.5 in + PNG/SVG/PDF', badge: 'Diagram', cat: 'dev-hw', icon: 'fa-diagram-project', color: '#0284c7', bg: 'rgba(2,132,199,0.12)', kw: 'network diagram topology visual paradigm router switch firewall vlan cloud esp32 iot svg png pdf วาดผัง เครือข่าย' }
     ];
 
     var currentFile = (function () {
@@ -290,23 +290,11 @@
         hubBody = el('div', 'feel-hub-body');
 
         var foot = el('div', 'feel-hub-foot');
-        var kbdHint = el('div', 'hidden sm:flex items-center gap-2');
-        var k1 = el('span', 'feel-kbd', 'Ctrl+K');
-        kbdHint.appendChild(k1);
-        kbdHint.appendChild(document.createTextNode('สลับแอปด่วน · '));
-        var k2 = el('span', 'feel-kbd', '↑↓');
-        kbdHint.appendChild(k2);
-        kbdHint.appendChild(document.createTextNode('เลือก · '));
-        var k3 = el('span', 'feel-kbd', 'Esc');
-        kbdHint.appendChild(k3);
-        kbdHint.appendChild(document.createTextNode('ปิด'));
-
-        var mobileHint = el('div', 'sm:hidden text-xs opacity-75', 'แตะเพื่อเปิดใช้งานทันที');
+        var mobileHint = el('div', 'text-xs opacity-75', 'แตะเพื่อเปิดใช้งานทันที');
         var allLink = el('a', '', 'ดูทั้งหมดใน Portfolio →');
         allLink.href = 'index.html#live-services';
         allLink.addEventListener('click', closeHub);
 
-        foot.appendChild(kbdHint);
         foot.appendChild(mobileHint);
         foot.appendChild(allLink);
 
@@ -382,7 +370,6 @@
                 { href: 'index.html#about', icon: 'fa-id-card', label: 'ประวัติ & การศึกษา' },
                 { href: 'index.html#skills', icon: 'fa-microchip', label: 'ทักษะ' },
                 { href: 'index.html#projects', icon: 'fa-award', label: 'ผลงาน & รางวัล' },
-                { href: 'index.html#gallery', icon: 'fa-images', label: 'คลังภาพ' },
                 { href: 'index.html#contact', icon: 'fa-envelope', label: 'ติดต่อ' }
             ];
             for (var ns = 0; ns < quickSections.length; ns++) {
@@ -692,7 +679,7 @@
                 }
                 var switcher = document.getElementById('app-switcher-btn');
                 if (switcher) {
-                    switcher.setAttribute('title', 'เปิดเมนูและศูนย์รวมเว็บแอป ' + APPS.length + ' ระบบ (Ctrl+K)');
+                    switcher.setAttribute('title', 'เปิดเมนูและศูนย์รวมเว็บแอป ' + APPS.length + ' ระบบ');
                     switcher.setAttribute('aria-label', 'เปิดเมนูและศูนย์รวมเว็บแอป ' + APPS.length + ' ระบบ');
                     var gripIcon = switcher.querySelector('i.fa-grip');
                     if (gripIcon && !switcher.querySelector('.feel-mob-hamburger')) {
@@ -749,7 +736,7 @@
         var hubBtn = el('button', 'feel-unified-footer-btn');
         hubBtn.type = 'button';
         hubBtn.appendChild(iconNode('fa-grip', 'var(--feel-blue)'));
-        hubBtn.appendChild(document.createTextNode('สลับเว็บแอป (23)'));
+        hubBtn.appendChild(document.createTextNode('สลับเว็บแอป (24)'));
         hubBtn.addEventListener('click', function () { openHub(); });
         actions.appendChild(hubBtn);
 

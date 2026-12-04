@@ -99,7 +99,7 @@
         .dark ::-webkit-scrollbar-thumb { background: #444746; }
     </style>
     <link rel="stylesheet" href="assets/feel-shell.css">
-    <script src="assets/feel-shell.js"></script>
+    <script src="assets/feel-shell.js?v=20261204"></script>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-google-blue selection:text-white">
 
@@ -647,7 +647,7 @@
                     <button type="button" onclick="selectPersona('local')" id="persona-local" class="persona-btn p-4 rounded-2xl border border-google-border dark:border-google-dark-border bg-white dark:bg-google-dark-surface hover:border-indigo-400 text-left transition cursor-pointer space-y-1.5">
                         <div class="text-2xl">🍛</div>
                         <div class="font-heading font-bold text-sm text-google-text dark:text-white">คนเมืองคอน / ผู้ใช้งานทั่วไป</div>
-                        <p class="text-xs text-google-text-muted dark:text-google-dark-text-muted">อยากสุ่มร้านอาหารเด็ดในเมืองนครฯ ดูกล้อง CCTV จราจรสด และเช็กเรดาร์ฝน</p>
+                        <p class="text-xs text-google-text-muted dark:text-google-dark-text-muted">อยากสุ่มร้านอาหารเด็ดในเมืองนครฯ จราจรสด และเช็กเรดาร์ฝน</p>
                     </button>
                 </div>
 
@@ -674,7 +674,7 @@
 
         function sanitizeInternalUrl(url) {
             const clean = String(url || '').trim();
-            if (/^(index|wheel|southern-food|cctv|weather|rubik|ai-assistant|vault|photo-studio|ai-tools)\.html(?:#[a-zA-Z0-9_-]+)?$/.test(clean)) {
+            if (/^(index|wheel|southern-food|weather|rubik|ai-assistant|vault|photo-studio|ai-tools)\.html(?:#[a-zA-Z0-9_-]+)?$/.test(clean)) {
                 return clean;
             }
             if (/^mailto:feel0627546143@gmail\.com$/i.test(clean) || /^https:\/\/line\.me\/ti\/p\/CdqbkYbcUv$/.test(clean)) {
@@ -866,7 +866,6 @@ void loop() {
 <ul class="list-disc pl-5 mt-2 space-y-1">
     <li><a href="wheel.html" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">1. วงล้อผลงาน 3 มิติ (wheel.html)</a> — หมุนชมผลงานและอ่านสรุปแนวคิดแบบ 3D</li>
     <li><a href="southern-food.html" class="text-orange-600 dark:text-orange-400 font-bold hover:underline">2. สุ่มร้านอาหารเมืองคอน (southern-food.html)</a> — แนะนำ 48 ร้านเด็ดในเมืองนครฯ พร้อมโหมดสุ่มแผ่นดินไหวและพิกัดแผนที่</li>
-    <li><a href="cctv.html" class="text-red-600 dark:text-rose-400 font-bold hover:underline">3. กล้องวงจรปิดสด NST CCTV (cctv.html)</a> — ดูภาพสดกว่า 220 จุดในเทศบาลนครนครศรีธรรมราช ดูพร้อมกันได้สูงสุด 20 จอ</li>
     <li><a href="weather.html" class="text-sky-600 dark:text-sky-400 font-bold hover:underline">4. เรดาร์สภาพอากาศและพายุภาคใต้ (weather.html)</a> — ติดตามเมฆฝน พายุ ทิศทางลม และพยากรณ์อากาศ</li>
     <li><a href="rubik.html" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">5. จับเวลาและฝึกแก้รูบิค 3x3 (rubik.html)</a> — นาฬิกาจับเวลา WCA + ตัวจำลองรูบิค 3 มิติ 6 ด้าน + สูตร CFOP</li>
     <li><a href="ai-assistant.html" class="text-purple-600 dark:text-purple-400 font-bold hover:underline">6. ผู้ช่วย AI อัจฉริยะ (ai-assistant.html)</a> — อ่านบริบทเอกสาร/ทุกหน้าเว็บ ตอบตรงประเด็น สรุป TextRank และเชื่อม Gemini API ได้</li>
@@ -890,7 +889,7 @@ void loop() {
     <li><a href="network-diagram.html" class="text-sky-600 dark:text-sky-400 font-bold hover:underline">24. Network Diagram Studio (network-diagram.html)</a> — สตูดิโอวาดผังเครือข่าย &amp; Topology มาตรฐานกระดาษ 11×8.5 in / A4 มีสัญลักษณ์ Router, Switch, Firewall, Server, Cloud, ESP32 IoT, โซน VLAN/DMZ, เส้นเชื่อมอัจฉริยะ + ส่งออก PNG/SVG/PDF ทันที</li>
 </ul>`,
                 plainText: "เว็บไซต์นี้มีเว็บแอปเสริม 24 ระบบ ได้แก่ 1 วงล้อผลงาน 3 มิติ, 2 สุ่มร้านอาหารนครศรีธรรมราช 48 ร้าน, 3 กล้อง CCTV สดดูได้พร้อมกันสูงสุด 20 จอ, 4 เรดาร์อากาศภาคใต้, 5 รูบิค 3x3 จำลอง 3D, 6 ผู้ช่วย AI อัจฉริยะ, 7 ตู้เซฟ Feel SafeBox แชร์ด้วย PIN 6 หลัก, 8 สตูดิโอลบพื้นหลังและแต่งรูปภาพ, 9 คลัง 166 เว็บไซต์ AI และรันเว็บฟรี, 10 All-in-One Dev Utilities รวม JSON JWT Base64 URL Timestamp Hash, 11 IP & Subnet Calculator คำนวณ CIDR Netplan VLAN และแบ่งวง FLSM VLSM, 12 Regex Tester & Cheatsheet ทดสอบ Regular Expression แบบเรียลไทม์, 13 Diff Checker & Code Compare เปรียบเทียบโค้ดและไฟล์ Config แบบ Side-by-Side, 14 Secure Password & Key Generator สุ่มรหัสผ่าน API Secret UUID v4 และคำนวณ MD5 SHA-256 ออฟไลน์, 15 Client-Side PDF Merge & Split รวมไฟล์ PDF แยกเฉพาะหน้า หมุนกระดาษและลบหน้าในเบราว์เซอร์ 100%, 16 Smart Image Compressor & Converter แปลงไฟล์ JPG PNG WebP ย่อขนาดเป็นชุดและดาวน์โหลด ZIP ในเบราว์เซอร์, 17 Custom QR Code Studio สร้าง QR ลิงก์ Wi-Fi PromptPay ปรับสี ใส่โลโก้ และดาวน์โหลด PNG/SVG, 18 OCR Image-to-Text ดึงข้อความไทย/อังกฤษจากภาพ ชีทเรียน และสไลด์อาจารย์ด้วย Tesseract.js, 19 Resume & Portfolio PDF Builder กรอกประวัติ ทักษะ ผลงาน และเกียรติบัตรจัดหน้าลงเทมเพลต A4 พร้อม Export PDF, 20 Screen & Mic Hardware Tester เช็ก Dead Pixel เต็มจอ ทดสอบไมโครโฟนพร้อมกราฟคลื่นเสียง คีย์บอร์ด และเว็บแคมในคลิกเดียว, 21 Web Source Cloner & ZIP Packer ดึงซอร์สโค้ด HTML/CSS/JS/รูปภาพจาก URL ผ่าน Vercel Serverless Proxy และ Bookmarklet แพ็กดาวน์โหลด .ZIP ในคลิกเดียว, 22 E-Portfolio & A4 Print-Ready Builder แฟ้มสะสมผลงานวิชาการสำหรับยื่นสมัครเรียนต่อวิศวกรรมคอมพิวเตอร์ มทร.ศรีวิชัย, 23 Feel Music Lab ฟังเพลงไร้โฆษณาจาก Audius Public API เล่นต่อตอนปิดหน้าจอได้ และ 24 Network Diagram Studio วาดผังเครือข่าย Topology 11×8.5 in ส่งออก PNG/SVG/PDF ครับ",
-                topicTokens: ['เว็บแอป', 'ระบบ', '14', '13', '12', '11', '10', '9', '8', 'safebox', 'vault', 'photo-studio', 'cctv', 'weather', 'rubik', 'wheel', 'food', 'ai-tools', 'คลังเว็บ', 'dev-tools', 'dev', 'json', 'jwt', 'base64', 'timestamp', 'subnet', 'ip', 'cidr', 'vlan', 'vlsm', 'netplan', 'regex', 'regexp', 'cheatsheet', 'diff', 'compare', 'patch', 'เทียบโค้ด', 'config', 'password', 'keygen', 'uuid', 'md5', 'sha256', 'hmac', 'รหัสผ่าน', '15', 'pdf', 'merge', 'split', 'rotate', 'รวมไฟล์', 'แยกหน้า', 'pdf-tools', '16', 'image', 'compressor', 'converter', 'webp', 'jpg', 'png', 'zip', 'แปลงรูป', 'ย่อรูป', '17', 'qr', 'qrcode', 'wifi', 'promptpay', 'svg', 'พร้อมเพย์', 'ไวไฟ', '18', 'ocr', 'tesseract', 'ดึงข้อความ', 'สแกนภาพ', 'ถอดข้อความ', 'ชีทเรียน', '19', 'resume', 'cv', 'เรซูเม่', 'พอร์ตโฟลิโอ', 'a4', 'เกียรติบัตร', 'สมัครงาน', '20', 'hardware', 'dead pixel', 'screen', 'mic', 'microphone', 'webcam', 'keyboard', 'ฮาร์ดแวร์', 'ไมโครโฟน', 'เว็บแคม', 'คีย์บอร์ด', 'หน้าจอ', 'มือสอง', '21', 'cloner', 'web cloner', 'zip', 'source code', 'bookmarklet', 'proxy', 'vercel', 'ดูดเว็บ', 'ซอร์สโค้ด', 'html', 'css', '22', 'e-portfolio', 'rmutsv', 'มทร', 'เทียบโอน', 'โควตา', 'วิศวกรรมคอมพิวเตอร์', 'sop', 'gpax', '23', 'music', 'audius', 'mp3', 'lofi', 'เพลง', 'ฟังเพลง', 'ไร้โฆษณา', 'ปิดหน้าจอ', '24', 'network-diagram', 'diagram', 'topology', 'visual paradigm', 'router', 'switch', 'firewall', 'วาดผัง', 'ผังเครือข่าย']
+                topicTokens: ['เว็บแอป', 'ระบบ', '14', '13', '12', '11', '10', '9', '8', 'safebox', 'vault', 'photo-studio', 'weather', 'rubik', 'wheel', 'food', 'ai-tools', 'คลังเว็บ', 'dev-tools', 'dev', 'json', 'jwt', 'base64', 'timestamp', 'subnet', 'ip', 'cidr', 'vlan', 'vlsm', 'netplan', 'regex', 'regexp', 'cheatsheet', 'diff', 'compare', 'patch', 'เทียบโค้ด', 'config', 'password', 'keygen', 'uuid', 'md5', 'sha256', 'hmac', 'รหัสผ่าน', '15', 'pdf', 'merge', 'split', 'rotate', 'รวมไฟล์', 'แยกหน้า', 'pdf-tools', '16', 'image', 'compressor', 'converter', 'webp', 'jpg', 'png', 'zip', 'แปลงรูป', 'ย่อรูป', '17', 'qr', 'qrcode', 'wifi', 'promptpay', 'svg', 'พร้อมเพย์', 'ไวไฟ', '18', 'ocr', 'tesseract', 'ดึงข้อความ', 'สแกนภาพ', 'ถอดข้อความ', 'ชีทเรียน', '19', 'resume', 'cv', 'เรซูเม่', 'พอร์ตโฟลิโอ', 'a4', 'เกียรติบัตร', 'สมัครงาน', '20', 'hardware', 'dead pixel', 'screen', 'mic', 'microphone', 'webcam', 'keyboard', 'ฮาร์ดแวร์', 'ไมโครโฟน', 'เว็บแคม', 'คีย์บอร์ด', 'หน้าจอ', 'มือสอง', '21', 'cloner', 'web cloner', 'zip', 'source code', 'bookmarklet', 'proxy', 'vercel', 'ดูดเว็บ', 'ซอร์สโค้ด', 'html', 'css', '22', 'e-portfolio', 'rmutsv', 'มทร', 'เทียบโอน', 'โควตา', 'วิศวกรรมคอมพิวเตอร์', 'sop', 'gpax', '23', 'music', 'audius', 'mp3', 'lofi', 'เพลง', 'ฟังเพลง', 'ไร้โฆษณา', 'ปิดหน้าจอ', '24', 'network-diagram', 'diagram', 'topology', 'visual paradigm', 'router', 'switch', 'firewall', 'วาดผัง', 'ผังเครือข่าย']
             },
             contact_info: {
                 q: "ขอช่องทางติดต่อคุณฟีล (อีเมล / LINE)",
@@ -999,14 +998,6 @@ void loop() {
                 text: 'เว็บแอปสุ่มร้านอาหาร อ.เมือง จังหวัดนครศรีธรรมราช (southern-food.html) รวบรวมไว้ทั้งหมด 48 ร้าน ทั้งร้านดังในเมืองและร้านในห้าง (เซ็นทรัล / โรบินสัน โอเชี่ยน) มีโหมดแผ่นดินไหว 20 วินาทีและพิกัดแผนที่ Google Maps ตัวอย่างร้านแนะนำ: มื้อเช้า ตังเกี๋ย แต่เตี้ยม และ โกปี๊ ข้างศาลากลาง, มื้อกลางวัน ขนมจีนเมืองคอน ถนนพานยม ข้าวแกงครัวเมืองคอน และร้านชาวเรือ, มื้อเย็น/ดึก โรตีป้าหนอม ชาชัก, ในห้าง แหลมเจริญซีฟู้ด บอนชอน Sizzler'
             },
             {
-                id: 'kb_app_cctv',
-                title: 'เว็บแอปที่ 3: กล้องวงจรปิดสด NST CCTV (ดูพร้อมกันสูงสุด 20 จอ)',
-                href: 'cctv.html',
-                linkText: 'เปิดระบบกล้อง CCTV สด',
-                category: 'webapp',
-                text: 'ระบบตรวจการณ์กล้องวงจรปิดเรียลไทม์ เทศบาลนครนครศรีธรรมราช (cctv.html / NST CCTV Live Monitor) มีจุดกล้องกว่า 220 จุด จัดหมวดหมู่ดูง่ายชัดเจน ได้แก่ จุดตรวจระดับน้ำท่วม จราจรสี่แยก หน้าโรงเรียน และ Safety Zone และรองรับการเปิดดูพร้อมกันได้สูงสุด 20 จอในหน้าจอเดียว'
-            },
-            {
                 id: 'kb_app_weather',
                 title: 'เว็บแอปที่ 4: เรดาร์สภาพอากาศและพายุภาคใต้ (weather.html)',
                 href: 'weather.html',
@@ -1089,8 +1080,6 @@ void loop() {
             'ข้าว': ['ร้านอาหาร', 'อาหาร', 'สุ่มร้านอาหาร'],
             'กิน': ['ร้านอาหาร', 'อาหาร'],
             'ร้านอาหาร': ['เมืองคอน', '48', 'อาหาร'],
-            'กล้อง': ['cctv', 'วงจรปิด', '20', 'จอ'],
-            'cctv': ['กล้อง', 'วงจรปิด', 'เทศบาล'],
             'ฝน': ['เรดาร์', 'พายุ', 'สภาพอากาศ', 'อากาศ'],
             'พายุ': ['เรดาร์', 'สภาพอากาศ', 'ฝน'],
             'อากาศ': ['เรดาร์', 'พายุ', 'ฝน'],
@@ -1385,7 +1374,6 @@ void loop() {
                 { file: 'index.html', label: 'หน้าหลัก Portfolio' },
                 { file: 'vault.html', label: 'ตู้เซฟ Feel SafeBox' },
                 { file: 'photo-studio.html', label: 'สตูดิโอลบพื้นหลัง' },
-                { file: 'cctv.html', label: 'ระบบกล้อง CCTV สด' },
                 { file: 'southern-food.html', label: 'สุ่มร้านอาหารเมืองคอน' },
                 { file: 'weather.html', label: 'เรดาร์สภาพอากาศ' },
                 { file: 'rubik.html', label: 'รูบิค 3x3 & สูตร CFOP' },
@@ -2828,7 +2816,6 @@ void loop() {
                 desc: "รวมเครื่องมือออนไลน์สำหรับใช้ในชีวิตประจำวันในเขตอำเภอเมือง จังหวัดนครศรีธรรมราช:",
                 items: [
                     { badge: "ยอดฮิต", name: "หรอยเมืองคอน! สุ่มร้านอาหารในเมืองนครฯ (48 ร้าน)", detail: "คิดไม่ออกว่ามื้อนี้กินอะไรดี กดสุ่มร้านเด็ดพร้อมเอฟเฟกต์แผ่นดินไหว 20 วินาที และพิกัด Google Maps", href: "southern-food.html", btn: "เปิดสุ่มร้านอาหารนครฯ" },
-                    { badge: "เช็กจราจร/น้ำ", name: "ระบบกล้องวงจรปิดสด NST CCTV (ดูพร้อมกันสูงสุด 20 จอ)", detail: "ดูภาพสดกว่า 220 จุดในเขตเทศบาลนครนครศรีธรรมราช ดูพร้อมกันสูงสุด 20 จอแบบเรียลไทม์", href: "cctv.html", btn: "เปิดดูกล้อง CCTV สด" },
                     { badge: "เช็กฝน/พายุ", name: "เรดาร์สภาพอากาศและพายุฝนภาคใต้", detail: "ตรวจสอบกลุ่มเมฆฝน พายุฟ้าคะนอง และทิศทางลมในพื้นที่นครศรีธรรมราชก่อนออกเดินทาง", href: "weather.html", btn: "เปิดเรดาร์สภาพอากาศ" }
                 ]
             }

@@ -181,41 +181,297 @@
             color: #e3e3e3;
         }
 
-        /* Google Material 3 Elevated Card */
+        /* ==========================================
+           KINDRED EDITORIAL MONOCHROME SYSTEM
+           ========================================== */
+        :root {
+            --k-bg: #f7f7f5;
+            --k-ink: #111111;
+            --k-mute: #9a9a9a;
+            --k-sub: #7b7b7b;
+            --k-line: rgba(17, 17, 17, 0.09);
+        }
+        body {
+            background-color: var(--k-bg) !important;
+            color: var(--k-ink);
+            font-family: 'TH Sarabun PSK', 'THSarabunNew', 'Sarabun', system-ui, sans-serif !important;
+            font-size: 17px;
+            -webkit-font-smoothing: antialiased;
+        }
+        .dark body {
+            background-color: #111110 !important;
+            color: #f0f0ee;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'TH Sarabun PSK', 'THSarabunNew', 'Sarabun', system-ui, sans-serif !important;
+            letter-spacing: -0.01em;
+        }
+
+        /* Hide legacy 4-color top bar */
+        .google-top-bar { display: none !important; }
+
+        /* Quiet Editorial Navbar */
+        .g-navbar {
+            background-color: rgba(247, 247, 245, 0.84) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--k-line) !important;
+        }
+        .dark .g-navbar {
+            background-color: rgba(17, 17, 16, 0.86) !important;
+            border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+        }
+        #google-apps-btn {
+            background-color: #111111 !important;
+            color: #ffffff !important;
+            border-color: #111111 !important;
+            font-weight: 500;
+            transition: transform 0.25s ease, background-color 0.2s ease;
+        }
+        #google-apps-btn:hover {
+            background-color: #000000 !important;
+            transform: translateY(-1px);
+        }
+        #google-apps-btn i { color: #ffffff !important; }
+        .dark #google-apps-btn {
+            background-color: #f7f7f5 !important;
+            color: #111111 !important;
+            border-color: #f7f7f5 !important;
+        }
+        .dark #google-apps-btn i { color: #111111 !important; }
+
+        /* Kindred Dot-Matrix Hands Hero */
+        #home.kindred-hero {
+            position: relative;
+            min-height: calc(100vh - 64px);
+            min-height: max(660px, calc(100vh - 64px));
+            background-color: #f7f7f5;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0;
+        }
+        .dark #home.kindred-hero {
+            background-color: #111110;
+        }
+        #dots {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .kindred-copy {
+            position: relative;
+            z-index: 3;
+            margin: clamp(28px, 6vh, 64px) auto auto;
+            padding: 2rem 2.25rem 2.25rem;
+            text-align: center;
+            width: min(92vw, 720px);
+            background: radial-gradient(ellipse at center, rgba(247, 247, 245, 0.96) 40%, rgba(247, 247, 245, 0.72) 68%, rgba(247, 247, 245, 0) 88%);
+            border-radius: 2rem;
+        }
+        .dark .kindred-copy {
+            background: radial-gradient(ellipse at center, rgba(17, 17, 16, 0.96) 40%, rgba(17, 17, 16, 0.72) 68%, rgba(17, 17, 16, 0) 88%);
+        }
+        .kindred-copy h1 {
+            font-weight: 600;
+            letter-spacing: -0.035em;
+            line-height: 1.08;
+            font-size: clamp(36px, 4.1vw, 64px);
+            color: #111111;
+        }
+        .dark .kindred-copy h1 { color: #f5f5f3; }
+        .kindred-copy .k-line1 {
+            display: block;
+            color: #737373;
+            font-weight: 500;
+            font-size: 0.72em;
+            margin-bottom: 0.15em;
+        }
+        .dark .kindred-copy .k-line1 { color: #a1a1aa; }
+        .kindred-copy p#hero-bio {
+            margin: 16px auto 0;
+            max-width: 520px;
+            color: #3f3f46;
+            font-size: clamp(14px, 1.05vw, 15.5px);
+            line-height: 1.65;
+            font-weight: 400;
+        }
+        .dark .kindred-copy p#hero-bio { color: #d4d4d8; }
+
+        /* Rainbow Underglow Pill CTA */
+        .kindred-cta-wrap {
+            margin-top: clamp(30px, 3.4vw, 48px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        .kindred-cta {
+            position: relative;
+            display: inline-block;
+        }
+        .kindred-cta::before {
+            content: "";
+            position: absolute;
+            left: 10%;
+            right: 10%;
+            bottom: -6px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, #ffcf5a, #7dffa8, #5ad7ff, #9b7bff, #ff6fd8, #ffb36b);
+            filter: blur(9px);
+            opacity: 0.85;
+            z-index: 0;
+            transition: opacity 0.3s ease, filter 0.3s ease, bottom 0.3s ease;
+            pointer-events: none;
+        }
+        .kindred-cta:hover::before {
+            opacity: 1;
+            filter: blur(12px);
+            bottom: -9px;
+        }
+        .kindred-cta a {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #111111;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 12px 24px;
+            border-radius: 999px;
+            transition: transform 0.3s ease, background-color 0.2s ease;
+        }
+        .kindred-cta:hover a {
+            transform: translateY(-1px);
+            background: #000000;
+        }
+        .dark .kindred-cta a {
+            background: #f7f7f5;
+            color: #111111;
+        }
+        .kindred-sub-link {
+            font-size: 13px;
+            font-weight: 500;
+            color: #7b7b7b;
+            transition: color 0.2s ease;
+        }
+        .kindred-sub-link:hover { color: #111111; }
+        .dark .kindred-sub-link:hover { color: #ffffff; }
+
+        /* Bottom Editorial Focus Row (Kindred Partner Strip style) */
+        .kindred-strip {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            padding: 0 16px clamp(24px, 5vh, 48px);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(18px, 4vw, 52px);
+            color: #8d8d8d;
+            font-size: clamp(13px, 1.05vw, 15px);
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+        .kindred-strip span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        /* Clean Editorial Cards & Sections (No AI Slop) */
         .g-card {
             background-color: #ffffff;
-            border: 1px solid #dadce0;
+            border: 1px solid rgba(17, 17, 17, 0.09);
             border-radius: 1.25rem;
-            box-shadow: 0 1px 2px 0 rgba(60,64,67,0.12), 0 1px 3px 1px rgba(60,64,67,0.08);
-            transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease;
+            box-shadow: none;
+            transition: border-color 0.2s ease, transform 0.2s ease;
         }
-        
         .g-card:hover {
-            box-shadow: 0 1px 3px 0 rgba(60,64,67,0.2), 0 4px 12px 2px rgba(60,64,67,0.12);
+            border-color: rgba(17, 17, 17, 0.22);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(17, 17, 17, 0.05);
         }
-
         .dark .g-card {
-            background-color: #282a2d;
-            border-color: #444746;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            background-color: #181817;
+            border-color: rgba(255, 255, 255, 0.09);
+            box-shadow: none;
         }
-
         .dark .g-card:hover {
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-            border-color: #5f6368;
+            border-color: rgba(255, 255, 255, 0.2);
         }
 
-        /* Google Nav Appbar */
-        .g-navbar {
-            background-color: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid #dadce0;
+        #about, #projects, #contact {
+            background-color: #ffffff !important;
+            border-color: var(--k-line) !important;
+        }
+        #skills, #live-services {
+            background-color: #f7f7f5 !important;
+            border-color: var(--k-line) !important;
+        }
+        .dark #about, .dark #projects, .dark #contact {
+            background-color: #141413 !important;
+            border-color: rgba(255, 255, 255, 0.08) !important;
+        }
+        .dark #skills, .dark #live-services {
+            background-color: #111110 !important;
+            border-color: rgba(255, 255, 255, 0.08) !important;
         }
 
-        .dark .g-navbar {
-            background-color: rgba(30, 31, 32, 0.94);
-            border-bottom-color: #444746;
+        footer {
+            background-color: #f7f7f5 !important;
+            color: #7b7b7b !important;
+            border-top: 1px solid var(--k-line) !important;
+        }
+        .dark footer {
+            background-color: #111110 !important;
+            color: #9a9a9a !important;
+            border-top-color: rgba(255, 255, 255, 0.08) !important;
+        }
+
+        /* Smooth Scroll Progress & Editorial Reveal Animations */
+        html {
+            scroll-behavior: smooth;
+        }
+        #scroll-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #111111 0%, #52525b 100%);
+            transform-origin: 0 50%;
+            transform: scaleX(0);
+            z-index: 60;
+            pointer-events: none;
+            will-change: transform;
+        }
+        .dark #scroll-progress-bar {
+            background: linear-gradient(90deg, #f7f7f5 0%, #a1a1aa 100%);
+        }
+        .sr-reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .sr-reveal.sr-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .sr-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
         }
 
         /* Material Chips */
@@ -470,7 +726,7 @@
         })();
     </script>
     <link rel="stylesheet" href="assets/feel-shell.css">
-    <script src="assets/feel-shell.js"></script>
+    <script src="assets/feel-shell.js?v=20261204"></script>
 </head>
 <body class="min-h-screen selection:bg-google-blue selection:text-white flex flex-col justify-between relative antialiased">
 
@@ -637,7 +893,7 @@
                 <a href="#home" class="nav-item whitespace-nowrap inline-flex items-center min-h-[36px] px-3 xl:px-3.5 py-1.5 rounded-full text-[13px] xl:text-sm font-medium text-google-text-body dark:text-google-dark-text-body hover:text-google-blue dark:hover:text-white hover:bg-white dark:hover:bg-google-dark-surface transition-all">หน้าแรก</a>
                 <a href="#about" class="nav-item whitespace-nowrap inline-flex items-center min-h-[36px] px-3 xl:px-3.5 py-1.5 rounded-full text-[13px] xl:text-sm font-medium text-google-text-body dark:text-google-dark-text-body hover:text-google-blue dark:hover:text-white hover:bg-white dark:hover:bg-google-dark-surface transition-all">ประวัติ &amp; ทักษะ</a>
                 <a href="#projects" class="nav-item whitespace-nowrap inline-flex items-center min-h-[36px] px-3 xl:px-3.5 py-1.5 rounded-full text-[13px] xl:text-sm font-medium text-google-text-body dark:text-google-dark-text-body hover:text-google-blue dark:hover:text-white hover:bg-white dark:hover:bg-google-dark-surface transition-all">ผลงาน &amp; รางวัล</a>
-                <a href="#live-services" class="nav-item whitespace-nowrap inline-flex items-center min-h-[36px] px-3 xl:px-3.5 py-1.5 rounded-full text-[13px] xl:text-sm font-medium text-google-text-body dark:text-google-dark-text-body hover:text-google-blue dark:hover:text-white hover:bg-white dark:hover:bg-google-dark-surface transition-all">เว็บแอป (24)</a>
+                <a href="#live-services" class="nav-item whitespace-nowrap inline-flex items-center min-h-[36px] px-3 xl:px-3.5 py-1.5 rounded-full text-[13px] xl:text-sm font-medium text-google-text-body dark:text-google-dark-text-body hover:text-google-blue dark:hover:text-white hover:bg-white dark:hover:bg-google-dark-surface transition-all">เว็บแอป (22)</a>
                 <a href="#contact" class="nav-item whitespace-nowrap inline-flex items-center min-h-[36px] px-3 xl:px-3.5 py-1.5 rounded-full text-[13px] xl:text-sm font-medium text-google-text-body dark:text-google-dark-text-body hover:text-google-blue dark:hover:text-white hover:bg-white dark:hover:bg-google-dark-surface transition-all">ติดต่อ</a>
             </nav>
 
@@ -647,7 +903,7 @@
                 <!-- Responsive App Hub Trigger (Spotlight / Bottom Sheet) -->
                 <button onclick="toggleGoogleAppsMenu()" id="google-apps-btn" aria-expanded="false" aria-controls="feel-app-hub" class="whitespace-nowrap shrink-0 min-w-[36px] h-9 sm:min-w-[40px] sm:h-10 sm:px-3.5 rounded-full text-xs sm:text-sm font-semibold text-google-text dark:text-google-dark-text bg-white dark:bg-google-dark-surface hover:bg-google-subtle dark:hover:bg-google-dark-subtle border border-google-border dark:border-google-dark-border shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer transition-all" title="ศูนย์รวมเว็บแอปเสริม" aria-label="ศูนย์รวมเว็บแอปเสริม">
                     <i class="fa-solid fa-grip text-google-blue"></i>
-                    <span class="hidden sm:inline">เว็บแอป 23 ระบบ</span>
+                    <span class="hidden sm:inline">เว็บแอป 22 ระบบ</span>
                 </button>
 
                 <!-- Theme Switcher (Light / Dark) -->
@@ -680,7 +936,7 @@
                 <i class="fa-solid fa-envelope w-6 text-google-blue"></i> ติดต่อ
             </a>
             <a href="#live-services" onclick="toggleMobileMenu()" class="min-h-[44px] flex items-center gap-2 px-4 py-2.5 rounded-xl text-google-text dark:text-google-dark-text hover:bg-google-blue-light dark:hover:bg-google-dark-surface text-sm font-medium">
-                <i class="fa-solid fa-layer-group w-6 text-indigo-500"></i> เว็บแอปเสริม (24 ระบบ)
+                <i class="fa-solid fa-layer-group w-6 text-indigo-500"></i> เว็บแอปเสริม (22 ระบบ)
             </a>
             <div class="pt-3 mt-2 border-t border-google-border dark:border-google-dark-border">
                 <button type="button" onclick="toggleMobileMenu(); window.openFeelAppHub && window.openFeelAppHub();" class="w-full px-4 py-3 rounded-xl bg-google-blue text-white text-sm font-semibold flex items-center justify-between shadow-sm">
@@ -691,139 +947,46 @@
         </div>
     </header>
 
-    <main class="pt-20 sm:pt-24 flex-1">
+    <main class="pt-16 flex-1">
         
         <!-- ========================================== -->
-        <!-- 1. HERO SECTION (แนะนำตัวภาพรวม อ่านง่าย)     -->
+        <!-- 1. HERO SECTION (Kindred Dot-Matrix Hands) -->
         <!-- ========================================== -->
-        <section id="home" class="py-6 sm:py-9 lg:py-11 relative overflow-hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    
-                    <!-- Left Column: Clear & Readable Profile Intro -->
-                    <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
-                        
-                        <div class="flex items-center justify-center lg:justify-start gap-2 flex-wrap">
-                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-google-blue-light dark:bg-google-blue/15 border border-google-blue/30 text-google-blue dark:text-sky-300 text-xs sm:text-sm font-semibold tracking-wide">
-                                <i class="fa-solid fa-circle-check text-google-green"></i>
-                                <span id="hero-badge-text">แฟ้มสะสมผลงานทางการ (Official Portfolio)</span>
-                            </div>
-                        </div>
+        <section id="home" class="kindred-hero">
+            <canvas id="dots" aria-hidden="true"></canvas>
 
-                        <!-- Name & Nickname -->
-                        <div class="space-y-2">
-                            <h1 id="hero-name" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-google-text dark:text-google-dark-text tracking-tight font-heading leading-tight">
-                                นายภคพล สมัยแก้ว
-                            </h1>
-                            <p id="hero-nickname" class="text-xl sm:text-2xl font-semibold text-google-blue dark:text-sky-400 font-heading">
-                                (ฟีล / Feel)
-                            </p>
-                        </div>
+            <div class="kindred-copy">
+                <p id="hero-badge-text" class="text-xs font-medium tracking-wide text-[#8d8d8d] mb-4">
+                    แฟ้มสะสมผลงานทางการ · วิทยาลัยอาชีวศึกษานครศรีธรรมราช
+                </p>
 
-                        <!-- Concise Focus Chips -->
-                        <div id="hero-focus-tags" class="flex flex-wrap items-center justify-center lg:justify-start gap-1.5 sm:gap-2 pt-1">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-google-dark-surface border border-google-border dark:border-google-dark-border text-xs font-medium text-google-text-body dark:text-google-dark-text-body shadow-xs">
-                                <i class="fa-solid fa-microchip text-google-blue"></i>
-                                ESP32 &amp; IoT
-                            </span>
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-google-dark-surface border border-google-border dark:border-google-dark-border text-xs font-medium text-google-text-body dark:text-google-dark-text-body shadow-xs">
-                                <i class="fa-solid fa-brain text-google-green"></i>
-                                ประยุกต์ใช้ AI
-                            </span>
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-google-dark-surface border border-google-border dark:border-google-dark-border text-xs font-medium text-google-text-body dark:text-google-dark-text-body shadow-xs">
-                                <i class="fa-solid fa-video text-google-red"></i>
-                                ตัดต่อวิดีโอ &amp; สื่อดิจิทัล
-                            </span>
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-google-dark-surface border border-google-border dark:border-google-dark-border text-xs font-medium text-google-text-body dark:text-google-dark-text-body shadow-xs">
-                                <i class="fa-solid fa-cube text-amber-500"></i>
-                                รูบิค 3x3
-                            </span>
-                        </div>
+                <h1>
+                    <span id="hero-nickname" class="k-line1">(ฟีล / Feel)</span>
+                    <span id="hero-name">นายภคพล สมัยแก้ว</span>
+                </h1>
 
-                        <!-- Clear Concise Bio Description -->
-                        <p id="hero-bio" class="text-google-text-body dark:text-google-dark-text-body text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal">
-                            นักศึกษา ปวส.1 วิทยาลัยอาชีวศึกษานครศรีธรรมราช มุ่งเน้นพัฒนาโครงงานสมองกลฝังตัว ESP32 / IoT, การประยุกต์ใช้ AI พัฒนาเว็บแอปพลิเคชัน และการผลิตสื่อดิจิทัล
-                        </p>
+                <p id="hero-bio">
+                    นักศึกษา ปวส.1 วิทยาลัยอาชีวศึกษานครศรีธรรมราช พัฒนาโครงงานสมองกลฝังตัว ESP32 / IoT ประยุกต์ใช้ AI และผลิตสื่อดิจิทัล
+                </p>
 
-                        <!-- Focused 2 Primary Portfolio Actions -->
-                        <div class="pt-1.5 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-3 flex-wrap">
-                            <a href="#projects" class="w-full sm:w-auto min-h-[42px] px-6 py-2.5 rounded-full bg-google-blue hover:bg-google-blue-hover text-white font-semibold text-sm sm:text-base shadow-google-sm hover:shadow-google-md transition-all flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-laptop-code"></i>
-                                ชมผลงานและเกียรติบัตร
-                            </a>
-                            <a href="#live-services" class="w-full sm:w-auto min-h-[42px] px-6 py-2.5 rounded-full bg-white dark:bg-google-dark-surface text-google-text dark:text-google-dark-text border border-google-border dark:border-google-dark-border hover:border-google-blue hover:text-google-blue dark:hover:text-sky-400 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 shadow-2xs">
-                                <i class="fa-solid fa-layer-group text-google-blue"></i>
-                                เปิดเว็บแอปเสริม (24 ระบบ)
-                            </a>
-                        </div>
-
+                <div class="kindred-cta-wrap">
+                    <div class="kindred-cta">
+                        <a href="#projects">
+                            <span>ชมผลงานและเกียรติบัตร</span>
+                        </a>
                     </div>
-
-                    <!-- Right Column: Profile Portrait Carousel -->
-                    <div class="lg:col-span-5 flex flex-col items-center">
-                        <div class="g-card p-3 sm:p-4 w-full max-w-md">
-                            
-                            <div id="hero-slider-container" class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-google-subtle dark:bg-google-dark-subtle border border-google-border dark:border-google-dark-border group">
-                                
-                                <div class="hero-slide active">
-                                    <img src="./ตัวเอง.jpg" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80'" alt="นายภคพล สมัยแก้ว (ฟีล)" class="w-full h-full object-cover object-center">
-                                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white">
-                                        <p class="text-sm font-bold">นายภคพล สมัยแก้ว (ฟีล)</p>
-                                        <p class="text-xs text-slate-200">ปวส.1 วิทยาลัยอาชีวศึกษานครศรีธรรมราช</p>
-                                    </div>
-                                </div>
-
-                                <div class="hero-slide">
-                                    <img src="./ตัวเองตอน ฝึกดร..JPG" onerror="this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80'" alt="ประสบการณ์ฝึกงาน บริษัท เชียร์ คอมมูนิเคชั่น" class="w-full h-full object-cover object-center">
-                                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white">
-                                        <p class="text-sm font-bold">ประสบการณ์ฝึกงานวิชาชีพ</p>
-                                        <p class="text-xs text-slate-200">บริษัท เชียร์ คอมมูนิเคชั่น จำกัด</p>
-                                    </div>
-                                </div>
-
-                                <div class="hero-slide">
-                                    <img src="./ตัวเองที่ทะเล.jpg" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80'" alt="ทัศนศึกษาและกิจกรรม" class="w-full h-full object-cover object-center">
-                                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white">
-                                        <p class="text-sm font-bold">ทัศนศึกษาและกิจกรรม</p>
-                                        <p class="text-xs text-slate-200">นายภคพล สมัยแก้ว</p>
-                                    </div>
-                                </div>
-
-                                <div class="hero-slide">
-                                    <img src="./ตัวเองที่ทะเล2.jpeg" onerror="this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80'" alt="กิจกรรมนอกห้องเรียน" class="w-full h-full object-cover object-center">
-                                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white">
-                                        <p class="text-sm font-bold">กิจกรรมนอกห้องเรียน</p>
-                                        <p class="text-xs text-slate-200">การเรียนรู้และพัฒนาตนเอง</p>
-                                    </div>
-                                </div>
-
-                                <div class="hero-slide">
-                                    <img src="./ตัวเองที่ทะเล3.jpg" onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80'" alt="กิจกรรมนักศึกษา" class="w-full h-full object-cover object-center">
-                                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white">
-                                        <p class="text-sm font-bold">กิจกรรมนักศึกษา</p>
-                                        <p class="text-xs text-slate-200">วิทยาลัยอาชีวศึกษานครศรีธรรมราช</p>
-                                    </div>
-                                </div>
-
-                                <button onclick="prevHeroSlide()" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-google-text border border-google-border flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 shadow-sm cursor-pointer" title="รูปก่อนหน้า">
-                                    <i class="fa-solid fa-chevron-left text-xs"></i>
-                                </button>
-                                <button onclick="nextHeroSlide()" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-google-text border border-google-border flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 shadow-sm cursor-pointer" title="รูปถัดไป">
-                                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                                </button>
-                            </div>
-
-                            <div class="flex items-center justify-between mt-3 px-1 text-xs text-google-text-muted dark:text-google-dark-text-muted">
-                                <span>ภาพประจำตัวและกิจกรรม</span>
-                                <div id="hero-dots" class="flex items-center gap-1.5"></div>
-                            </div>
-
-                        </div>
-                    </div>
-
+                    <a href="#live-services" class="kindred-sub-link">
+                        เปิดเว็บแอปเสริม 22 ระบบ &rarr;
+                    </a>
                 </div>
+            </div>
 
+            <div class="kindred-strip" aria-label="ความถนัดหลัก">
+                <span><i class="fa-solid fa-microchip text-xs"></i> ESP32 &amp; IoT</span>
+                <span><i class="fa-solid fa-brain text-xs"></i> AI Workflow</span>
+                <span><i class="fa-solid fa-video text-xs"></i> Video &amp; Media</span>
+                <span><i class="fa-solid fa-cube text-xs"></i> Rubik's 3×3</span>
+                <span><i class="fa-solid fa-graduation-cap text-xs"></i> ปวส.1 อาชีวศึกษานครศรีฯ</span>
             </div>
         </section>
 
@@ -1132,13 +1295,13 @@
                     <div class="max-w-3xl">
                         <div class="inline-flex items-center gap-2 text-google-blue dark:text-sky-400 text-xs font-semibold uppercase tracking-wider mb-1.5">
                             <i class="fa-solid fa-layer-group"></i>
-                            <span>Supplementary Web Applications (24 Distinct Systems)</span>
+                            <span>Supplementary Web Applications (22 Distinct Systems)</span>
                         </div>
                         <h2 class="text-2xl sm:text-3xl font-extrabold text-google-text dark:text-google-dark-text font-heading">
-                            เว็บแอปพลิเคชันเสริมในโปรเจกต์ (24 ระบบ)
+                            เว็บแอปพลิเคชันเสริมในโปรเจกต์ (22 ระบบ)
                         </h2>
                         <p class="text-google-text-muted dark:text-google-dark-text-muted text-sm mt-1">
-                            เลือกเปิดใช้งานได้ทันทีครบทั้ง 24 ด้าน แยกหมวดหมู่ชัดเจน สบายตา ใช้งานง่าย พร้อมกดเปิดขยายดูรายละเอียดของแต่ละเว็บแอปพลิเคชันเสริมได้ตามต้องการ
+                            เลือกเปิดใช้งานได้ทันทีครบทั้ง 22 ด้าน แยกหมวดหมู่ชัดเจน สบายตา ใช้งานง่าย พร้อมกดเปิดขยายดูรายละเอียดของแต่ละเว็บแอปพลิเคชันเสริมได้ตามต้องการ
                         </p>
                     </div>
                     <div class="shrink-0 flex flex-wrap items-center gap-2">
@@ -1147,7 +1310,7 @@
                         </button>
                         <button id="toggle-services-collapse-btn" type="button" onclick="toggleServicesCollapse()" aria-expanded="false" class="inline-flex items-center gap-2 min-h-[38px] px-3.5 py-2 rounded-full border border-google-border dark:border-google-dark-border bg-white dark:bg-google-dark-surface hover:bg-google-subtle text-xs sm:text-sm font-semibold text-google-text dark:text-google-dark-text transition-all whitespace-nowrap cursor-pointer">
                             <i id="services-collapse-icon" class="fa-solid fa-chevron-down text-google-blue"></i>
-                            <span id="services-collapse-text">เปิดแสดง (24)</span>
+                            <span id="services-collapse-text">เปิดแสดง (22)</span>
                         </button>
                     </div>
                 </div>
@@ -1178,9 +1341,9 @@
                     <div class="feel-tabs-scroll flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap">
                         <button type="button" data-svc-cat="all" onclick="setServicesCategory('all')" class="feel-cat-chip is-active"><i class="fa-solid fa-grip"></i> ทั้งหมด (24)</button>
                         <button type="button" data-svc-cat="ai-docs" onclick="setServicesCategory('ai-docs')" class="feel-cat-chip"><i class="fa-solid fa-wand-magic-sparkles"></i> AI &amp; เอกสาร (6)</button>
-                        <button type="button" data-svc-cat="media-vault" onclick="setServicesCategory('media-vault')" class="feel-cat-chip"><i class="fa-solid fa-photo-film"></i> สื่อ รูปภาพ &amp; เซฟ (5)</button>
+                        <button type="button" data-svc-cat="media-vault" onclick="setServicesCategory('media-vault')" class="feel-cat-chip"><i class="fa-solid fa-photo-film"></i> สื่อ รูปภาพ &amp; เซฟ (4)</button>
                         <button type="button" data-svc-cat="dev-hw" onclick="setServicesCategory('dev-hw')" class="feel-cat-chip"><i class="fa-solid fa-code"></i> Dev &amp; อุปกรณ์ (8)</button>
-                        <button type="button" data-svc-cat="nakhon-utils" onclick="setServicesCategory('nakhon-utils')" class="feel-cat-chip"><i class="fa-solid fa-compass"></i> นครฯ &amp; ทั่วไป (5)</button>
+                        <button type="button" data-svc-cat="nakhon-utils" onclick="setServicesCategory('nakhon-utils')" class="feel-cat-chip"><i class="fa-solid fa-compass"></i> นครฯ &amp; ทั่วไป (4)</button>
                     </div>
                 </div>
 
@@ -1278,51 +1441,6 @@
                         </div>
                     </article>
 
-                    <article class="feel-app-card g-card g-card-interactive p-5 flex flex-col justify-between border-l-4 border-l-amber-500 group" data-app-cat="nakhon-utils" data-keywords="cctv live camera traffic flood กล้อง จราจร ระดับน้ำ เทศบาล นครศรี" data-app-file="cctv.html">
-                        <div>
-                            <a href="cctv.html" class="block space-y-3 focus:outline-none">
-
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/50 text-xs font-bold font-heading">3 • กล้อง CCTV เมืองสด</span>
-                                <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-base shrink-0"><i class="fa-solid fa-video"></i></div>
-                            </div>
-                            <h3 class="text-base sm:text-lg font-bold text-google-text dark:text-google-dark-text group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors font-heading">ดูกล้อง CCTV เทศบาล (222 จุด)</h3>
-                            <p class="feel-card-desc text-xs sm:text-sm text-google-text-body dark:text-google-dark-text-body leading-relaxed">ระดับน้ำ 32 จุด, จราจร 131 จุด, หน้าโรงเรียน 41 จุด, Safety Zone 18 จุด ดูพร้อมกันได้ 1–20 จอ</p>
-                            </a>
-
-                            <div class="feel-card-details" aria-hidden="true">
-                                <div class="feel-card-details-inner">
-                                    <div class="pt-3 border-t border-google-border/70 dark:border-google-dark-border/80 space-y-2.5 text-xs">
-                                        <div class="text-[11px] font-bold uppercase tracking-wider text-google-blue dark:text-sky-400 flex items-center gap-1.5">
-                                            <i class="fa-solid fa-sparkles text-[10px]"></i>
-                                            <span>ความสามารถหลัก &amp; ข้อมูลระบบ</span>
-                                        </div>
-                                        <ul class="space-y-1.5 text-google-text-body dark:text-google-dark-text-body leading-relaxed">
-                                    <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-0.5 shrink-0 text-[10px]"></i><span>รวมกล้องเทศบาลนครศรีธรรมราช 222 จุด แบ่งจุดวัดระดับน้ำ 32, จราจร 131, โรงเรียน 41 และ Safety Zone 18 จุด</span></li>
-                                    <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-0.5 shrink-0 text-[10px]"></i><span>ปรับรูปแบบมัลติวิวดูพร้อมกันได้ตั้งแต่ 1 ถึง 20 หน้าจอ หรือคลิกขยายเต็มจอทีละจุด</span></li>
-                                    <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-0.5 shrink-0 text-[10px]"></i><span>ค้นหาแยกตามโซน/ถนน และตั้งช่วงเวลาการรีเฟรชภาพอัตโนมัติแบบเรียลไทม์</span></li>
-                                        </ul>
-                                        <div class="flex flex-wrap gap-1.5 pt-0.5">
-                                    <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 border border-slate-200/80 dark:border-zinc-700 text-[11px] font-medium text-google-text-muted dark:text-zinc-300">222 จุดทั่วเมือง</span>
-                                    <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 border border-slate-200/80 dark:border-zinc-700 text-[11px] font-medium text-google-text-muted dark:text-zinc-300">มัลติวิว 1–20 จอ</span>
-                                    <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 border border-slate-200/80 dark:border-zinc-700 text-[11px] font-medium text-google-text-muted dark:text-zinc-300">เช็กน้ำท่วม &amp; จราจร</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="feel-card-footer pt-3.5 mt-4 border-t border-google-border dark:border-google-dark-border flex items-center justify-between text-xs font-bold dark: gap-2">
-                            <button type="button" onclick="toggleServiceCardDetail(this)" aria-expanded="false" class="feel-detail-toggle shrink-0">
-                                <i class="fa-solid fa-circle-info text-[11px]"></i>
-                                <span class="feel-detail-label">รายละเอียด</span>
-                                <i class="fa-solid fa-chevron-down feel-chevron text-[10px]"></i>
-                            </button>
-                            <a href="cctv.html" class="inline-flex items-center justify-end gap-1.5 min-h-[36px] px-2.5 py-1.5 rounded-lg hover:bg-slate-100/80 dark:hover:bg-zinc-800/70 text-amber-600 dark:text-amber-400 transition-colors whitespace-nowrap shrink-0">
-                                <span>เปิดใช้งาน</span>
-                                <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                            </a>
-                        </div>
-                    </article>
 
                     <article class="feel-app-card g-card g-card-interactive p-5 flex flex-col justify-between border-l-4 border-l-amber-500 group" data-app-cat="nakhon-utils" data-keywords="weather rain radar windy storm พยากรณ์ อากาศ ฝน พายุ นครศรี ภาคใต้" data-app-file="weather.html">
                         <div>
@@ -2266,26 +2384,26 @@
                     <div class="w-11 h-11 rounded-2xl bg-google-blue-light dark:bg-blue-950/60 text-google-blue mx-auto mb-3 flex items-center justify-center">
                         <i class="fa-solid fa-layer-group text-lg"></i>
                     </div>
-                    <p class="text-sm sm:text-base font-bold text-google-text dark:text-google-dark-text">เว็บแอปพลิเคชันเสริมในโปรเจกต์ <span class="text-google-blue font-semibold">(24 ระบบ)</span></p>
-                    <p class="text-xs sm:text-sm text-google-text-muted dark:text-google-dark-text-muted mt-1 max-w-lg mx-auto">ย่อรายการไว้เพื่อลดการเลื่อนหน้าจอ — เลือกหมวดหมู่ที่ต้องการหรือกดเปิดแสดงครบทั้ง 24 ระบบได้ทันที</p>
+                    <p class="text-sm sm:text-base font-bold text-google-text dark:text-google-dark-text">เว็บแอปพลิเคชันเสริมในโปรเจกต์ <span class="text-google-blue font-semibold">(22 ระบบ)</span></p>
+                    <p class="text-xs sm:text-sm text-google-text-muted dark:text-google-dark-text-muted mt-1 max-w-lg mx-auto">ย่อรายการไว้เพื่อลดการเลื่อนหน้าจอ — เลือกหมวดหมู่ที่ต้องการหรือกดเปิดแสดงครบทั้ง 22 ระบบได้ทันที</p>
                     <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
                         <button type="button" onclick="expandAndFilterServices('ai-docs')" class="min-h-[36px] px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:bg-indigo-100 transition">
                             <i class="fa-solid fa-wand-magic-sparkles"></i> AI &amp; เอกสาร (6)
                         </button>
                         <button type="button" onclick="expandAndFilterServices('media-vault')" class="min-h-[36px] px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:bg-emerald-100 transition">
-                            <i class="fa-solid fa-photo-film"></i> สื่อ รูปภาพ &amp; เซฟ (5)
+                            <i class="fa-solid fa-photo-film"></i> สื่อ รูปภาพ &amp; เซฟ (4)
                         </button>
                         <button type="button" onclick="expandAndFilterServices('dev-hw')" class="min-h-[36px] px-3 py-1.5 rounded-full bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:bg-sky-100 transition">
                             <i class="fa-solid fa-code"></i> Dev &amp; อุปกรณ์ (8)
                         </button>
                         <button type="button" onclick="expandAndFilterServices('nakhon-utils')" class="min-h-[36px] px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:bg-amber-100 transition">
-                            <i class="fa-solid fa-compass"></i> นครฯ &amp; ทั่วไป (5)
+                            <i class="fa-solid fa-compass"></i> นครฯ &amp; ทั่วไป (4)
                         </button>
                     </div>
                     <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
                         <button id="services-expand-btn" type="button" onclick="expandAndFilterServices('all')" class="min-h-[40px] px-5 py-2 rounded-full bg-google-blue hover:bg-google-blue-hover text-white text-xs sm:text-sm font-semibold shadow-sm inline-flex items-center gap-2 transition-all cursor-pointer">
                             <i class="fa-solid fa-chevron-down"></i>
-                            <span>เปิดแสดงทั้ง 24 ระบบ</span>
+                            <span>เปิดแสดงทั้ง 22 ระบบ</span>
                         </button>
                         <button type="button" onclick="window.openFeelAppHub && window.openFeelAppHub()" class="min-h-[40px] px-4 py-2 rounded-full border border-google-border dark:border-google-dark-border bg-white dark:bg-google-dark-surface hover:bg-google-subtle text-google-text dark:text-google-dark-text text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer">
                             <i class="fa-solid fa-magnifying-glass text-google-blue"></i>
@@ -4295,7 +4413,7 @@
             if (banner) banner.classList.toggle('hidden', !isServicesCollapsed);
             if (btn) btn.setAttribute('aria-expanded', String(!isServicesCollapsed));
             if (icon) icon.className = isServicesCollapsed ? 'fa-solid fa-chevron-down text-google-blue' : 'fa-solid fa-chevron-up text-google-blue';
-            if (text) text.textContent = isServicesCollapsed ? 'เปิดแสดง (24)' : 'ย่อรายการ';
+            if (text) text.textContent = isServicesCollapsed ? 'เปิดแสดง (22)' : 'ย่อรายการ';
         }
         function toggleServicesCollapse() {
             setServicesCollapsed(!isServicesCollapsed);
@@ -4419,6 +4537,275 @@
                 }
             }
         });
+    </script>
+    <script>
+    /* ==========================================
+       KINDRED DOT-MATRIX HANDS ENGINE (Canvas)
+       ========================================== */
+    (function () {
+        const canvas = document.getElementById('dots');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        const SHEET_URL = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261030_025250_100df7b8-31fd-4614-aa4a-c1b7d5b6b273.png&w=1600&q=85';
+        const SRC = {
+            LA: [0, 0.06, 0.47, 0.40],
+            RA: [0.53, 0.06, 0.47, 0.40],
+            LB: [0, 0.55, 0.47, 0.40],
+            RB: [0.53, 0.55, 0.47, 0.40]
+        };
+        const LOOP = 20;
+        const LEVELS = [0, 0.26, 0.52, 0.78, 1];
+        const ASPECT = (0.40 * 1520) / (0.47 * 2688);
+
+        let W = 0, H = 0, DPR = 1, step = 7, rowStep = 14.35, cols = 0, rows = 0, R = 3.2;
+        let seeds = new Float32Array(0);
+        let tiles = null;
+
+        const fA = document.createElement('canvas');
+        const fB = document.createElement('canvas');
+        const ctxA = fA.getContext('2d', { willReadFrequently: true });
+        const ctxB = fB.getContext('2d', { willReadFrequently: true });
+
+        function fract(x) { return x - Math.floor(x); }
+        function hash(a, b) { return fract(Math.sin(a * 127.1 + b * 311.7) * 43758.5453); }
+        function clamp(x, a, b) { return x < a ? a : (x > b ? b : x); }
+        function smooth(a, b, x) {
+            const t = clamp((x - a) / (b - a), 0, 1);
+            return t * t * (3 - 2 * t);
+        }
+        function mixAt(t, on, off, dur) {
+            return smooth(on, on + dur, t) * (1 - smooth(off, off + dur, t));
+        }
+
+        function resize() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            W = Math.max(320, Math.round(rect.width));
+            H = Math.max(500, Math.round(rect.height));
+            DPR = Math.min(2, window.devicePixelRatio || 1);
+            canvas.width = Math.round(W * DPR);
+            canvas.height = Math.round(H * DPR);
+            step = Math.max(5, W / 205);
+            rowStep = step * 2.05;
+            cols = Math.ceil(W / step);
+            rows = Math.ceil(H / rowStep);
+            R = step * 0.46;
+            fA.width = fB.width = cols;
+            fA.height = fB.height = rows;
+            seeds = new Float32Array(cols * rows);
+            for (let j = 0; j < rows; j++) {
+                const rowBias = hash(j * 3.1, 7.7);
+                for (let i = 0; i < cols; i++) {
+                    seeds[j * cols + i] = 0.55 * hash(i, j) + 0.45 * rowBias;
+                }
+            }
+        }
+
+        function drawHand(targetCtx, tile, left, a) {
+            const portrait = H > W;
+            const ph = left ? 0 : Math.PI;
+            const hw = W * (portrait ? 0.66 : 0.53);
+            const hh = hw * ASPECT;
+            const cy = H * (portrait ? 0.70 : 0.60);
+            const reach = (0.035 * Math.sin(a + ph) + 0.012 * Math.sin(2 * a + 1.3 + ph)) * W;
+            const scale = 1 + 0.07 * Math.sin(a + 0.9 + ph);
+            const rot = (left ? 1 : -1) * 0.045 * Math.sin(a + 2.1 + ph);
+            const x = left ? (reach - W * 0.045) : (W - hw + W * 0.045 - reach);
+            const pivotX = left ? 0 : W;
+
+            targetCtx.save();
+            targetCtx.scale(cols / W, rows / H);
+            targetCtx.translate(pivotX, cy);
+            targetCtx.rotate(rot);
+            targetCtx.scale(scale, scale);
+            targetCtx.translate(-pivotX, -cy);
+            targetCtx.drawImage(tile, x, cy - hh / 2, hw, hh);
+            targetCtx.restore();
+        }
+
+        function render(rawT) {
+            if (!tiles || cols === 0 || rows === 0) return;
+            const t = ((rawT % LOOP) + LOOP) % LOOP;
+            const a = (Math.PI * 2 * t) / LOOP;
+            const portrait = H > W;
+
+            ctxA.fillStyle = '#ffffff';
+            ctxA.fillRect(0, 0, cols, rows);
+            drawHand(ctxA, tiles.LA, true, a);
+            drawHand(ctxA, tiles.RA, false, a);
+
+            ctxB.fillStyle = '#ffffff';
+            ctxB.fillRect(0, 0, cols, rows);
+            drawHand(ctxB, tiles.LB, true, a);
+            drawHand(ctxB, tiles.RB, false, a);
+
+            const dA = ctxA.getImageData(0, 0, cols, rows).data;
+            const dB = ctxB.getImageData(0, 0, cols, rows).data;
+
+            ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+            ctx.clearRect(0, 0, W, H);
+            const isDark = document.documentElement.classList.contains('dark');
+            ctx.fillStyle = isDark ? '#e6e6e2' : '#0d0d0d';
+
+            const mL = mixAt(t, 6.2, 14.6, 1.6);
+            const mR = mixAt(t, 2.4, 10.4, 1.6);
+            const tick = Math.floor(t * 7);
+            const halfCols = cols * 0.5;
+            const qxScale = portrait ? 0.46 : 0.27;
+            const qyCenter = portrait ? 0.34 : 0.36;
+            const qyScale = portrait ? 0.16 : 0.19;
+
+            ctx.beginPath();
+            for (let j = 0; j < rows; j++) {
+                const shift = hash(j, tick) > 0.965 ? Math.round((hash(tick, j) - 0.5) * 8) : 0;
+                const y = (j + 0.5) * rowStep;
+                const ey = (y / H - qyCenter) / qyScale;
+                const rowOff = j * cols;
+
+                for (let i = 0; i < cols; i++) {
+                    const m = i < halfCols ? mL : mR;
+                    const seed = seeds[rowOff + i];
+                    const si = clamp(i - shift, 0, cols - 1);
+                    const idx = (rowOff + si) * 4;
+                    const useB = seed < m;
+                    const lum = (useB ? dB[idx] : dA[idx]) / 255;
+
+                    let v = clamp((1 - lum - 0.16) / 0.42, 0, 1);
+                    if (v <= 0) continue;
+
+                    if (m > 0.001 && m < 0.999) {
+                        const dist = Math.abs(seed - m);
+                        if (dist < 0.12) {
+                            v *= dist / 0.12;
+                            if (hash(i + tick, j) <= 0.4) v *= 0.3;
+                        }
+                    }
+
+                    v *= 0.86 + 0.14 * Math.sin(t * 3.2 + seed * 40);
+                    const cx = Math.abs((i + 0.5) / cols - 0.5);
+                    v *= smooth(0.08, 0.18, cx);
+                    const ex = cx / qxScale;
+                    v *= smooth(0.85, 1.25, Math.hypot(ex, ey));
+
+                    let level = 0;
+                    for (let k = LEVELS.length - 1; k >= 1; k--) {
+                        if (v >= LEVELS[k] - 0.13) { level = LEVELS[k]; break; }
+                    }
+                    if (level === 0) continue;
+
+                    const rad = level === LEVELS[1] ? R * 0.38 : R * level;
+                    const x = (i + 0.5) * step;
+                    ctx.moveTo(x + rad, y);
+                    ctx.arc(x, y, rad, 0, Math.PI * 2);
+                }
+            }
+            ctx.fill();
+        }
+
+        window.__render = render;
+        resize();
+        window.addEventListener('resize', resize);
+
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function () {
+            tiles = {};
+            for (const key in SRC) {
+                const [rx, ry, rw, rh] = SRC[key];
+                const sx = Math.round(img.naturalWidth * rx);
+                const sy = Math.round(img.naturalHeight * ry);
+                const sw = Math.round(img.naturalWidth * rw);
+                const sh = Math.round(img.naturalHeight * rh);
+                const tc = document.createElement('canvas');
+                tc.width = 420;
+                tc.height = Math.round(420 * (sh / sw));
+                const tctx = tc.getContext('2d');
+                tctx.imageSmoothingEnabled = true;
+                tctx.imageSmoothingQuality = 'high';
+                tctx.drawImage(img, sx, sy, sw, sh, 0, 0, tc.width, tc.height);
+                tiles[key] = tc;
+            }
+            const t0 = performance.now();
+            (function loop(now) {
+                render((now - t0) / 1000);
+                requestAnimationFrame(loop);
+            })(t0);
+        };
+        img.src = SHEET_URL;
+    })();
+    </script>
+    <script>
+    /* ==========================================
+       SMOOTH SCROLL, PROGRESS BAR & REVEAL ENGINE
+       ========================================== */
+    (function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        // 1. Top reading progress bar
+        const bar = document.createElement('div');
+        bar.id = 'scroll-progress-bar';
+        document.body.appendChild(bar);
+
+        const heroCopy = document.querySelector('.kindred-copy');
+        const heroCanvas = document.getElementById('dots');
+        let ticking = false;
+
+        function onScroll() {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                const y = window.scrollY || 0;
+                const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / docH)) + ')';
+
+                // Subtle editorial parallax on hero as user scrolls down
+                if (y < window.innerHeight * 1.1) {
+                    if (heroCopy) {
+                        heroCopy.style.transform = 'translate3d(0,' + (y * 0.16).toFixed(1) + 'px,0)';
+                        heroCopy.style.opacity = String(Math.max(0.15, 1 - y / (window.innerHeight * 0.85)));
+                    }
+                    if (heroCanvas) {
+                        heroCanvas.style.transform = 'translate3d(0,' + (y * 0.08).toFixed(1) + 'px,0)';
+                    }
+                }
+                ticking = false;
+            });
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // 2. IntersectionObserver for smooth staggered scroll-reveal
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('sr-visible');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -48px 0px' });
+
+        function registerRevealTargets(root) {
+            const targets = root.querySelectorAll('#about .g-card, #skills .g-card, #projects .g-card, #live-services .g-card, #contact .g-card, #about h2, #skills h2, #projects h2, #live-services h2, #contact h2');
+            let stagger = 0;
+            targets.forEach((el) => {
+                if (el.dataset.srBound) return;
+                el.dataset.srBound = '1';
+                el.classList.add('sr-reveal');
+                el.style.transitionDelay = ((stagger % 4) * 65) + 'ms';
+                stagger++;
+                io.observe(el);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            registerRevealTargets(document);
+            const mainEl = document.querySelector('main');
+            if (mainEl && window.MutationObserver) {
+                new MutationObserver(() => registerRevealTargets(mainEl))
+                    .observe(mainEl, { childList: true, subtree: true });
+            }
+        });
+    })();
     </script>
 </body>
 </html>

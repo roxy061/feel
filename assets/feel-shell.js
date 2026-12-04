@@ -2,6 +2,17 @@
 (function (window, document) {
     'use strict';
 
+    // Apply TH Sarabun PSK globally across all pages using feel-shell.js
+    if (!document.getElementById('feel-global-font-style')) {
+        var fontStyle = document.createElement('style');
+        fontStyle.id = 'feel-global-font-style';
+        fontStyle.textContent =
+            "body, h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, select, .font-heading, .font-sans {" +
+            " font-family: 'TH Sarabun PSK', 'THSarabunNew', 'Sarabun', system-ui, sans-serif !important; }" +
+            " code, pre, kbd, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important; }";
+        (document.head || document.documentElement).appendChild(fontStyle);
+    }
+
     var RECENT_KEY = 'feel_recent_apps_v1';
     var THEME_KEY = 'feel_theme';
     var LEGACY_DARK_KEY = 'nst_dark';
@@ -9,7 +20,7 @@
     var ALT_THEME_KEY_2 = 'theme';
 
     var CATEGORIES = [
-        { id: 'all', label: 'ทั้งหมด (24)', icon: 'fa-grip' },
+        { id: 'all', label: 'ทั้งหมด (22)', icon: 'fa-grip' },
         { id: 'ai-docs', label: 'AI & เอกสาร', icon: 'fa-wand-magic-sparkles' },
         { id: 'media-vault', label: 'สื่อ รูปภาพ & เซฟ', icon: 'fa-photo-film' },
         { id: 'dev-hw', label: 'Dev & อุปกรณ์', icon: 'fa-code' },
@@ -19,7 +30,6 @@
     var APPS = [
         { file: 'wheel.html', title: 'นิทรรศการผลงาน 3 มิติ', sub: 'วงล้อชม 6 ผลงานเด่น เกียรติบัตร & ฝึกงาน', badge: '3D', cat: 'nakhon-utils', icon: 'fa-dharmachakra', color: '#d97706', bg: 'rgba(217,119,6,0.12)', kw: 'wheel spin 3d portfolio showcase วงล้อ ผลงาน เกียรติบัตร ฝึกงาน' },
         { file: 'southern-food.html', title: 'หรอยเมืองคอน! 48 ร้านเด็ด', sub: 'สุ่ม 48 ร้านอร่อย อ.เมืองนครศรีฯ + แพลน 1 วัน', badge: '48 ร้าน', cat: 'nakhon-utils', icon: 'fa-utensils', color: '#d97706', bg: 'rgba(217,119,6,0.12)', kw: 'food southern nakhon อาหาร นครศรีธรรมราช สุ่มร้าน กินไรดี แผนที่' },
-        { file: 'cctv.html', title: 'กล้อง CCTV เทศบาล (222 จุด)', sub: 'วัดระดับน้ำ 32, จราจร 131, รร. 41, Safety 18', badge: '222 จุด', cat: 'nakhon-utils', icon: 'fa-video', color: '#d97706', bg: 'rgba(217,119,6,0.12)', kw: 'cctv live camera จราจร น้ำท่วม กล้อง นครศรีธรรมราช' },
         { file: 'weather.html', title: 'เรดาร์อากาศ & พายุภาคใต้', sub: 'พยากรณ์ 24 ชม./7 วัน 6 พื้นที่ + แผนที่ Windy', badge: 'Radar', cat: 'nakhon-utils', icon: 'fa-cloud-sun-rain', color: '#d97706', bg: 'rgba(217,119,6,0.12)', kw: 'weather rain radar windy อากาศ ฝน ตก พายุ ภาคใต้ นครศรี' },
         { file: 'rubik.html', title: 'จับเวลา & ฝึกแก้รูบิค 3x3', sub: 'WCA Scramble 20 จังหวะ จำลอง 6 ด้าน & CFOP', badge: 'WCA', cat: 'nakhon-utils', icon: 'fa-cube', color: '#d97706', bg: 'rgba(217,119,6,0.12)', kw: 'rubik cube wca cfop timer 3d รูบิค จับเวลา' },
         { file: 'ai-assistant.html', title: 'Feel AI Assistant & สรุปไฟล์', sub: 'ถาม-ตอบจากเว็บจริง สรุปเอกสาร + WebGPU/Ollama/Gemini', badge: 'AI Chat', cat: 'ai-docs', icon: 'fa-wand-magic-sparkles', color: '#4f46e5', bg: 'rgba(79,70,229,0.12)', kw: 'ai assistant chat summarize ollama webgpu gemini สรุป ผู้ช่วย' },
@@ -254,7 +264,7 @@
         hubSearchInput = el('input', 'feel-hub-search');
         hubSearchInput.id = 'feel-hub-search';
         hubSearchInput.type = 'search';
-        hubSearchInput.placeholder = 'ค้นหาแอป เช่น QR, OCR, PDF, อาหาร, CCTV...';
+        hubSearchInput.placeholder = 'ค้นหาแอป เช่น QR, OCR, PDF, อาหาร...';
         hubSearchInput.setAttribute('autocomplete', 'off');
         hubSearchInput.setAttribute('spellcheck', 'false');
 
@@ -691,7 +701,7 @@
                 }
             } catch (_) {}
         }
-        if (!currentFile || currentFile === 'index.html' || currentFile === 'cctv.html') return;
+        if (!currentFile || currentFile === 'index.html') return;
         if (document.body && document.body.dataset.feelNoFooter === '1') return;
         if (document.getElementById('feel-unified-footer')) return;
 

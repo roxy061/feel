@@ -469,6 +469,153 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Sculptural 3D Floating Portrait Card */
+        .portrait-3d-stage {
+            perspective: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        @keyframes portraitFloatIdle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .portrait-3d-float {
+            animation: portraitFloatIdle 5.5s ease-in-out infinite;
+            width: 100%;
+            max-width: 260px;
+        }
+        .portrait-3d-card {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 1.5rem;
+            transform-style: preserve-3d;
+            will-change: transform;
+            cursor: pointer;
+            background: #f7f7f5;
+            border: 1px solid rgba(17, 17, 17, 0.12);
+            box-shadow: 0 20px 40px -16px rgba(17, 17, 17, 0.2), 0 4px 10px rgba(17, 17, 17, 0.06);
+            transition: box-shadow 0.35s ease;
+        }
+        .dark .portrait-3d-card {
+            background: #181817;
+            border-color: rgba(255, 255, 255, 0.16);
+            box-shadow: 0 24px 52px -14px rgba(0, 0, 0, 0.65);
+        }
+        .portrait-3d-img-wrap {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            overflow: hidden;
+            transform: translateZ(0);
+        }
+        .portrait-3d-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            filter: contrast(1.04) saturate(1.04);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .portrait-3d-card:hover .portrait-3d-img-wrap img {
+            transform: scale(1.04);
+        }
+        .portrait-3d-glare {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            mix-blend-mode: soft-light;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.2) 32%, transparent 65%);
+        }
+        .portrait-3d-holo {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0.14;
+            transition: opacity 0.3s ease;
+            mix-blend-mode: soft-light;
+            background-image:
+                linear-gradient(
+                    var(--hangle, 115deg),
+                    transparent 15%,
+                    rgba(255, 111, 216, 0.75) 28%,
+                    rgba(255, 207, 90, 0.75) 40%,
+                    rgba(125, 255, 168, 0.75) 52%,
+                    rgba(90, 215, 255, 0.8) 64%,
+                    rgba(155, 123, 255, 0.75) 76%,
+                    transparent 88%
+                ),
+                repeating-linear-gradient(
+                    -45deg,
+                    rgba(255, 255, 255, 0.08) 0px,
+                    rgba(255, 255, 255, 0.08) 1px,
+                    transparent 1px,
+                    transparent 4px
+                );
+            background-size: 240% 240%, 100% 100%;
+            background-position: var(--hx, 50%) var(--hy, 50%), 0 0;
+        }
+        .portrait-3d-card::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: calc(1.5rem + 1px);
+            background: linear-gradient(125deg, #ffcf5a, #7dffa8, #5ad7ff, #9b7bff, #ff6fd8, #ffcf5a);
+            background-size: 260% 260%;
+            background-position: var(--hx, 50%) var(--hy, 50%);
+            z-index: -1;
+            opacity: 0.28;
+            filter: blur(7px);
+            transition: opacity 0.35s ease, filter 0.35s ease;
+        }
+        .portrait-3d-card:hover::before {
+            opacity: 0.65;
+            filter: blur(11px);
+        }
+        .portrait-3d-card:hover .portrait-3d-glare {
+            opacity: 0.7;
+        }
+        .portrait-3d-card:hover .portrait-3d-holo {
+            opacity: 0.45;
+        }
+        .portrait-3d-badge {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 14px;
+            padding: 12px 14px;
+            border-radius: 1.1rem;
+            background: rgba(17, 17, 17, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            transform: translateZ(38px);
+            pointer-events: none;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+        }
+        .portrait-3d-pill {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(8px);
+            color: #111111;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            transform: translateZ(32px);
+            pointer-events: none;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .sr-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -731,105 +878,14 @@
 <body class="min-h-screen selection:bg-google-blue selection:text-white flex flex-col justify-between relative antialiased">
 
     <!-- ========================================== -->
-    <!-- FIRST-VISIT CINEMATIC INTRO SPLASH (ONCE)  -->
+    <!-- FIRST-VISIT CINEMATIC VIDEO INTRO SPLASH   -->
     <!-- ========================================== -->
-    <div id="intro-splash" aria-hidden="true" class="fixed inset-0 z-[9999] items-center justify-center overflow-hidden bg-[#f8fafd] dark:bg-[#131417] select-none px-5">
-        <!-- Top Sweeping Google 4-Color Signature Line -->
-        <div class="intro-top-bar fixed top-0 left-0 right-0 h-1 flex pointer-events-none">
-            <div class="h-full flex-1 bg-google-blue"></div>
-            <div class="h-full flex-1 bg-google-red"></div>
-            <div class="h-full flex-1 bg-google-yellow"></div>
-            <div class="h-full flex-1 bg-google-green"></div>
-        </div>
+    <div id="intro-splash" aria-hidden="true" class="fixed inset-0 z-[9999] items-center justify-center overflow-hidden bg-[#f7f7f5] dark:bg-[#111110] select-none">
+        <video id="intro-video" src="./assets/intro.mp4" muted playsinline preload="auto" class="w-full h-full object-cover"></video>
 
-        <!-- Subtle Tech Dot Grid & Ambient Aurora Glow Orbs -->
-        <div class="absolute inset-0 pointer-events-none opacity-45 dark:opacity-25" style="background-image: radial-gradient(rgba(26, 115, 232, 0.22) 1px, transparent 1px); background-size: 26px 26px;"></div>
-        <div class="intro-orb-1 absolute -top-24 -left-20 w-80 h-80 sm:w-[420px] sm:h-[420px] rounded-full bg-sky-400/25 dark:bg-sky-500/20 blur-3xl pointer-events-none"></div>
-        <div class="intro-orb-2 absolute -bottom-24 -right-20 w-80 h-80 sm:w-[440px] sm:h-[440px] rounded-full bg-emerald-400/20 dark:bg-emerald-500/15 blur-3xl pointer-events-none"></div>
-        <div class="absolute top-1/3 right-1/4 w-56 h-56 rounded-full bg-amber-400/15 dark:bg-indigo-500/15 blur-3xl pointer-events-none"></div>
-
-        <!-- Center Stage -->
-        <div class="relative z-10 max-w-2xl w-full flex flex-col items-center text-center space-y-5">
-            <!-- Animated Emblem with 4-Color Rotating Conic Ring & Pulse Ripples -->
-            <div class="intro-emblem relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
-                <div class="intro-ring-1 absolute inset-0 rounded-full border-2 border-google-blue/40 dark:border-sky-400/40"></div>
-                <div class="intro-ring-2 absolute inset-0 rounded-full border-2 border-emerald-500/35"></div>
-                <div class="intro-halo absolute -inset-1 rounded-[1.85rem] opacity-90" style="background: conic-gradient(from 0deg, #1a73e8, #d93025, #f9ab00, #1e8e3e, #1a73e8);"></div>
-                <div class="relative w-full h-full rounded-[1.7rem] bg-white dark:bg-[#1e1f22] shadow-xl border border-white/80 dark:border-zinc-700/60 flex items-center justify-center">
-                    <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path class="intro-svg-path" d="M32 10L56 22L32 34L8 22L32 10Z" stroke="#1a73e8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path class="intro-svg-path" d="M16 27V41C16 41 22.5 47 32 47C41.5 47 48 41 48 41V27" stroke="#1e8e3e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path class="intro-svg-path" d="M56 22V38" stroke="#f9ab00" stroke-width="3.2" stroke-linecap="round"/>
-                        <circle cx="56" cy="40" r="2.6" fill="#d93025"/>
-                    </svg>
-                </div>
-            </div>
-
-            <!-- Eyebrow Badge -->
-            <div class="intro-eyebrow inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 dark:bg-zinc-800/90 border border-google-border dark:border-zinc-700 shadow-xs text-[11px] sm:text-xs font-heading font-semibold tracking-wider text-google-blue dark:text-sky-300 uppercase">
-                <span class="w-2 h-2 rounded-full bg-google-green animate-pulse"></span>
-                <span>Official Portfolio • ยินดีต้อนรับเข้าชม</span>
-            </div>
-
-            <!-- Masked Wordmark Reveal -->
-            <div class="space-y-2">
-                <div class="overflow-hidden py-1">
-                    <h2 class="intro-title-inner text-3xl sm:text-5xl font-extrabold font-heading tracking-tight bg-gradient-to-r from-google-text via-google-blue to-indigo-600 dark:from-white dark:via-sky-300 dark:to-indigo-300 bg-clip-text text-transparent">
-                        นายภคพล สมัยแก้ว
-                    </h2>
-                </div>
-                <div class="intro-nickname flex items-center justify-center gap-2 flex-wrap">
-                    <span class="px-3.5 py-1 rounded-full bg-google-blue text-white font-heading font-bold text-sm sm:text-base shadow-md shadow-google-blue/25">
-                        ฟีล (Feel)
-                    </span>
-                    <span class="intro-sub text-xs sm:text-sm text-google-text-muted dark:text-zinc-300 font-medium">
-                        วิทยาลัยอาชีวศึกษานครศรีธรรมราช • ปวส.1
-                    </span>
-                </div>
-            </div>
-
-            <!-- Stagger Showcase Chips -->
-            <div class="flex flex-wrap items-center justify-center gap-2 pt-1 max-w-2xl">
-                <span id="intro-chip-1" class="intro-chip-1 transition-all duration-300 px-3 py-1 rounded-full bg-white/90 dark:bg-zinc-800/90 border border-sky-200 dark:border-sky-800/70 text-[11px] sm:text-xs font-semibold text-sky-700 dark:text-sky-300 shadow-xs">
-                    <i class="fa-solid fa-microchip mr-1"></i> ESP32 &amp; IoT
-                </span>
-                <span id="intro-chip-2" class="intro-chip-2 transition-all duration-300 px-3 py-1 rounded-full bg-white/90 dark:bg-zinc-800/90 border border-emerald-200 dark:border-emerald-800/70 text-[11px] sm:text-xs font-semibold text-emerald-700 dark:text-emerald-300 shadow-xs">
-                    <i class="fa-solid fa-brain mr-1"></i> AI &amp; Automation
-                </span>
-                <span id="intro-chip-3" class="intro-chip-3 transition-all duration-300 px-3 py-1 rounded-full bg-white/90 dark:bg-zinc-800/90 border border-rose-200 dark:border-rose-800/70 text-[11px] sm:text-xs font-semibold text-rose-700 dark:text-rose-300 shadow-xs">
-                    <i class="fa-solid fa-award mr-1"></i> โครงงาน &amp; เกียรติบัตร
-                </span>
-                <span id="intro-chip-4" class="intro-chip-4 transition-all duration-300 px-3 py-1 rounded-full bg-white/90 dark:bg-zinc-800/90 border border-amber-200 dark:border-amber-800/70 text-[11px] sm:text-xs font-semibold text-amber-700 dark:text-amber-300 shadow-xs">
-                    <i class="fa-solid fa-layer-group mr-1"></i> 24 เว็บแอปเสริม
-                </span>
-            </div>
-
-            <!-- Signature 4-Color 15-Second Progress Bar & Live Timer -->
-            <div class="intro-progress-wrap w-72 sm:w-96 pt-2 space-y-2.5">
-                <div class="flex items-center justify-between text-[11px] sm:text-xs font-heading font-semibold text-google-text-muted dark:text-zinc-400">
-                    <span class="inline-flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-google-blue animate-pulse"></span>
-                        <span>ขั้นตอน <span id="intro-stage-num">1</span>/5</span>
-                        <span class="text-google-border dark:text-zinc-700">•</span>
-                        <span id="intro-percent" class="text-google-blue dark:text-sky-400 font-bold tabular-nums">0%</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-zinc-800/90 border border-google-border dark:border-zinc-700 text-google-text dark:text-zinc-200 shadow-xs">
-                        <i class="fa-regular fa-clock text-google-blue text-[10px]"></i>
-                        <span>ปิดอัตโนมัติใน <strong id="intro-countdown" class="tabular-nums text-google-blue dark:text-sky-400">15</strong> วิ</span>
-                    </span>
-                </div>
-                <div class="h-2 w-full rounded-full bg-slate-200/85 dark:bg-zinc-800 overflow-hidden shadow-inner">
-                    <div id="intro-progress-bar" class="intro-progress-fill h-full w-full rounded-full" style="background: linear-gradient(90deg, #1a73e8, #d93025, #f9ab00, #1e8e3e);"></div>
-                </div>
-                <p id="intro-status-text" class="text-xs sm:text-sm text-google-text dark:text-zinc-200 font-medium min-h-[1.25rem]">
-                    กำลังเปิดแฟ้มสะสมผลงาน นายภคพล สมัยแก้ว (ฟีล)...
-                </p>
-            </div>
-        </div>
-
-        <!-- Subtle Skip Control -->
-        <button type="button" id="intro-skip-btn" onclick="dismissFirstVisitIntro()" class="intro-skip fixed bottom-6 right-6 min-h-[40px] px-4 py-2 rounded-full bg-white/95 dark:bg-zinc-800/95 hover:bg-google-blue hover:text-white dark:hover:bg-google-blue border border-google-border dark:border-zinc-700 text-xs font-heading font-semibold text-google-text dark:text-zinc-200 shadow-md backdrop-blur-md transition-all cursor-pointer flex items-center gap-2">
-            <span>ข้ามอินโทร (Esc)</span>
+        <!-- Minimal Skip Control -->
+        <button type="button" id="intro-skip-btn" onclick="dismissFirstVisitIntro()" class="fixed bottom-6 right-6 z-10 min-h-[40px] px-5 py-2 rounded-full bg-[#111111]/85 hover:bg-[#000000] text-white text-xs font-medium shadow-md backdrop-blur-md transition-all cursor-pointer flex items-center gap-2">
+            <span>ข้ามอินโทร</span>
             <i class="fa-solid fa-forward text-[10px]"></i>
         </button>
     </div>
@@ -997,18 +1053,42 @@
         <section id="about" class="py-12 sm:py-14 bg-white dark:bg-google-dark-surface border-y border-google-border dark:border-google-dark-border scroll-mt-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 
-                <!-- Section Header -->
-                <div class="max-w-3xl mb-7">
-                    <div class="flex items-center gap-2 text-google-blue dark:text-sky-400 text-xs font-semibold uppercase tracking-wider mb-2">
-                        <i class="fa-solid fa-id-card"></i>
-                        <span>About & Education</span>
+                <!-- Section Header + 3D Floating Portrait Card -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10">
+                    <div class="lg:col-span-4 portrait-3d-stage">
+                        <div class="portrait-3d-float">
+                            <div id="portrait-3d-card" class="portrait-3d-card" aria-label="การ์ดภาพประจำตัว 3 มิติ นายภคพล สมัยแก้ว">
+                                <div class="portrait-3d-img-wrap">
+                                    <img src="./ตัวเอง.jpg" alt="นายภคพล สมัยแก้ว (ฟีล)" loading="lazy" decoding="async">
+                                    <div class="portrait-3d-holo"></div>
+                                    <div class="portrait-3d-glare"></div>
+                                </div>
+                                <div class="portrait-3d-pill">Official Portrait</div>
+                                <div class="portrait-3d-badge">
+                                    <p class="text-sm font-bold leading-tight text-white">นายภคพล สมัยแก้ว (ฟีล)</p>
+                                    <p class="text-[11px] text-white/75 mt-0.5">ปวส.1 วิทยาลัยอาชีวศึกษานครศรีธรรมราช</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-google-text dark:text-google-dark-text font-heading">
-                        ประวัติส่วนตัว การศึกษา และประสบการณ์ฝึกงาน
-                    </h2>
-                    <p class="text-google-text-muted dark:text-google-dark-text-muted text-sm sm:text-base mt-1">
-                        ข้อมูลพื้นฐาน แนวทางการเรียนรู้ และลำดับการศึกษาอย่างเป็นทางการ
-                    </p>
+
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="flex items-center gap-2 text-[#7b7b7b] dark:text-zinc-400 text-xs font-semibold uppercase tracking-wider">
+                            <i class="fa-solid fa-id-card"></i>
+                            <span>About &amp; Education</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-[#111111] dark:text-white font-heading leading-tight">
+                            ประวัติส่วนตัว การศึกษา และประสบการณ์ฝึกงาน
+                        </h2>
+                        <p class="text-[#6b6b6b] dark:text-zinc-400 text-base max-w-2xl leading-relaxed">
+                            ข้อมูลพื้นฐาน แนวทางการเรียนรู้ และลำดับการศึกษาอย่างเป็นทางการของนายภคพล สมัยแก้ว (ฟีล)
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <span class="px-3 py-1 rounded-full bg-[#f7f7f5] dark:bg-zinc-800 border border-black/10 dark:border-white/10 text-xs font-medium text-[#111111] dark:text-zinc-200">ปวส.1 อาชีวศึกษานครศรีฯ</span>
+                            <span class="px-3 py-1 rounded-full bg-[#f7f7f5] dark:bg-zinc-800 border border-black/10 dark:border-white/10 text-xs font-medium text-[#111111] dark:text-zinc-200">ฝึกงาน บจก. เชียร์ คอมมูนิเคชั่น</span>
+                            <span class="px-3 py-1 rounded-full bg-[#f7f7f5] dark:bg-zinc-800 border border-black/10 dark:border-white/10 text-xs font-medium text-[#111111] dark:text-zinc-200">จ.นครศรีธรรมราช</span>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -2518,9 +2598,9 @@
             </div>
 
             <div class="flex items-center gap-4 flex-wrap justify-center">
-                <button type="button" onclick="replayFirstVisitIntro()" class="hover:text-google-blue transition-colors flex items-center gap-1.5 cursor-pointer" title="เล่นแอนิเมชันเปิดเว็บ 15 วินาทีใหม่อีกครั้ง">
-                    <i class="fa-solid fa-wand-magic-sparkles text-amber-500 text-xs"></i>
-                    <span>ชมแอนิเมชันเปิดเว็บ (15 วิ)</span>
+                <button type="button" onclick="replayFirstVisitIntro()" class="hover:text-google-blue transition-colors flex items-center gap-1.5 cursor-pointer" title="เล่นวิดีโอเปิดเว็บใหม่อีกครั้ง">
+                    <i class="fa-solid fa-play text-xs"></i>
+                    <span>ชมวิดีโอเปิดเว็บ</span>
                 </button>
                 <span class="text-google-border dark:text-google-dark-border">•</span>
                 <a href="admin.html" class="hover:text-google-blue transition-colors flex items-center gap-1.5" title="เข้าสู่หน้าแอดมิน">
@@ -4301,6 +4381,10 @@
 
         function dismissFirstVisitIntro() {
             clearIntroTimers();
+            const vid = document.getElementById('intro-video');
+            if (vid) {
+                try { vid.pause(); } catch (_) {}
+            }
             const splash = document.getElementById('intro-splash');
             if (!splash || !document.documentElement.classList.contains('feel-intro-playing')) {
                 finishIntroCleanup();
@@ -4313,60 +4397,35 @@
             introDoneTimer = setTimeout(finishIntroCleanup, 650);
         }
 
-        function runFirstVisitIntroSequence(restartAnimations = false) {
+        function runFirstVisitIntroSequence() {
             const splash = document.getElementById('intro-splash');
             if (!splash) return;
             try {
                 localStorage.setItem(INTRO_SEEN_KEY, String(Date.now()));
             } catch (_) {}
 
-            const statusEl = document.getElementById('intro-status-text');
-            const stageNumEl = document.getElementById('intro-stage-num');
-            const countdownEl = document.getElementById('intro-countdown');
-            const percentEl = document.getElementById('intro-percent');
-
             splash.classList.remove('intro-exit');
-            if (restartAnimations) {
-                splash.querySelectorAll('[class*="intro-"]').forEach(el => {
-                    el.style.animation = 'none';
-                    void el.offsetWidth;
-                    el.style.animation = '';
-                });
-            }
-
             clearIntroTimers();
             clearTimeout(introDoneTimer);
-            clearIntroStageHighlight();
 
-            const startedAt = Date.now();
-            if (countdownEl) countdownEl.textContent = '15';
-            if (percentEl) percentEl.textContent = '0%';
-            if (stageNumEl) stageNumEl.textContent = '1';
-            if (statusEl) statusEl.textContent = INTRO_STAGES[0].text;
-
-            INTRO_STAGES.forEach(step => {
-                const timerId = setTimeout(() => {
-                    if (stageNumEl) stageNumEl.textContent = String(step.stage);
-                    if (statusEl) statusEl.textContent = step.text;
-                    clearIntroStageHighlight();
-                    if (step.chipId) {
-                        const chip = document.getElementById(step.chipId);
-                        if (chip) chip.classList.add('intro-chip-active');
+            const vid = document.getElementById('intro-video');
+            if (vid) {
+                vid.onended = () => dismissFirstVisitIntro();
+                vid.onerror = () => dismissFirstVisitIntro();
+                try {
+                    vid.currentTime = 0;
+                    const p = vid.play();
+                    if (p && typeof p.catch === 'function') {
+                        p.catch(() => dismissFirstVisitIntro());
                     }
-                }, step.at);
-                introStageTimers.push(timerId);
-            });
-
-            introTickTimer = setInterval(() => {
-                const elapsed = Date.now() - startedAt;
-                const remainSec = Math.max(1, Math.ceil((INTRO_DURATION_MS - elapsed) / 1000));
-                const pct = Math.min(100, Math.round((elapsed / INTRO_DURATION_MS) * 100));
-                if (countdownEl) countdownEl.textContent = String(remainSec);
-                if (percentEl) percentEl.textContent = pct + '%';
-            }, 200);
+                } catch (_) {
+                    dismissFirstVisitIntro();
+                }
+            }
 
             document.addEventListener('keydown', onIntroKeydown);
-            introTimer = setTimeout(dismissFirstVisitIntro, INTRO_DURATION_MS);
+            // Safety fallback in case video stalls
+            introTimer = setTimeout(dismissFirstVisitIntro, 13000);
         }
 
         function initFirstVisitIntro() {
@@ -4804,6 +4863,54 @@
                 new MutationObserver(() => registerRevealTargets(mainEl))
                     .observe(mainEl, { childList: true, subtree: true });
             }
+        });
+    })();
+    </script>
+    <script>
+    /* ==========================================
+       INTERACTIVE 3D FLOATING PORTRAIT CARD
+       ========================================== */
+    (function () {
+        const card = document.getElementById('portrait-3d-card');
+        if (!card) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        let targetRX = 0, targetRY = 0, curRX = 0, curRY = 0;
+        let rafId = null;
+
+        function animate() {
+            curRX += (targetRX - curRX) * 0.12;
+            curRY += (targetRY - curRY) * 0.12;
+            card.style.transform = `rotateX(${curRX.toFixed(2)}deg) rotateY(${curRY.toFixed(2)}deg)`;
+            if (Math.abs(targetRX - curRX) > 0.02 || Math.abs(targetRY - curRY) > 0.02) {
+                rafId = requestAnimationFrame(animate);
+            } else {
+                rafId = null;
+            }
+        }
+
+        function kick() {
+            if (!rafId) rafId = requestAnimationFrame(animate);
+        }
+
+        card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            targetRY = (px - 0.5) * 24;
+            targetRX = (0.5 - py) * 24;
+            card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+            card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+            card.style.setProperty('--hx', (100 - px * 100).toFixed(1) + '%');
+            card.style.setProperty('--hy', (100 - py * 100).toFixed(1) + '%');
+            card.style.setProperty('--hangle', (100 + (px - 0.5) * 55).toFixed(1) + 'deg');
+            kick();
+        });
+
+        card.addEventListener('pointerleave', () => {
+            targetRX = 0;
+            targetRY = 0;
+            kick();
         });
     })();
     </script>

@@ -1,28 +1,75 @@
+import crypto from 'node:crypto';
+
 /**
  * Vercel Serverless Function: POST /api/save-data
- * Verifies admin password and commits data/portfolio_data.json directly to GitHub (roxy061/feel).
- *
- * Required Vercel Environment Variable:
- *   GITHUB_TOKEN   = Fine-grained PAT with Contents (Read & Write) on roxy061/feel
- * Optional:
- *   ADMIN_PASSWORD = Admin password (default: 10122550)
- *   GITHUB_OWNER   = roxy061
- *   GITHUB_REPO    = feel
- *   GITHUB_BRANCH  = main
+ * Hardened admin endpoint: timing-safe password check, rate limiting, URL/XSS sanitization,
+ * and direct GitHub commit to roxy061/feel.
  */
+const failTracker = new Map(); // ip -> { count, resetAt }
+const MAX_FAILS = 10;
+const WINDOW_MS = 15 * 60 * 1000;
+
+function timingSafeEqualStr(a, b) {
+    const ba = Buffer.from(String(a), 'utf8');
+    const bb = Buffer.from(String(b), 'utf8');
+    if (ba.length !== bb.length) {
+        crypto.timingSafeEqual(ba, ba);
+        return false;
+    }
+    return crypto.timingSafeEqual(ba, bb);
+}
+
+function isSafeUrl(val) {
+    if (!val || typeof val !== 'string') return true;
+    const s = val.trim();
+    if (s === '') return true;
+    if (s.startsWith('./') || s.startsWith('/') || s.startsWith('https://') || s.startsWith('http://')) return true;
+    if (s.startsWith('data:image/')) return true;
+    return false;
+}
+
+function sanitizeProjects(projects) {
+    const urlFields = ['website', 'demo', 'pdfDrive', 'driveFolder', 'github'];
+    for (const p of projects) {
+        if (!p || typeof p !== 'object') return false;
+        for (const f of urlFields) {
+            if (p[f] && !isSafeUrl(p[f])) return false;
+        }
+        if (Array.isArray(p.images)) {
+            for (const img of p.images) {
+                if (!isSafeUrl(img)) return false;
+            }
+        }
+    }
+    return true;
+}
+
 export default async function handler(req, res) {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
 
     if (req.method !== 'POST') {
         return res.status(405).json({ success: false, message: 'Method Not Allowed' });
     }
 
+    // Rate limiting by client IP
+    const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
+    const now = Date.now();
+    const rec = failTracker.get(ip);
+    if (rec && rec.resetAt > now && rec.count >= MAX_FAILS) {
+        return res.status(429).json({ success: false, message: 'ลองผิดหลายครั้งเกินไป กรุณารอ 15 นาทีแล้วลองใหม่' });
+    }
+
     const expectedPw = process.env.ADMIN_PASSWORD || '10122550';
     const providedPw = String(req.headers['x-admin-password'] || '');
-    if (!providedPw || providedPw !== expectedPw) {
+    if (!providedPw || !timingSafeEqualStr(providedPw, expectedPw)) {
+        const nextCount = rec && rec.resetAt > now ? rec.count + 1 : 1;
+        failTracker.set(ip, { count: nextCount, resetAt: now + WINDOW_MS });
+        await new Promise(r => setTimeout(r, 600));
         return res.status(401).json({ success: false, message: 'รหัสผ่านแอดมินไม่ถูกต้อง' });
     }
+    failTracker.delete(ip);
 
     const token = process.env.GITHUB_TOKEN || '';
     const owner = process.env.GITHUB_OWNER || 'roxy061';
@@ -39,9 +86,23 @@ export default async function handler(req, res) {
         });
     }
 
-    const data = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    const rawBody = typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {});
+    if (Buffer.byteLength(rawBody, 'utf8') > 1024 * 1024) {
+        return res.status(413).json({ success: false, message: 'ข้อมูลมีขนาดใหญ่เกิน 1 MB' });
+    }
+
+    let data;
+    try {
+        data = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    } catch {
+        return res.status(400).json({ success: false, message: 'รูปแบบข้อมูล JSON ไม่ถูกต้อง' });
+    }
+
     if (!data || !Array.isArray(data.projects) || typeof data.about !== 'object') {
         return res.status(400).json({ success: false, message: 'รูปแบบข้อมูล JSON ไม่ถูกต้อง' });
+    }
+    if (!sanitizeProjects(data.projects)) {
+        return res.status(400).json({ success: false, message: 'พบลิงก์ที่ไม่ปลอดภัย (รองรับเฉพาะ https://, http:// หรือพาธในเว็บ)' });
     }
     delete data.adminPassword;
 
@@ -62,18 +123,15 @@ export default async function handler(req, res) {
     };
 
     try {
-        // 1. Get current file SHA (required by GitHub Contents API for updates)
         let sha;
         const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(branch)}`, { headers: ghHeaders });
         if (getRes.ok) {
             const existing = await getRes.json();
             sha = existing.sha;
         } else if (getRes.status !== 404) {
-            const errTxt = await getRes.text();
-            return res.status(502).json({ success: false, message: `อ่านไฟล์จาก GitHub ไม่สำเร็จ (${getRes.status}): ${errTxt.slice(0, 140)}` });
+            return res.status(502).json({ success: false, message: `อ่านไฟล์จาก GitHub ไม่สำเร็จ (${getRes.status})` });
         }
 
-        // 2. Commit updated JSON directly to GitHub
         const jsonString = JSON.stringify(data, null, 2) + '\n';
         const putBody = {
             message: 'Update portfolio_data.json via Admin Panel',
@@ -89,8 +147,7 @@ export default async function handler(req, res) {
         });
 
         if (!putRes.ok) {
-            const errTxt = await putRes.text();
-            return res.status(502).json({ success: false, message: `บันทึกขึ้น GitHub ไม่สำเร็จ (${putRes.status}): ${errTxt.slice(0, 140)}` });
+            return res.status(502).json({ success: false, message: `บันทึกขึ้น GitHub ไม่สำเร็จ (${putRes.status})` });
         }
 
         const commitData = await putRes.json();
@@ -99,7 +156,7 @@ export default async function handler(req, res) {
             message: 'บันทึกขึ้น GitHub เรียบร้อยแล้ว (Vercel จะอัปเดตเว็บอัตโนมัติใน ~30 วินาที)',
             commitUrl: commitData?.commit?.html_url || null,
         });
-    } catch (err) {
-        return res.status(500).json({ success: false, message: 'เชื่อมต่อ GitHub ขัดข้อง: ' + (err?.message || err) });
+    } catch {
+        return res.status(500).json({ success: false, message: 'เชื่อมต่อ GitHub ขัดข้อง' });
     }
 }

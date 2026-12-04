@@ -288,14 +288,14 @@
                     <textarea id="pf-desc" class="input" rows="4"></textarea>
                 </div>
 
-                <p class="section-label">รูปภาพ</p>
+                <p class="section-label">รูปภาพ (รองรับรูปและ PDF)</p>
                 <div id="pf-images" class="img-grid"></div>
                 <div class="inline-add">
                     <input id="pf-image-url" class="input" placeholder="วางลิงก์รูป หรือพาธ เช่น ./cert_konkeng.jpg">
                     <button type="button" id="pf-image-add" class="btn btn-sm"><i class="fa-solid fa-link"></i> เพิ่ม</button>
-                    <label class="btn btn-sm" style="margin:0"><i class="fa-solid fa-upload"></i> อัปโหลด<input id="pf-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden></label>
+                    <label class="btn btn-sm" style="margin:0"><i class="fa-solid fa-upload"></i> อัปโหลดรูป / PDF<input id="pf-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" multiple hidden></label>
                 </div>
-                <span class="hint" style="margin-top:-8px">รูปแรกจะใช้เป็นรูปปก (ลูกศรใช้สลับลำดับ)</span>
+                <span class="hint" style="margin-top:-8px">รูปแรกจะใช้เป็นรูปปก (ลูกศรใช้สลับลำดับ) • ถ้าเลือกไฟล์ PDF ระบบจะแปลงหน้าแรกเป็นภาพให้อัตโนมัติ</span>
 
                 <p class="section-label">ไฟล์และลิงก์</p>
                 <div class="field">
@@ -730,14 +730,52 @@
             return body.path;
         }
 
+        let pdfJsModPromise = null;
+        async function loadPdfJs() {
+            if (!pdfJsModPromise) {
+                pdfJsModPromise = import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs').then(m => {
+                    m.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
+                    return m;
+                });
+            }
+            return pdfJsModPromise;
+        }
+
+        async function pdfFirstPageToImage(file) {
+            const pdfjsLib = await loadPdfJs();
+            const bytes = new Uint8Array(await file.arrayBuffer());
+            const doc = await pdfjsLib.getDocument({ data: bytes }).promise;
+            const page = await doc.getPage(1);
+            const baseVp = page.getViewport({ scale: 1 });
+            const scale = Math.min(2, 1200 / Math.max(1, baseVp.width));
+            const vp = page.getViewport({ scale });
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(vp.width);
+            canvas.height = Math.round(vp.height);
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
+            if (backendMode === 'php') {
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.86));
+                const jpgName = file.name.replace(/\.pdf$/i, '') + '.jpg';
+                return await uploadFile(new File([blob], jpgName, { type: 'image/jpeg' }));
+            }
+            return canvas.toDataURL('image/jpeg', 0.82);
+        }
+
         $('pf-image-file').addEventListener('change', async (e) => {
             const files = [...e.target.files];
             e.target.value = '';
             for (const f of files) {
                 try {
-                    toast('กำลังอัปโหลด ' + f.name, 'info');
-                    modalImages.push(await uploadFile(f));
+                    const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+                    toast(isPdf ? ('กำลังแปลงหน้าแรก PDF: ' + f.name) : ('กำลังอัปโหลด ' + f.name), 'info');
+                    const imgPath = isPdf ? await pdfFirstPageToImage(f) : await uploadFile(f);
+                    modalImages.push(imgPath);
                     renderModalImages();
+                    if (isPdf) toast('แปลง PDF เป็นรูปภาพสำเร็จ', 'success');
                 } catch (err) {
                     toast(f.name + ': ' + err.message, 'error');
                 }

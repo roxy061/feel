@@ -279,9 +279,9 @@
         }
         .kindred-copy h1 {
             font-weight: 600;
-            letter-spacing: -0.035em;
+            letter-spacing: -0.02em;
             line-height: 1.08;
-            font-size: clamp(36px, 4.1vw, 64px);
+            font-size: clamp(38px, 4.3vw, 66px);
             color: #111111;
         }
         .dark .kindred-copy h1 { color: #f5f5f3; }
@@ -297,8 +297,8 @@
             margin: 16px auto 0;
             max-width: 520px;
             color: #3f3f46;
-            font-size: clamp(14px, 1.05vw, 15.5px);
-            line-height: 1.65;
+            font-size: clamp(16px, 1.15vw, 18px);
+            line-height: 1.6;
             font-weight: 400;
         }
         .dark .kindred-copy p#hero-bio { color: #d4d4d8; }
@@ -343,9 +343,9 @@
             gap: 8px;
             background: #111111;
             color: #ffffff;
-            font-size: 14px;
-            font-weight: 500;
-            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 11px 24px;
             border-radius: 999px;
             transition: transform 0.3s ease, background-color 0.2s ease;
         }
@@ -358,7 +358,7 @@
             color: #111111;
         }
         .kindred-sub-link {
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 500;
             color: #7b7b7b;
             transition: color 0.2s ease;
@@ -366,7 +366,7 @@
         .kindred-sub-link:hover { color: #111111; }
         .dark .kindred-sub-link:hover { color: #ffffff; }
 
-        /* Bottom Editorial Focus Row (Kindred Partner Strip style) */
+        /* Bottom Editorial Focus Row */
         .kindred-strip {
             position: relative;
             z-index: 3;
@@ -378,9 +378,8 @@
             justify-content: center;
             gap: clamp(18px, 4vw, 52px);
             color: #8d8d8d;
-            font-size: clamp(13px, 1.05vw, 15px);
+            font-size: clamp(14px, 1.1vw, 16px);
             font-weight: 500;
-            letter-spacing: -0.01em;
         }
         .kindred-strip span {
             display: inline-flex;
@@ -873,7 +872,7 @@
         })();
     </script>
     <link rel="stylesheet" href="assets/feel-shell.css">
-    <script src="assets/feel-shell.js?v=20261204b"></script>
+    <script src="assets/feel-shell.js?v=20261205b"></script>
 </head>
 <body class="min-h-screen selection:bg-google-blue selection:text-white flex flex-col justify-between relative antialiased">
 
@@ -1013,7 +1012,7 @@
 
             <div class="kindred-copy">
                 <p id="hero-badge-text" class="text-xs font-medium tracking-wide text-[#8d8d8d] mb-4">
-                    แฟ้มสะสมผลงานทางการ · วิทยาลัยอาชีวศึกษานครศรีธรรมราช
+                    แฟ้มสะสมผลงานทางการ (Official Portfolio)
                 </p>
 
                 <h1>
@@ -1022,7 +1021,7 @@
                 </h1>
 
                 <p id="hero-bio">
-                    นักศึกษา ปวส.1 วิทยาลัยอาชีวศึกษานครศรีธรรมราช พัฒนาโครงงานสมองกลฝังตัว ESP32 / IoT ประยุกต์ใช้ AI และผลิตสื่อดิจิทัล
+                    นักศึกษาระดับประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.1) วิทยาลัยอาชีวศึกษานครศรีธรรมราช มุ่งมั่นพัฒนาทักษะด้านระบบสมองกลฝังตัวและอินเทอร์เน็ตของสรรพสิ่ง (ESP32 / IoT) การนำปัญญาประดิษฐ์ (AI) มาประยุกต์ใช้เพิ่มประสิทธิภาพในการทำงานจริง ตลอดจนการผลิตและตัดต่อสื่อวิดีโออย่างสร้างสรรค์
                 </p>
 
                 <div class="kindred-cta-wrap">
@@ -3292,9 +3291,13 @@
 
             modalTitle.textContent = title || 'เอกสาร (Document)';
             
-            const isImage = /\.(jpe?g|png|webp|gif|bmp)$/i.test(fileUrl || '');
-            const encodedUrl = encodeURI(fileUrl).replace(/%25/g, '%');
-            const cacheBustUrl = encodedUrl + (encodedUrl.includes('?') ? '&' : '?') + 'v=' + Date.now();
+            const rawUrl = String(fileUrl || '').trim();
+            const isDataUrl = /^data:/i.test(rawUrl);
+            const isImage = /^data:image\//i.test(rawUrl) || /\.(jpe?g|png|webp|gif|bmp)(\?.*)?$/i.test(rawUrl);
+            const driveMatch = rawUrl.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+            const normalizedUrl = driveMatch ? ('https://drive.google.com/file/d/' + driveMatch[1] + '/preview') : rawUrl;
+            const encodedUrl = isDataUrl ? rawUrl : encodeURI(normalizedUrl).replace(/%25/g, '%');
+            const cacheBustUrl = isDataUrl ? rawUrl : (encodedUrl + (encodedUrl.includes('?') ? '&' : '?') + 'v=' + Date.now());
 
             if (isImage) {
                 if (frame) {
@@ -4760,8 +4763,27 @@
         bar.id = 'scroll-progress-bar';
         document.body.appendChild(bar);
 
-        const heroCopy = document.querySelector('.kindred-copy');
-        const heroCanvas = document.getElementById('dots');
+        // Subtle Nexeus Web Animations API entrance for hero elements
+        const nxItems = [
+            { sel: '.nexeus-eyebrow', y: 12, dur: 560, delay: 60, ease: 'cubic-bezier(.22,.65,.28,1)' },
+            { sel: '.nexeus-headline', y: 60, dur: 920, delay: 160, ease: 'cubic-bezier(.16,1,.3,1)' },
+            { sel: '.nexeus-lede', y: 14, dur: 660, delay: 380, ease: 'cubic-bezier(.22,.65,.28,1)' },
+            { sel: '.nexeus-actions', y: 12, dur: 580, delay: 540, ease: 'cubic-bezier(.33,1,.68,1)' },
+            { sel: '.nexeus-glass-dock', y: 16, dur: 640, delay: 620, ease: 'cubic-bezier(.22,.65,.28,1)' }
+        ];
+        nxItems.forEach(item => {
+            const el = document.querySelector(item.sel);
+            if (!el || !el.animate) return;
+            el.animate(
+                [
+                    { opacity: 0, transform: `translate3d(0,${item.y}px,0)` },
+                    { opacity: 1, transform: 'translate3d(0,0,0)' }
+                ],
+                { duration: item.dur, delay: item.delay, easing: item.ease, fill: 'both' }
+            );
+        });
+
+        const heroStage = document.querySelector('.nexeus-stage');
         let ticking = false;
 
         function onScroll() {
@@ -4773,14 +4795,9 @@
                 bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / docH)) + ')';
 
                 // Subtle editorial parallax on hero as user scrolls down
-                if (y < window.innerHeight * 1.1) {
-                    if (heroCopy) {
-                        heroCopy.style.transform = 'translate3d(0,' + (y * 0.16).toFixed(1) + 'px,0)';
-                        heroCopy.style.opacity = String(Math.max(0.15, 1 - y / (window.innerHeight * 0.85)));
-                    }
-                    if (heroCanvas) {
-                        heroCanvas.style.transform = 'translate3d(0,' + (y * 0.08).toFixed(1) + 'px,0)';
-                    }
+                if (y < window.innerHeight * 1.1 && heroStage) {
+                    heroStage.style.transform = 'translate3d(0,' + (y * 0.14).toFixed(1) + 'px,0)';
+                    heroStage.style.opacity = String(Math.max(0.2, 1 - y / (window.innerHeight * 0.9)));
                 }
                 ticking = false;
             });
@@ -4868,6 +4885,447 @@
             kick();
         });
     })();
+    </script>
+    <script>
+    /* Halo Hero Tabs Controller */
+    (function () {
+        const tabs = document.querySelectorAll('.halo-tab');
+        const cmdText = document.getElementById('halo-cmd-text');
+        const goBtn = document.getElementById('halo-go-btn');
+        if (!tabs.length || !cmdText || !goBtn) return;
+        let swapTimer = null;
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+                cmdText.classList.add('swap');
+                clearTimeout(swapTimer);
+                swapTimer = setTimeout(() => {
+                    cmdText.textContent = tab.dataset.cmd || '';
+                    goBtn.href = tab.dataset.href || '#projects';
+                    cmdText.classList.remove('swap');
+                }, 160);
+            });
+        });
+    })();
+    </script>
+
+    <script type="module">
+    /*
+     * Halo Real-Time 3D Glass Prism + Dispersion Light Engine
+     * Glass optics & studio environment ported from vercel-labs/vgpu
+     * (MIT License, Copyright (c) Vercel, Inc.)
+     */
+    import * as THREE from 'three';
+
+    const hero = document.getElementById('home');
+    const glCanvas = document.getElementById('gl');
+    const fxCanvas = document.getElementById('fx');
+    if (hero && glCanvas && fxCanvas) {
+        const fxCtx = fxCanvas.getContext('2d');
+        const off = document.createElement('canvas');
+        const offCtx = off.getContext('2d');
+
+        let W = 1280, H = 720, dpr = 1, lightDpr = 1, mobile = false;
+        let S = 380, cx = 840, cy = 380;
+        let tri = [], edges = [], normals = [];
+
+        // 72 wavelengths (410..695 nm) with Cauchy dispersion n(λ) = 1.2 + 0.1/λ²
+        const N_WL = 72;
+        const WLS = [];
+        function spectralRgb(nm) {
+            let r = 0, g = 0, b = 0;
+            if (nm < 440) { r = -(nm - 440) / (440 - 380); b = 1; }
+            else if (nm < 490) { g = (nm - 440) / (490 - 440); b = 1; }
+            else if (nm < 510) { g = 1; b = -(nm - 510) / (510 - 490); }
+            else if (nm < 580) { r = (nm - 510) / (580 - 510); g = 1; }
+            else if (nm < 645) { r = 1; g = -(nm - 645) / (645 - 580); }
+            else { r = 1; }
+            const f = nm < 420 ? 0.3 + 0.7 * (nm - 380) / 40 : (nm > 660 ? 0.3 + 0.7 * (700 - nm) / 40 : 1);
+            return [Math.pow(r * f, 0.85), Math.pow(g * f, 0.85), Math.pow(b * f, 0.85)];
+        }
+        let sumR = 0, sumG = 0, sumB = 0;
+        for (let i = 0; i < N_WL; i++) {
+            const nm = 410 + (285 * i) / (N_WL - 1);
+            const um = nm / 1000;
+            const n = 1.2 + 0.1 / (um * um);
+            const rgb = spectralRgb(nm);
+            sumR += rgb[0]; sumG += rgb[1]; sumB += rgb[2];
+            WLS.push({ nm, n, rgb });
+        }
+        for (const w of WLS) {
+            w.bal = [w.rgb[0] / sumR, w.rgb[1] / sumG, w.rgb[2] / sumB];
+            w.vivid = `rgb(${Math.round(w.rgb[0]*255)},${Math.round(w.rgb[1]*255)},${Math.round(w.rgb[2]*255)})`;
+        }
+
+        // 70 drifting dust motes
+        const DUST = Array.from({ length: 70 }, () => ({
+            u: Math.random(),
+            v: (Math.random() - 0.5) * 2,
+            r: 0.5 + Math.random() * 1.1,
+            sp: 0.015 + Math.random() * 0.03,
+            ph: Math.random() * Math.PI * 2
+        }));
+
+        function computeLayout() {
+            const rect = hero.getBoundingClientRect();
+            W = Math.max(320, Math.round(rect.width));
+            H = Math.max(540, Math.round(rect.height));
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            mobile = W < 820;
+            lightDpr = mobile ? Math.min(dpr, 1.5) : dpr;
+
+            if (!mobile) {
+                S = Math.min(W * 0.36, H * 0.62);
+                cx = W * 0.66;
+                cy = H * 0.53;
+            } else {
+                const copyEl = document.querySelector('.halo-copy-inner');
+                const copyBottom = copyEl ? (copyEl.getBoundingClientRect().bottom - rect.top) : H * 0.45;
+                S = Math.min(W * 0.72, H * 0.40, 400);
+                cx = W * 0.5;
+                cy = Math.max(copyBottom + 30 + S * 0.62, (copyBottom + 30 + H) * 0.5);
+            }
+
+            const R = S / Math.sqrt(3);
+            const top = [cx, cy - R];
+            const right = [cx + S / 2, cy + R / 2];
+            const left = [cx - S / 2, cy + R / 2];
+            tri = [top, right, left];
+            edges = [[top, right], [right, left], [left, top]];
+            normals = edges.map(([a, b]) => {
+                const dx = b[0] - a[0], dy = b[1] - a[1];
+                const len = Math.hypot(dx, dy) || 1;
+                return [dy / len, -dx / len];
+            });
+
+            fxCanvas.width = Math.round(W * lightDpr);
+            fxCanvas.height = Math.round(H * lightDpr);
+            off.width = fxCanvas.width;
+            off.height = fxCanvas.height;
+        }
+
+        function raySeg(ox, oy, dx, dy, a, b) {
+            const sx = b[0] - a[0], sy = b[1] - a[1];
+            const den = dx * sy - dy * sx;
+            if (Math.abs(den) < 1e-8) return null;
+            const qx = a[0] - ox, qy = a[1] - oy;
+            const t = (qx * sy - qy * sx) / den;
+            const u = (qx * dy - qy * dx) / den;
+            if (t > 1e-3 && u >= 0 && u <= 1) return { t, x: ox + dx * t, y: oy + dy * t };
+            return null;
+        }
+
+        function refract2D(dx, dy, nx, ny, eta) {
+            const cosI = -(dx * nx + dy * ny);
+            const k = 1 - eta * eta * (1 - cosI * cosI);
+            if (k < 0) return null;
+            const cosT = Math.sqrt(k);
+            return {
+                dx: eta * dx + (eta * cosI - cosT) * nx,
+                dy: eta * dy + (eta * cosI - cosT) * ny,
+                cosI, cosT
+            };
+        }
+
+        function fresnel(cosI, cosT, n1, n2) {
+            const rs = (n1 * cosI - n2 * cosT) / (n1 * cosI + n2 * cosT);
+            const rp = (n2 * cosI - n1 * cosT) / (n2 * cosI + n1 * cosT);
+            return 0.5 * (rs * rs + rp * rp);
+        }
+
+        function lampForIncidence(aimY, aimX) {
+            const deg = aimY < 0.5
+                ? (-35 + (aimY / 0.5) * 95)
+                : (60 + ((aimY - 0.5) / 0.5) * 15);
+            const rad = (deg * Math.PI) / 180;
+            const inNx = -normals[0][0], inNy = -normals[0][1];
+            const c = Math.cos(rad), s = Math.sin(rad);
+            const dx = inNx * c - inNy * s;
+            const dy = inNx * s + inNy * c;
+            const t = 0.08 + aimX * 0.84;
+            const ex = edges[0][0][0] + (edges[0][1][0] - edges[0][0][0]) * t;
+            const ey = edges[0][0][1] + (edges[0][1][1] - edges[0][0][1]) * t;
+            const far = Math.hypot(W, H) * 1.5;
+            return { sx: ex - dx * far, sy: ey - dy * far, ex, ey, dx, dy, far };
+        }
+
+        // Three.js WebGL2 3D Glass Prism setup
+        let renderer = null, scene = null, camera = null, prismMesh = null;
+        try {
+            const gl2 = glCanvas.getContext('webgl2', { antialias: true, alpha: false });
+            if (gl2) {
+                renderer = new THREE.WebGLRenderer({ canvas: glCanvas, context: gl2, antialias: true });
+                renderer.setClearColor(0x151517, 1);
+                scene = new THREE.Scene();
+                camera = new THREE.PerspectiveCamera(48, W / H, 1, 10000);
+
+                // Rounded triangular prism geometry
+                const shape = new THREE.Shape();
+                const rCorner = 0.03;
+                const R0 = 1 / Math.sqrt(3);
+                const pts = [[0, R0], [0.5, -R0 / 2], [-0.5, -R0 / 2]];
+                shape.moveTo(pts[0][0], pts[0][1] - rCorner);
+                for (let i = 0; i < 3; i++) {
+                    const p = pts[i], n = pts[(i + 1) % 3];
+                    shape.lineTo(n[0], n[1]);
+                }
+                shape.closePath();
+
+                const geo = new THREE.ExtrudeGeometry(shape, {
+                    depth: 0.3 / 0.57,
+                    bevelEnabled: true,
+                    bevelThickness: 0.014,
+                    bevelSize: 0.014,
+                    bevelSegments: 4
+                });
+                geo.center();
+
+                const mat = new THREE.MeshPhysicalMaterial({
+                    color: 0xffffff,
+                    roughness: 0.06,
+                    metalness: 0.02,
+                    transmission: 0.92,
+                    ior: 1.645,
+                    thickness: 0.6,
+                    transparent: true,
+                    opacity: 0.36,
+                    clearcoat: 1.0,
+                    clearcoatRoughness: 0.05,
+                    side: THREE.DoubleSide
+                });
+                prismMesh = new THREE.Mesh(geo, mat);
+                scene.add(prismMesh);
+
+                // Studio lights matching vgpu aesthetic
+                const keyLight = new THREE.DirectionalLight(0xc2e0ff, 3.2);
+                keyLight.position.set(0.612, 0.354, 0.707);
+                scene.add(keyLight);
+                const fillLight = new THREE.DirectionalLight(0xfff7e8, 1.1);
+                fillLight.position.set(0, -0.707, 0.707);
+                scene.add(fillLight);
+                const rimLight = new THREE.DirectionalLight(0xd1d6e0, 0.8);
+                rimLight.position.set(-0.82, 0.08, 0.57);
+                scene.add(rimLight);
+            }
+        } catch (_) {
+            renderer = null;
+        }
+
+        function resizeAll() {
+            computeLayout();
+            if (renderer && camera && prismMesh) {
+                renderer.setPixelRatio(dpr);
+                renderer.setSize(W, H, false);
+                camera.aspect = W / H;
+                camera.updateProjectionMatrix();
+                prismMesh.scale.set(S, S, S);
+            }
+        }
+        resizeAll();
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(resizeAll, 60);
+        });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(resizeAll);
+
+        // Pointer & idle circular drift
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let aimTarget = [0.42, 0.52], aimCur = [0.42, 0.52];
+        let orbTarget = [0, 0], orbCur = [0, 0];
+        let lastMove = performance.now() - 7000;
+
+        function onPointer(clientX, clientY) {
+            const rect = hero.getBoundingClientRect();
+            const nx = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+            const ny = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+            aimTarget = [ny, nx];
+            if (!mobile) orbTarget = [nx * 2 - 1, ny * 2 - 1];
+            lastMove = performance.now();
+        }
+        hero.addEventListener('pointermove', (e) => { if (e.isPrimary) onPointer(e.clientX, e.clientY); });
+        hero.addEventListener('pointerdown', (e) => onPointer(e.clientX, e.clientY));
+        hero.addEventListener('touchmove', (e) => {
+            if (e.touches[0]) onPointer(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        window.addEventListener('pointerleave', () => { orbTarget = [0, 0]; });
+
+        function renderFrame(now) {
+            const tSec = now / 1000;
+            if (!reduced && (mobile || now - lastMove > 6000)) {
+                const ang = (tSec * Math.PI * 2) / 18;
+                aimTarget = [0.5 + Math.sin(ang) * 0.34, 0.5 + Math.cos(ang) * 0.34];
+                orbTarget = mobile ? [0, 0] : [Math.cos(ang) * 0.34, Math.sin(ang) * 0.34];
+            }
+            aimCur[0] += (aimTarget[0] - aimCur[0]) * 0.12;
+            aimCur[1] += (aimTarget[1] - aimCur[1]) * 0.12;
+            orbCur[0] += (orbTarget[0] - orbCur[0]) * 0.08;
+            orbCur[1] += (orbTarget[1] - orbCur[1]) * 0.08;
+
+            // 1. Trace 72 wavelengths & draw offscreen light
+            const lamp = lampForIncidence(aimCur[0], aimCur[1]);
+            offCtx.setTransform(lightDpr, 0, 0, lightDpr, 0, 0);
+            offCtx.clearRect(0, 0, W, H);
+            offCtx.globalCompositeOperation = 'lighter';
+            offCtx.lineCap = 'round';
+
+            // Incoming white beam
+            const scaleW = mobile ? 0.8 : 1;
+            offCtx.strokeStyle = 'rgba(255,255,255,0.30)';
+            offCtx.lineWidth = 12 * scaleW;
+            offCtx.beginPath(); offCtx.moveTo(lamp.sx, lamp.sy); offCtx.lineTo(lamp.ex, lamp.ey); offCtx.stroke();
+            offCtx.strokeStyle = 'rgba(255,255,255,0.95)';
+            offCtx.lineWidth = 4.5 * scaleW;
+            offCtx.beginPath(); offCtx.moveTo(lamp.sx, lamp.sy); offCtx.lineTo(lamp.ex, lamp.ey); offCtx.stroke();
+
+            // 70 drifting dust motes along incoming beam
+            const bx = lamp.sx - lamp.ex, by = lamp.sy - lamp.ey;
+            const blen = Math.hypot(bx, by) || 1;
+            const pxn = -by / blen, pyn = bx / blen;
+            for (const m of DUST) {
+                const u = (m.u + tSec * m.sp) % 1;
+                const spread = 10 + u * 54;
+                const mx = lamp.ex + bx * u * 0.55 + pxn * m.v * spread;
+                const my = lamp.ey + by * u * 0.55 + pyn * m.v * spread;
+                const alpha = (0.3 + 0.7 * (0.5 + 0.5 * Math.sin(tSec * 2.4 + m.ph))) * 0.65;
+                offCtx.fillStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
+                offCtx.beginPath(); offCtx.arc(mx, my, m.r, 0, Math.PI * 2); offCtx.fill();
+            }
+
+            // Trace dispersion rays
+            const groups = new Map();
+            const hits = [[lamp.ex, lamp.ey, 0]];
+            for (let wi = 0; wi < N_WL; wi++) {
+                const wl = WLS[wi];
+                function trace(ox, oy, dx, dy, inside, energy, depth, key, skipEdge) {
+                    if (depth > 6 || energy < 0.08) return;
+                    let best = null, bestE = -1;
+                    for (let ei = 0; ei < 3; ei++) {
+                        if (ei === skipEdge) continue;
+                        const hit = raySeg(ox, oy, dx, dy, edges[ei][0], edges[ei][1]);
+                        if (hit && (!best || hit.t < best.t)) { best = hit; bestE = ei; }
+                    }
+                    if (!best) {
+                        const x2 = ox + dx * lamp.far, y2 = oy + dy * lamp.far;
+                        if (!groups.has(key)) groups.set(key, []);
+                        groups.get(key)[wi] = { x1: ox, y1: oy, x2, y2, energy, inside: false };
+                        return;
+                    }
+                    if (inside) {
+                        if (!groups.has(key)) groups.set(key, []);
+                        groups.get(key)[wi] = { x1: ox, y1: oy, x2: best.x, y2: best.y, energy, inside: true };
+                        if (wi === Math.floor(N_WL / 2)) hits.push([best.x, best.y, bestE]);
+                    }
+                    let nx = normals[bestE][0], ny = normals[bestE][1];
+                    if (dx * nx + dy * ny > 0) { nx = -nx; ny = -ny; }
+                    const n1 = inside ? wl.n : 1, n2 = inside ? 1 : wl.n;
+                    const ref = refract2D(dx, dy, nx, ny, n1 / n2);
+                    const dot = dx * nx + dy * ny;
+                    const rx = dx - 2 * dot * nx, ry = dy - 2 * dot * ny;
+                    if (!ref) {
+                        trace(best.x, best.y, rx, ry, inside, energy * 0.94, depth + 1, key + 'R' + bestE, bestE);
+                    } else {
+                        const F = fresnel(ref.cosI, ref.cosT, n1, n2);
+                        if (energy * (1 - F) > 0.08) {
+                            trace(best.x, best.y, ref.dx, ref.dy, !inside, energy * (1 - F), depth + 1, key + 'T' + bestE, bestE);
+                        }
+                        if (energy * F > 0.14) {
+                            trace(best.x, best.y, rx, ry, inside, energy * F, depth + 1, key + 'R' + bestE, bestE);
+                        }
+                    }
+                }
+                trace(lamp.sx, lamp.sy, lamp.dx, lamp.dy, false, 1, 0, '', -1);
+            }
+
+            // Fill continuous rainbow bands between neighbouring wavelengths
+            for (const segs of groups.values()) {
+                for (let wi = 0; wi < N_WL - 1; wi++) {
+                    const a = segs[wi], b = segs[wi + 1];
+                    if (!a || !b) continue;
+                    const wl = WLS[wi];
+                    const alpha = a.energy * (a.inside ? 0.45 : 0.75);
+                    if (a.inside) {
+                        offCtx.fillStyle = `rgba(${Math.round(wl.rgb[0]*255)},${Math.round(wl.rgb[1]*255)},${Math.round(wl.rgb[2]*255)},${alpha.toFixed(3)})`;
+                    } else {
+                        const grad = offCtx.createLinearGradient(a.x1, a.y1, a.x2, a.y2);
+                        const cStr = `${Math.round(wl.rgb[0]*255)},${Math.round(wl.rgb[1]*255)},${Math.round(wl.rgb[2]*255)}`;
+                        grad.addColorStop(0, `rgba(${cStr},${alpha.toFixed(3)})`);
+                        grad.addColorStop(0.3, `rgba(${cStr},${(alpha * 0.72).toFixed(3)})`);
+                        grad.addColorStop(0.7, `rgba(${cStr},${(alpha * 0.22).toFixed(3)})`);
+                        grad.addColorStop(1, `rgba(${cStr},0)`);
+                        offCtx.fillStyle = grad;
+                    }
+                    offCtx.beginPath();
+                    offCtx.moveTo(a.x1, a.y1);
+                    offCtx.lineTo(a.x2, a.y2);
+                    offCtx.lineTo(b.x2, b.y2);
+                    offCtx.lineTo(b.x1, b.y1);
+                    offCtx.closePath();
+                    offCtx.fill();
+                }
+            }
+
+            // Edge glints
+            for (const [hx, hy, ei] of hits) {
+                const g = offCtx.createRadialGradient(hx, hy, 0, hx, hy, S * 0.2);
+                g.addColorStop(0, 'rgba(255,255,255,0.95)');
+                g.addColorStop(1, 'rgba(255,255,255,0)');
+                offCtx.strokeStyle = g;
+                offCtx.lineWidth = 2;
+                offCtx.beginPath();
+                offCtx.moveTo(edges[ei][0][0], edges[ei][0][1]);
+                offCtx.lineTo(edges[ei][1][0], edges[ei][1][1]);
+                offCtx.stroke();
+            }
+
+            // 2. Soft 3-pass bloom composite into #fx
+            fxCtx.setTransform(lightDpr, 0, 0, lightDpr, 0, 0);
+            fxCtx.clearRect(0, 0, W, H);
+            fxCtx.globalCompositeOperation = 'lighter';
+            const passes = [
+                { blur: 'blur(32px)', alpha: 0.58 },
+                { blur: 'blur(12px)', alpha: 0.88 },
+                { blur: 'blur(3px)', alpha: 1.0 }
+            ];
+            for (const p of passes) {
+                fxCtx.filter = p.blur;
+                fxCtx.globalAlpha = p.alpha;
+                fxCtx.drawImage(off, 0, 0, W, H);
+            }
+            fxCtx.filter = 'none';
+            fxCtx.globalAlpha = 1;
+
+            // Thin glass edge highlight on 2D layer for crisp prism silhouette
+            fxCtx.globalCompositeOperation = 'source-over';
+            fxCtx.strokeStyle = 'rgba(255,255,255,0.16)';
+            fxCtx.lineWidth = 1.25;
+            fxCtx.beginPath();
+            fxCtx.moveTo(tri[0][0], tri[0][1]);
+            fxCtx.lineTo(tri[1][0], tri[1][1]);
+            fxCtx.lineTo(tri[2][0], tri[2][1]);
+            fxCtx.closePath();
+            fxCtx.stroke();
+
+            // 3. Render 3D Glass Prism (Three.js)
+            if (renderer && camera && prismMesh) {
+                const D = (H / 2) / Math.tan((24 * Math.PI) / 180);
+                const yaw = orbCur[0] * (3.5 * Math.PI / 180);
+                const pitch = -orbCur[1] * (3.5 * Math.PI / 180);
+                camera.position.set(
+                    D * Math.sin(yaw) * Math.cos(pitch),
+                    D * Math.sin(pitch),
+                    D * Math.cos(yaw) * Math.cos(pitch)
+                );
+                camera.lookAt(0, 0, 0);
+                camera.setViewOffset(W, H, W / 2 - cx, H / 2 - cy, W, H);
+                renderer.render(scene, camera);
+            }
+
+            requestAnimationFrame(renderFrame);
+        }
+
+        requestAnimationFrame(renderFrame);
+    }
     </script>
 </body>
 </html>

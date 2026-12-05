@@ -2,16 +2,159 @@
 (function (window, document) {
     'use strict';
 
-    // Apply TH Sarabun PSK globally across all pages using feel-shell.js
+    // Apply TH Sarabun PSK + Seamless Cross-Page Transitions globally across all pages
     if (!document.getElementById('feel-global-font-style')) {
         var fontStyle = document.createElement('style');
         fontStyle.id = 'feel-global-font-style';
         fontStyle.textContent =
+            "@view-transition { navigation: auto; }" +
+            "::view-transition-old(root) { animation: feelPtOut 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }" +
+            "::view-transition-new(root) { animation: feelPtIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }" +
+            "@keyframes feelPtOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-6px); } }" +
+            "@keyframes feelPtIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }" +
+            "html.feel-pt-leave body { opacity: 0; transform: translateY(-6px); transition: opacity 0.18s ease, transform 0.18s ease; }" +
+            "@keyframes feelPtEnter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }" +
+            "html.feel-pt-enter body { animation: feelPtEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }" +
+            "@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root), html.feel-pt-enter body { animation: none !important; } html.feel-pt-leave body { transition: none !important; opacity: 1 !important; transform: none !important; } }" +
             "body, h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, select, .font-heading, .font-sans {" +
             " font-family: 'TH Sarabun PSK', 'THSarabunNew', 'Sarabun', system-ui, sans-serif !important; }" +
             " code, pre, kbd, .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important; }";
         (document.head || document.documentElement).appendChild(fontStyle);
     }
+
+    // Smooth page transition fallback for browsers without native MPA View Transitions
+    (function initSeamlessPageTransitions() {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var hasNativeVT = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('view-transition-name', 'none');
+        if (!hasNativeVT) {
+            document.documentElement.classList.add('feel-pt-enter');
+            setTimeout(function () { document.documentElement.classList.remove('feel-pt-enter'); }, 360);
+        }
+        window.addEventListener('pageshow', function () {
+            document.documentElement.classList.remove('feel-pt-leave');
+        });
+        document.addEventListener('click', function (e) {
+            if (hasNativeVT || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+            if (!a) return;
+            if (a.target === '_blank' || a.hasAttribute('download')) return;
+            var href = a.getAttribute('href') || '';
+            if (!href || href.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(href)) return;
+            try {
+                var url = new URL(href, window.location.href);
+                if (url.origin !== window.location.origin) return;
+                if (url.pathname === window.location.pathname && url.hash) return;
+                e.preventDefault();
+                document.documentElement.classList.add('feel-pt-leave');
+                setTimeout(function () { window.location.href = url.href; }, 170);
+            } catch (_) {}
+        });
+    })();
+
+    // Interactive Edge-Pull / Hand-Drag Gesture to pull Next / Previous page into view
+    (function initEdgePullNavigation() {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        var pullCss = document.createElement('style');
+        pullCss.id = 'feel-edge-pull-style';
+        pullCss.textContent =
+            ".feel-pull-handle{position:fixed;top:50%;transform:translateY(-50%);z-index:9990;width:18px;height:86px;display:flex;align-items:center;justify-content:center;cursor:grab;user-select:none;touch-action:none;opacity:.42;transition:opacity .2s ease,width .2s ease}" +
+            ".feel-pull-handle:hover{opacity:.95;width:24px}" +
+            ".feel-pull-handle:active{cursor:grabbing}" +
+            ".feel-pull-handle.left{left:0;border-radius:0 12px 12px 0;background:rgba(17,17,17,.75);color:#fff}" +
+            ".feel-pull-handle.right{right:0;border-radius:12px 0 0 12px;background:rgba(17,17,17,.75);color:#fff}" +
+            ".dark .feel-pull-handle{background:rgba(247,247,245,.82);color:#111}" +
+            ".feel-pull-curtain{position:fixed;top:0;bottom:0;width:280px;max-width:78vw;z-index:9995;pointer-events:none;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(247,247,245,.96);color:#111;backdrop-filter:blur(16px);box-shadow:0 0 40px rgba(0,0,0,.18);transition:opacity .15s ease;opacity:0}" +
+            ".dark .feel-pull-curtain{background:rgba(20,20,19,.96);color:#f5f5f3;box-shadow:0 0 40px rgba(0,0,0,.55)}" +
+            ".feel-pull-curtain.left{left:0;transform:translateX(-100%);border-right:1px solid rgba(17,17,17,.12)}" +
+            ".feel-pull-curtain.right{right:0;transform:translateX(100%);border-left:1px solid rgba(17,17,17,.12)}" +
+            ".feel-pull-pill{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 20px;border-radius:18px;border:1px solid rgba(17,17,17,.12);background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.08);transition:transform .18s ease,background .18s ease,color .18s ease}" +
+            ".dark .feel-pull-pill{background:#1f1f1e;border-color:rgba(255,255,255,.14)}" +
+            ".feel-pull-curtain.ready .feel-pull-pill{background:#111;color:#fff;transform:scale(1.04)}" +
+            ".dark .feel-pull-curtain.ready .feel-pull-pill{background:#f7f7f5;color:#111}";
+        (document.head || document.documentElement).appendChild(pullCss);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var pages = [{ file: 'index.html', title: 'หน้าหลัก Portfolio' }].concat(APPS.map(function (a) {
+                return { file: a.file, title: a.title };
+            }));
+            var idx = pages.findIndex(function (p) { return p.file === currentFile; });
+            if (idx < 0) idx = 0;
+            var prevPage = pages[(idx - 1 + pages.length) % pages.length];
+            var nextPage = pages[(idx + 1) % pages.length];
+
+            var leftHandle = document.createElement('div');
+            leftHandle.className = 'feel-pull-handle left';
+            leftHandle.title = 'ลากไปขวาเพื่อดึงหน้าก่อนหน้า: ' + prevPage.title;
+            leftHandle.innerHTML = '<i class="fa-solid fa-chevron-right" style="font-size:10px"></i>';
+
+            var rightHandle = document.createElement('div');
+            rightHandle.className = 'feel-pull-handle right';
+            rightHandle.title = 'ลากไปซ้ายเพื่อดึงหน้าถัดไป: ' + nextPage.title;
+            rightHandle.innerHTML = '<i class="fa-solid fa-chevron-left" style="font-size:10px"></i>';
+
+            var curtain = document.createElement('div');
+            curtain.className = 'feel-pull-curtain right';
+            curtain.innerHTML = '<div class="feel-pull-pill"><span class="feel-pull-sub" style="font-size:12px;opacity:.7">ดึงค้างไว้เพื่อเปิดหน้า</span><strong class="feel-pull-title" style="font-size:16px"></strong></div>';
+
+            document.body.appendChild(leftHandle);
+            document.body.appendChild(rightHandle);
+            document.body.appendChild(curtain);
+
+            var titleEl = curtain.querySelector('.feel-pull-title');
+            var subEl = curtain.querySelector('.feel-pull-sub');
+            var dragging = null; // 'left' | 'right'
+            var startX = 0;
+            var pullPx = 0;
+            var THRESHOLD = 115;
+
+            function beginPull(side, x) {
+                dragging = side;
+                startX = x;
+                pullPx = 0;
+                curtain.className = 'feel-pull-curtain ' + side;
+                curtain.style.transition = 'none';
+                curtain.style.opacity = '1';
+                var target = side === 'left' ? prevPage : nextPage;
+                titleEl.textContent = target.title;
+                subEl.textContent = side === 'left' ? '← ดึงไปขวาเพื่อเปิดหน้าก่อนหน้า' : 'ดึงไปซ้ายเพื่อเปิดหน้าถัดไป →';
+            }
+
+            function movePull(x) {
+                if (!dragging) return;
+                var raw = dragging === 'left' ? (x - startX) : (startX - x);
+                pullPx = Math.max(0, Math.min(260, raw));
+                var pct = Math.min(100, (pullPx / 220) * 100);
+                curtain.style.transform = dragging === 'left'
+                    ? 'translateX(' + (-100 + pct).toFixed(1) + '%)'
+                    : 'translateX(' + (100 - pct).toFixed(1) + '%)';
+                var ready = pullPx >= THRESHOLD;
+                curtain.classList.toggle('ready', ready);
+                subEl.textContent = ready ? 'ปล่อยมือเพื่อเปิดหน้านี้ทันที' : (dragging === 'left' ? 'ดึงไปขวาอีกนิด...' : 'ดึงไปซ้ายอีกนิด...');
+            }
+
+            function endPull() {
+                if (!dragging) return;
+                var side = dragging;
+                dragging = null;
+                curtain.style.transition = 'transform .26s cubic-bezier(.22,1,.36,1), opacity .22s ease';
+                if (pullPx >= THRESHOLD) {
+                    var target = side === 'left' ? prevPage : nextPage;
+                    curtain.style.transform = 'translateX(0%)';
+                    setTimeout(function () { window.location.href = target.file; }, 160);
+                } else {
+                    curtain.style.transform = side === 'left' ? 'translateX(-100%)' : 'translateX(100%)';
+                    curtain.style.opacity = '0';
+                }
+            }
+
+            leftHandle.addEventListener('pointerdown', function (e) { e.preventDefault(); beginPull('left', e.clientX); });
+            rightHandle.addEventListener('pointerdown', function (e) { e.preventDefault(); beginPull('right', e.clientX); });
+            window.addEventListener('pointermove', function (e) { if (dragging) movePull(e.clientX); });
+            window.addEventListener('pointerup', endPull);
+            window.addEventListener('pointercancel', endPull);
+        });
+    })();
 
     var RECENT_KEY = 'feel_recent_apps_v1';
     var THEME_KEY = 'feel_theme';

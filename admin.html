@@ -10,6 +10,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
+        @view-transition { navigation: auto; }
+        ::view-transition-old(root) { animation: feelPtOut 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        ::view-transition-new(root) { animation: feelPtIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        @keyframes feelPtOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-6px); } }
+        @keyframes feelPtIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
         :root {
             --blue: #1a73e8; --blue-h: #1765cc; --blue-l: #e8f0fe;
             --red: #d93025; --red-l: #fce8e6; --green: #188038; --green-l: #e6f4ea;

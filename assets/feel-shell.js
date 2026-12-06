@@ -163,7 +163,7 @@
     var ALT_THEME_KEY_2 = 'theme';
 
     var CATEGORIES = [
-        { id: 'all', label: 'ทั้งหมด (21)', icon: 'fa-grip' },
+        { id: 'all', label: 'ทั้งหมด (14)', icon: 'fa-grip' },
         { id: 'ai-docs', label: 'AI & เอกสาร', icon: 'fa-wand-magic-sparkles' },
         { id: 'media-vault', label: 'สื่อ รูปภาพ & เซฟ', icon: 'fa-photo-film' },
         { id: 'dev-hw', label: 'Dev & อุปกรณ์', icon: 'fa-code' },
@@ -171,26 +171,19 @@
     ];
 
     var APPS = [
-        { file: 'southern-food.html', title: 'หรอยเมืองคอน! 48 ร้านเด็ด', sub: 'สุ่ม 48 ร้านอร่อย อ.เมืองนครศรีฯ + แพลน 1 วัน', badge: '48 ร้าน', cat: 'nakhon-utils', icon: 'fa-utensils', color: '#d97706', bg: 'rgba(217,119,6,0.12)', kw: 'food southern nakhon อาหาร นครศรีธรรมราช สุ่มร้าน กินไรดี แผนที่' },
         { file: 'weather.html', title: 'เรดาร์อากาศ & พายุภาคใต้', sub: 'พยากรณ์ 24 ชม./7 วัน 6 พื้นที่ + แผนที่ Windy', badge: 'Radar', cat: 'nakhon-utils', icon: 'fa-cloud-sun-rain', color: '#d97706', bg: 'rgba(217,119,6,0.12)', kw: 'weather rain radar windy อากาศ ฝน ตก พายุ ภาคใต้ นครศรี' },
         { file: 'rubik.html', title: 'จับเวลา & ฝึกแก้รูบิค 3x3', sub: 'WCA Scramble 20 จังหวะ จำลอง 6 ด้าน & CFOP', badge: 'WCA', cat: 'nakhon-utils', icon: 'fa-cube', color: '#d97706', bg: 'rgba(217,119,6,0.12)', kw: 'rubik cube wca cfop timer 3d รูบิค จับเวลา' },
         { file: 'ai-assistant.html', title: 'Feel AI Assistant & สรุปไฟล์', sub: 'ถาม-ตอบจากเว็บจริง สรุปเอกสาร + WebGPU/Ollama/Gemini', badge: 'AI Chat', cat: 'ai-docs', icon: 'fa-wand-magic-sparkles', color: '#4f46e5', bg: 'rgba(79,70,229,0.12)', kw: 'ai assistant chat summarize ollama webgpu gemini สรุป ผู้ช่วย' },
         { file: 'vault.html', title: 'SafeBox คลังไฟล์ชัด 100%', sub: 'เก็บ Bit-for-Bit ตรวจ SHA-256 & แชร์ PIN 6 หลัก', badge: 'SHA-256', cat: 'media-vault', icon: 'fa-vault', color: '#059669', bg: 'rgba(5,150,105,0.12)', kw: 'vault safebox sha256 pin ตู้เซฟ ฝากไฟล์ รูปความชัด' },
         { file: 'photo-studio.html', title: 'Photo Studio & ลบพื้นหลัง', sub: 'ตัดฉากหลังอัตโนมัติ รูปติดบัตร & โหลด PNG ชัดเต็ม', badge: 'Studio', cat: 'media-vault', icon: 'fa-wand-sparkles', color: '#059669', bg: 'rgba(5,150,105,0.12)', kw: 'photo studio remove background แต่งรูป ลบพื้นหลัง ติดบัตร PNG' },
         { file: 'ai-tools.html', title: 'คลัง 166+ เว็บ AI & โฮสต์ฟรี', sub: '130+ เว็บ AI 8 สายงาน + 36+ เว็บรันเว็บฟรี', badge: '166+ เว็บ', cat: 'ai-docs', icon: 'fa-robot', color: '#4f46e5', bg: 'rgba(79,70,229,0.12)', kw: 'ai tools directory hosting free คลัง เครื่องมือ รวมเว็บ' },
-        { file: 'dev-tools.html', title: 'Dev Utilities ออฟไลน์', sub: 'JSON Tree, JWT HS256, Base64, URL & Hash/UUID', badge: 'DevTools', cat: 'dev-hw', icon: 'fa-toolbox', color: '#0284c7', bg: 'rgba(2,132,199,0.12)', kw: 'dev tools json jwt base64 url timestamp hash uuid' },
-        { file: 'subnet.html', title: 'IP & Subnet / VLAN', sub: 'คำนวณ CIDR, FLSM/VLSM, Binary 32-Bit & Netplan', badge: 'Network', cat: 'dev-hw', icon: 'fa-network-wired', color: '#0284c7', bg: 'rgba(2,132,199,0.12)', kw: 'subnet cidr flsm vlsm netplan ipv4 network vlan' },
         { file: 'regex.html', title: 'Regex Tester & 16 สูตร', sub: 'ทดสอบสด Capture Group, Replace & โค้ด JS/PHP/Py', badge: 'Regex', cat: 'dev-hw', icon: 'fa-code', color: '#0284c7', bg: 'rgba(2,132,199,0.12)', kw: 'regex regular expression preset javascript php python' },
         { file: 'diff.html', title: 'Diff Checker เทียบโค้ด', sub: 'Side-by-Side, Word Diff, จัด JSON & โหลด .diff', badge: 'Diff', cat: 'dev-hw', icon: 'fa-code-compare', color: '#0284c7', bg: 'rgba(2,132,199,0.12)', kw: 'diff compare word patch code เทียบ โค้ด config' },
-        { file: 'keygen.html', title: 'KeyGen, .env & Hash', sub: 'สุ่ม CSPRNG 100% วัด Entropy, UUID v4 & HMAC', badge: 'Security', cat: 'dev-hw', icon: 'fa-key', color: '#0284c7', bg: 'rgba(2,132,199,0.12)', kw: 'keygen password entropy uuid sha256 hmac env csprng' },
         { file: 'pdf-tools.html', title: 'PDF Merge & Split ออฟไลน์', sub: 'รวม แยกช่วงหน้า หมุน 90° & ลบหน้าในเครื่อง 100%', badge: 'PDF', cat: 'ai-docs', icon: 'fa-file-pdf', color: '#4f46e5', bg: 'rgba(79,70,229,0.12)', kw: 'pdf merge split rotate รวม แยก หมุน ลบหน้า เอกสาร' },
         { file: 'image-converter.html', title: 'Image Compressor & ZIP', sub: 'แปลง JPG/PNG/WebP ย่อขนาดเป็นชุด & โหลด .ZIP', badge: 'Batch ZIP', cat: 'media-vault', icon: 'fa-images', color: '#059669', bg: 'rgba(5,150,105,0.12)', kw: 'image converter webp resize batch zip แปลงรูป ย่อภาพ' },
         { file: 'qr-studio.html', title: 'Custom QR Code Studio', sub: 'QR เว็บ Wi-Fi PromptPay ใส่โลโก้ PNG 2048px/SVG', badge: 'QR/SVG', cat: 'media-vault', icon: 'fa-qrcode', color: '#059669', bg: 'rgba(5,150,105,0.12)', kw: 'qr code studio promptpay wifi emvco svg png คิวอาร์ โลโก้' },
         { file: 'ocr.html', title: 'OCR Image-to-Text', sub: 'ดึงข้อความไทย/อังกฤษจากภาพ & สไลด์ด้วย Tesseract', badge: 'TH / EN', cat: 'ai-docs', icon: 'fa-file-lines', color: '#4f46e5', bg: 'rgba(79,70,229,0.12)', kw: 'ocr image to text tesseract otsu ไทย อังกฤษ ชีทเรียน สไลด์' },
-        { file: 'resume-builder.html', title: 'Resume & Portfolio A4 PDF', sub: '20 เทมเพลต A4 + สร้างเองได้, QR พอร์ต & PDF', badge: 'A4 PDF', cat: 'ai-docs', icon: 'fa-id-card', color: '#4f46e5', bg: 'rgba(79,70,229,0.12)', kw: 'resume cv portfolio pdf a4 autofit custom เรซูเม่ พิมพ์' },
-        { file: 'e-portfolio.html', title: 'E-Portfolio & A4 Booklet', sub: 'พอร์ตเรียนต่อวิศวะ 4 ปก 12 ธีม เซ็นชื่อ & รูปเล่ม A4 6–7 หน้า', badge: 'E-Portfolio', cat: 'ai-docs', icon: 'fa-book-open-reader', color: '#4f46e5', bg: 'rgba(79,70,229,0.12)', kw: 'e-portfolio booklet rmutsv มทร ศรีวิชัย พอร์ต วิศวกรรมคอมพิวเตอร์ โควตา ปวส sop gpax pdf a4 custom theme cover signature' },
         { file: 'hardware-tester.html', title: 'Hardware Tester เช็กเครื่อง', sub: 'Dead Pixel 12 สี, ไมค์ FFT, กล้อง & คีย์บอร์ด NKRO', badge: 'Hardware', cat: 'dev-hw', icon: 'fa-microchip', color: '#0284c7', bg: 'rgba(2,132,199,0.12)', kw: 'hardware dead pixel refresh mic fft webcam keyboard nkro' },
-        { file: 'web-cloner.html', title: 'Web Source Cloner & ZIP', sub: 'ดึง HTML/CSS/JS/รูปภาพผ่าน Proxy/Bookmarklet -> .ZIP', badge: 'Cloner', cat: 'dev-hw', icon: 'fa-file-zipper', color: '#0284c7', bg: 'rgba(2,132,199,0.12)', kw: 'web cloner source html css js zip proxy bookmarklet' },
         { file: 'network-diagram.html', title: 'Network Diagram Studio', sub: 'วาดผังเครือข่าย Topology 11×8.5 in + PNG/SVG/PDF', badge: 'Diagram', cat: 'dev-hw', icon: 'fa-diagram-project', color: '#0284c7', bg: 'rgba(2,132,199,0.12)', kw: 'network diagram topology visual paradigm router switch firewall vlan cloud esp32 iot svg png pdf วาดผัง เครือข่าย' }
     ];
 

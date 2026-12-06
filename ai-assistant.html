@@ -98,8 +98,8 @@
         ::-webkit-scrollbar-thumb { background: #dadce0; border-radius: 9999px; }
         .dark ::-webkit-scrollbar-thumb { background: #444746; }
     </style>
-    <link rel="stylesheet" href="assets/feel-shell.css">
-    <script src="assets/feel-shell.js?v=20261204"></script>
+    <link rel="stylesheet" href="assets/feel-shell.css?v=20261206a">
+    <script src="assets/feel-shell.js?v=20261206a"></script>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-google-blue selection:text-white">
 
@@ -783,7 +783,6 @@
 </ol>
 <div class="mt-3 flex flex-wrap gap-2">
     <a href="index.html#projects" class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-semibold">ดูรูปโครงงาน &amp; เปิดไฟล์ PDF →</a>
-    <a href="wheel.html" class="px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-semibold">หมุนชมในวงล้อ 3 มิติ →</a>
 </div>`,
                 plainText: "ผลงานหลักประกอบด้วย โครงงานตู้กดผ้าอนามัยอัตโนมัติ และเกียรติบัตร 3 รายการ ได้แก่ เกียรติบัตรรางวัลคนเก่ง และเกียรติบัตรการแข่งขันทักษะวิทยาศาสตร์ทั้งระดับจังหวัดและระดับภาคใต้ครับ",
                 topicTokens: ['ผลงาน', 'สิ่งประดิษฐ์', 'โครงงาน', 'ตู้กดผ้าอนามัยอัตโนมัติ', 'เกียรติบัตร', 'วิทยาศาสตร์']
@@ -838,10 +837,8 @@ void loop() {
     <li><strong>ร้านดังในห้าง (เซ็นทรัล / โรบินสัน โอเชี่ยน):</strong> <em>แหลมเจริญซีฟู้ด</em>, <em>บอนชอน</em>, <em>Sizzler</em></li>
     <li><strong>มื้อเย็น &amp; มื้อดึก:</strong> <em>ป้าหนอม โรตีชาชัก</em> (โรตีทิชชู่, โรตีแกงเนื้อ)</li>
 </ul>
-<div class="mt-3 flex flex-wrap gap-2">
-    <a href="southern-food.html" class="px-3 py-1 rounded-full bg-orange-600 text-white text-xs font-semibold">🎲 เปิดเว็บสุ่มร้านอาหารเมืองคอน (48 ร้าน) →</a>
-</div>`,
-                plainText: "ร้านอาหารแนะนำในอำเภอเมืองนครศรีธรรมราช เช่น มื้อเช้าร้านตังเกี๋ยแต่เตี้ยมและโกปี๊ มื้อกลางวันขนมจีนเมืองคอนและร้านชาวเรือ ส่วนมื้อดึกแนะนำโรตีป้าหนอม สามารถกดเปิดเว็บแอปสุ่มร้านอาหารทั้ง 48 ร้านได้เลยครับ",
+`,
+                plainText: "ร้านอาหารแนะนำในอำเภอเมืองนครศรีธรรมราช เช่น มื้อเช้าร้านตังเกี๋ยแต่เตี้ยมและโกปี๊ มื้อกลางวันขนมจีนเมืองคอนและร้านชาวเรือ ส่วนมื้อดึกแนะนำโรตีป้าหนอมครับ",
                 topicTokens: ['ร้านอาหาร', 'นครศรีธรรมราช', 'เมืองคอน', '48', 'ขนมจีน', 'โกปี๊', 'ตังเกี๋ย', 'ป้าหนอม']
             },
             rubik_tips: {
@@ -861,33 +858,25 @@ void loop() {
                 topicTokens: ['รูบิค', '3x3', 'cfop', 'f2l', 'oll', 'pll', 'cross', '3d', 'sune']
             },
             all_webapps: {
-                q: "ในเว็บไซต์นี้มีเว็บแอปเสริมครบทั้ง 24 ระบบอะไรบ้าง?",
-                a: `<strong>🚀 เว็บไซต์นี้มีเว็บแอปเสริมทั้งหมด 24 ระบบ ดังนี้ครับ:</strong>
+                q: "ในเว็บไซต์นี้มีเว็บแอปเสริมครบทั้ง 14 ระบบอะไรบ้าง?",
+                a: `<strong>🚀 เว็บไซต์นี้มีเว็บแอปเสริมทั้งหมด 14 ระบบ ดังนี้ครับ:</strong>
 <ul class="list-disc pl-5 mt-2 space-y-1">
-    <li><a href="southern-food.html" class="text-orange-600 dark:text-orange-400 font-bold hover:underline">2. สุ่มร้านอาหารเมืองคอน (southern-food.html)</a> — แนะนำ 48 ร้านเด็ดในเมืองนครฯ พร้อมโหมดสุ่มแผ่นดินไหวและพิกัดแผนที่</li>
-    <li><a href="weather.html" class="text-sky-600 dark:text-sky-400 font-bold hover:underline">4. เรดาร์สภาพอากาศและพายุภาคใต้ (weather.html)</a> — ติดตามเมฆฝน พายุ ทิศทางลม และพยากรณ์อากาศ</li>
-    <li><a href="rubik.html" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">5. จับเวลาและฝึกแก้รูบิค 3x3 (rubik.html)</a> — นาฬิกาจับเวลา WCA + ตัวจำลองรูบิค 3 มิติ 6 ด้าน + สูตร CFOP</li>
-    <li><a href="ai-assistant.html" class="text-purple-600 dark:text-purple-400 font-bold hover:underline">6. ผู้ช่วย AI อัจฉริยะ (ai-assistant.html)</a> — อ่านบริบทเอกสาร/ทุกหน้าเว็บ ตอบตรงประเด็น สรุป TextRank และเชื่อม Gemini API ได้</li>
-    <li><a href="vault.html" class="text-amber-600 dark:text-amber-400 font-bold hover:underline">7. ตู้เซฟฝากไฟล์รูปภาพ &amp; ลิงก์ (vault.html / Feel SafeBox)</a> — ฝากข้อมูลไม่เสียคุณภาพ 100% ตรวจ SHA-256 และแชร์ข้ามอุปกรณ์ด้วย PIN 6 หลัก (รีใหม่ทุก 10 นาที ไม่เปิดเผย IP) พร้อมเข้ารหัส AES-256-GCM</li>
-    <li><a href="photo-studio.html" class="text-pink-600 dark:text-pink-400 font-bold hover:underline">8. สตูดิโอลบพื้นหลัง &amp; แต่งรูป (photo-studio.html)</a> — ลบแบ็คกราวน์อัตโนมัติ เปลี่ยนฉากหลังรูปติดบัตร ปรับแสงสีและตัดต่อ ดาวน์โหลด PNG โปร่งใส</li>
-    <li><a href="ai-tools.html" class="text-cyan-600 dark:text-cyan-400 font-bold hover:underline">9. คลัง 166+ เว็บ AI &amp; รันเว็บฟรี (ai-tools.html)</a> — รวม 130 เว็บแอป AI แยก 8 สายงาน + หมวดพิเศษ 36 เว็บรันไฟล์/เปิดเว็บฟรีทั้งหมด (HTML, GitHub Pages, Cloudflare, Vercel, PHP/MySQL, Python, Sandbox)</li>
-    <li><a href="dev-tools.html" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">10. All-in-One Dev Utilities (dev-tools.html)</a> — ศูนย์รวมเครื่องมือนักพัฒนาในหน้าเดียว ไร้โฆษณา: จัดระเบียบ/ตรวจ Error JSON, ถอดรหัส JWT Token &amp; เช็ก HS256, Base64/Base64URL, URL Query Parser, Unix Timestamp และ Hash/UUID</li>
-    <li><a href="subnet.html" class="text-blue-600 dark:text-blue-400 font-bold hover:underline">11. IP &amp; Subnet Calculator (subnet.html)</a> — เครื่องคำนวณเครือข่าย IPv4/CIDR (/0–/32): Network, Broadcast, Usable Host Range, Wildcard Mask, Binary Bit View, สร้าง config Netplan/VLAN Ubuntu Server และแบ่งซับเน็ต FLSM/VLSM</li>
-    <li><a href="regex.html" class="text-fuchsia-600 dark:text-fuchsia-400 font-bold hover:underline">12. Regex Tester &amp; Cheatsheet (regex.html)</a> — พื้นที่ทดสอบ Regular Expression แบบเรียลไทม์ ไฮไลต์คำตรง เช็กฟอร์มทีละบรรทัด ค้นหา/แทนที่ อธิบาย Token ไทย และ 16 แพตเทิร์นพร้อมใช้ (อีเมล เบอร์โทรไทย บัตร ปชช. รหัสผ่าน) + โค้ด JS/PHP/Python</li>
-    <li><a href="diff.html" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">13. Diff Checker &amp; Code Compare (diff.html)</a> — เครื่องมือเปรียบเทียบโค้ด ข้อความ และไฟล์ Config 2 ชุดแบบวางคู่ Side-by-Side และ Unified Patch (+/-) ไฮไลต์บรรทัดที่เพิ่ม ลบ แก้ไขระดับคำ ย่อช่วงที่เหมือนกัน ข้ามไปจุดต่างทันที และจัด Format JSON</li>
-    <li><a href="keygen.html" class="text-rose-600 dark:text-rose-400 font-bold hover:underline">14. Secure Password &amp; Key Generator (keygen.html)</a> — ตัวสุ่มรหัสผ่านความปลอดภัยสูงด้วย CSPRNG ออฟไลน์ 100%, Passphrase 4–6 คำ, วัดความแข็งแกร่ง &amp; Entropy, สุ่ม API Secret Key / JWT / .env, UUID v4 และคำนวณ MD5 / SHA-256 / SHA-512 / HMAC</li>
-    <li><a href="pdf-tools.html" class="text-red-600 dark:text-red-400 font-bold hover:underline">15. Client-Side PDF Merge &amp; Split (pdf-tools.html)</a> — เครื่องมือรวมไฟล์ PDF หลายไฟล์เป็นเล่มเดียว, แยกเฉพาะหน้าที่ต้องการ/แตกทีละหน้า, หมุนหน้ากระดาษ ±90° และลบหน้าออก ประมวลผลในเบราว์เซอร์ 100% ไม่ส่งไฟล์ออกเซิร์ฟเวอร์</li>
-    <li><a href="image-converter.html" class="text-teal-600 dark:text-teal-400 font-bold hover:underline">16. Smart Image Compressor &amp; Converter (image-converter.html)</a> — แปลงไฟล์รูปภาพระหว่าง JPG, PNG, WebP และย่อขนาดเป็นชุด (Batch) ปรับความกว้างสูงสุด ระดับคุณภาพ เปรียบเทียบ Before/After และดาวน์โหลดเป็น .ZIP ในเบราว์เซอร์ 100%</li>
-    <li><a href="qr-studio.html" class="text-amber-600 dark:text-amber-400 font-bold hover:underline">17. Custom QR Code Studio (qr-studio.html)</a> — สร้าง QR Code สำหรับลิงก์เว็บ, Wi-Fi (สแกนเชื่อมต่อทันที), ข้อความ และ PromptPay (EMVCo CRC-16) ปรับแต่งสี ใส่โลโก้ตรงกลาง ตรวจสแกนจริง และดาวน์โหลด PNG/SVG ความละเอียดสูง</li>
-    <li><a href="ocr.html" class="text-purple-600 dark:text-purple-400 font-bold hover:underline">18. OCR Image-to-Text (ocr.html)</a> — ดึงข้อความออกจากรูปภาพ หนังสือ ชีทเรียน และสไลด์อาจารย์ ด้วย Tesseract.js รองรับทั้งภาษาไทยและอังกฤษ 100% ในเบราว์เซอร์ พร้อมปรับคมชัด Otsu กลับสีสไลด์มืด ครอปพื้นที่ และแก้เว้นวรรคไทย</li>
-    <li><a href="resume-builder.html" class="text-sky-600 dark:text-sky-400 font-bold hover:underline">19. Resume &amp; Portfolio PDF Builder (resume-builder.html)</a> — ฟอร์มกรอกประวัติ การศึกษา ประสบการณ์ ทักษะ ผลงาน และเกียรติบัตร (ซิงค์จาก Portfolio หลักได้) แล้วจัดเรียงลง 20 เทมเพลต Resume ขนาด A4 หรือสร้างดีไซน์เองได้อัตโนมัติ พร้อม QR Code และ Export เป็น PDF หรือสั่งพิมพ์คมชัด</li>
-    <li><a href="hardware-tester.html" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">20. Screen &amp; Mic Hardware Tester (hardware-tester.html)</a> — หน้าเว็บเช็กความพร้อมอุปกรณ์ฮาร์ดแวร์ในคลิกเดียว ครบทั้งเช็ก Dead Pixel หน้าจอเต็มจอ + วัด Refresh Rate, ทดสอบไมโครโฟนพร้อมกราฟคลื่นเสียง/FFT + อัดฟังเสียง, ทดสอบลำโพง L/R, คีย์บอร์ด NKRO/ปุ่มเบิ้ล, เมาส์ และเว็บแคม (เหมาะกับก่อนประชุมหรือซื้อมือสอง)</li>
-    <li><a href="web-cloner.html" class="text-cyan-600 dark:text-cyan-400 font-bold hover:underline">21. Web Source Cloner &amp; ZIP Packer (web-cloner.html)</a> — เครื่องมือดึงซอร์สโค้ดหน้าเว็บจากลิงก์ URL ออนไลน์ แยกไฟล์ HTML, CSS, JavaScript และรายการรูปภาพ พร้อมแพ็กไฟล์ทั้งหมดดาวน์โหลดเป็น .ZIP ในคลิกเดียว ทำงานร่วมกับ Vercel Serverless Proxy (/api/proxy) และ Bookmarklet ดูดโค้ดเว็บที่ติดสิทธิ์ล็อกอิน</li>
-    <li><a href="e-portfolio.html" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">22. E-Portfolio &amp; A4 Print-Ready Builder (e-portfolio.html)</a> — แฟ้มสะสมผลงานวิชาการฉบับสมบูรณ์สำหรับยื่นสมัครเรียนต่อรอบ Portfolio / โควตาเทียบโอน ปวส. คณะวิศวกรรมศาสตร์ สาขาวิศวกรรมคอมพิวเตอร์ มทร.ศรีวิชัย แยกหมวดประวัติการศึกษา GPAX โครงงาน IoT/Server/Web เกียรติบัตร ความเรียง SOP พร้อมจัดรูปเล่ม A4 6 หน้าสั่งพิมพ์ PDF ได้ทันที</li>
-    <li><a href="music.html" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">23. Feel Music Lab (music.html)</a> — เครื่องเล่นเพลงออนไลน์ไร้โฆษณา 100% ค้นหาและสตรีมเพลงจริงจาก Audius Public API แบบ Direct Audio Stream พร้อมรองรับ Media Session API เล่นต่อตอนปิดหน้าจอ และนำเข้า MP3 ส่วนตัวลง IndexedDB ฟังออฟไลน์</li>
-    <li><a href="network-diagram.html" class="text-sky-600 dark:text-sky-400 font-bold hover:underline">24. Network Diagram Studio (network-diagram.html)</a> — สตูดิโอวาดผังเครือข่าย &amp; Topology มาตรฐานกระดาษ 11×8.5 in / A4 มีสัญลักษณ์ Router, Switch, Firewall, Server, Cloud, ESP32 IoT, โซน VLAN/DMZ, เส้นเชื่อมอัจฉริยะ + ส่งออก PNG/SVG/PDF ทันที</li>
+    <li><a href="weather.html" class="text-sky-600 dark:text-sky-400 font-bold hover:underline">1. เรดาร์สภาพอากาศและพายุภาคใต้ (weather.html)</a> — ติดตามเมฆฝน พายุ ทิศทางลม และพยากรณ์อากาศ</li>
+    <li><a href="rubik.html" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">2. จับเวลาและฝึกแก้รูบิค 3x3 (rubik.html)</a> — นาฬิกาจับเวลา WCA + ตัวจำลองรูบิค 3 มิติ 6 ด้าน + สูตร CFOP</li>
+    <li><a href="ai-assistant.html" class="text-purple-600 dark:text-purple-400 font-bold hover:underline">3. ผู้ช่วย AI อัจฉริยะ (ai-assistant.html)</a> — อ่านบริบทเอกสาร/ทุกหน้าเว็บ ตอบตรงประเด็น สรุป TextRank และเชื่อม Gemini API ได้</li>
+    <li><a href="vault.html" class="text-amber-600 dark:text-amber-400 font-bold hover:underline">4. ตู้เซฟฝากไฟล์รูปภาพ &amp; ลิงก์ (vault.html / Feel SafeBox)</a> — ฝากข้อมูลไม่เสียคุณภาพ 100% ตรวจ SHA-256 และแชร์ข้ามอุปกรณ์ด้วย PIN 6 หลัก (รีใหม่ทุก 10 นาที ไม่เปิดเผย IP) พร้อมเข้ารหัส AES-256-GCM</li>
+    <li><a href="photo-studio.html" class="text-pink-600 dark:text-pink-400 font-bold hover:underline">5. สตูดิโอลบพื้นหลัง &amp; แต่งรูป (photo-studio.html)</a> — ลบแบ็คกราวน์อัตโนมัติ เปลี่ยนฉากหลังรูปติดบัตร ปรับแสงสีและตัดต่อ ดาวน์โหลด PNG โปร่งใส</li>
+    <li><a href="ai-tools.html" class="text-cyan-600 dark:text-cyan-400 font-bold hover:underline">6. คลัง 166+ เว็บ AI &amp; รันเว็บฟรี (ai-tools.html)</a> — รวม 130 เว็บแอป AI แยก 8 สายงาน + หมวดพิเศษ 36 เว็บรันไฟล์/เปิดเว็บฟรีทั้งหมด (HTML, GitHub Pages, Cloudflare, Vercel, PHP/MySQL, Python, Sandbox)</li>
+    <li><a href="regex.html" class="text-fuchsia-600 dark:text-fuchsia-400 font-bold hover:underline">7. Regex Tester &amp; Cheatsheet (regex.html)</a> — พื้นที่ทดสอบ Regular Expression แบบเรียลไทม์ ไฮไลต์คำตรง เช็กฟอร์มทีละบรรทัด ค้นหา/แทนที่ อธิบาย Token ไทย และ 16 แพตเทิร์นพร้อมใช้ (อีเมล เบอร์โทรไทย บัตร ปชช. รหัสผ่าน) + โค้ด JS/PHP/Python</li>
+    <li><a href="diff.html" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">8. Diff Checker &amp; Code Compare (diff.html)</a> — เครื่องมือเปรียบเทียบโค้ด ข้อความ และไฟล์ Config 2 ชุดแบบวางคู่ Side-by-Side และ Unified Patch (+/-) ไฮไลต์บรรทัดที่เพิ่ม ลบ แก้ไขระดับคำ ย่อช่วงที่เหมือนกัน ข้ามไปจุดต่างทันที และจัด Format JSON</li>
+    <li><a href="pdf-tools.html" class="text-red-600 dark:text-red-400 font-bold hover:underline">9. Client-Side PDF Merge &amp; Split (pdf-tools.html)</a> — เครื่องมือรวมไฟล์ PDF หลายไฟล์เป็นเล่มเดียว, แยกเฉพาะหน้าที่ต้องการ/แตกทีละหน้า, หมุนหน้ากระดาษ ±90° และลบหน้าออก ประมวลผลในเบราว์เซอร์ 100% ไม่ส่งไฟล์ออกเซิร์ฟเวอร์</li>
+    <li><a href="image-converter.html" class="text-teal-600 dark:text-teal-400 font-bold hover:underline">10. Smart Image Compressor &amp; Converter (image-converter.html)</a> — แปลงไฟล์รูปภาพระหว่าง JPG, PNG, WebP และย่อขนาดเป็นชุด (Batch) ปรับความกว้างสูงสุด ระดับคุณภาพ เปรียบเทียบ Before/After และดาวน์โหลดเป็น .ZIP ในเบราว์เซอร์ 100%</li>
+    <li><a href="qr-studio.html" class="text-amber-600 dark:text-amber-400 font-bold hover:underline">11. Custom QR Code Studio (qr-studio.html)</a> — สร้าง QR Code สำหรับลิงก์เว็บ, Wi-Fi (สแกนเชื่อมต่อทันที), ข้อความ และ PromptPay (EMVCo CRC-16) ปรับแต่งสี ใส่โลโก้ตรงกลาง ตรวจสแกนจริง และดาวน์โหลด PNG/SVG ความละเอียดสูง</li>
+    <li><a href="ocr.html" class="text-purple-600 dark:text-purple-400 font-bold hover:underline">12. OCR Image-to-Text (ocr.html)</a> — ดึงข้อความออกจากรูปภาพ หนังสือ ชีทเรียน และสไลด์อาจารย์ ด้วย Tesseract.js รองรับทั้งภาษาไทยและอังกฤษ 100% ในเบราว์เซอร์ พร้อมปรับคมชัด Otsu กลับสีสไลด์มืด ครอปพื้นที่ และแก้เว้นวรรคไทย</li>
+    <li><a href="hardware-tester.html" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline">13. Screen &amp; Mic Hardware Tester (hardware-tester.html)</a> — หน้าเว็บเช็กความพร้อมอุปกรณ์ฮาร์ดแวร์ในคลิกเดียว ครบทั้งเช็ก Dead Pixel หน้าจอเต็มจอ + วัด Refresh Rate, ทดสอบไมโครโฟนพร้อมกราฟคลื่นเสียง/FFT + อัดฟังเสียง, ทดสอบลำโพง L/R, คีย์บอร์ด NKRO/ปุ่มเบิ้ล, เมาส์ และเว็บแคม (เหมาะกับก่อนประชุมหรือซื้อมือสอง)</li>
+    <li><a href="network-diagram.html" class="text-sky-600 dark:text-sky-400 font-bold hover:underline">14. Network Diagram Studio (network-diagram.html)</a> — สตูดิโอวาดผังเครือข่าย &amp; Topology มาตรฐานกระดาษ 11×8.5 in / A4 มีสัญลักษณ์ Router, Switch, Firewall, Server, Cloud, ESP32 IoT, โซน VLAN/DMZ, เส้นเชื่อมอัจฉริยะ + ส่งออก PNG/SVG/PDF ทันที</li>
 </ul>`,
-                plainText: "เว็บไซต์นี้มีเว็บแอปเสริม 24 ระบบ ได้แก่ 1 วงล้อผลงาน 3 มิติ, 2 สุ่มร้านอาหารนครศรีธรรมราช 48 ร้าน, 3 กล้อง CCTV สดดูได้พร้อมกันสูงสุด 20 จอ, 4 เรดาร์อากาศภาคใต้, 5 รูบิค 3x3 จำลอง 3D, 6 ผู้ช่วย AI อัจฉริยะ, 7 ตู้เซฟ Feel SafeBox แชร์ด้วย PIN 6 หลัก, 8 สตูดิโอลบพื้นหลังและแต่งรูปภาพ, 9 คลัง 166 เว็บไซต์ AI และรันเว็บฟรี, 10 All-in-One Dev Utilities รวม JSON JWT Base64 URL Timestamp Hash, 11 IP & Subnet Calculator คำนวณ CIDR Netplan VLAN และแบ่งวง FLSM VLSM, 12 Regex Tester & Cheatsheet ทดสอบ Regular Expression แบบเรียลไทม์, 13 Diff Checker & Code Compare เปรียบเทียบโค้ดและไฟล์ Config แบบ Side-by-Side, 14 Secure Password & Key Generator สุ่มรหัสผ่าน API Secret UUID v4 และคำนวณ MD5 SHA-256 ออฟไลน์, 15 Client-Side PDF Merge & Split รวมไฟล์ PDF แยกเฉพาะหน้า หมุนกระดาษและลบหน้าในเบราว์เซอร์ 100%, 16 Smart Image Compressor & Converter แปลงไฟล์ JPG PNG WebP ย่อขนาดเป็นชุดและดาวน์โหลด ZIP ในเบราว์เซอร์, 17 Custom QR Code Studio สร้าง QR ลิงก์ Wi-Fi PromptPay ปรับสี ใส่โลโก้ และดาวน์โหลด PNG/SVG, 18 OCR Image-to-Text ดึงข้อความไทย/อังกฤษจากภาพ ชีทเรียน และสไลด์อาจารย์ด้วย Tesseract.js, 19 Resume & Portfolio PDF Builder กรอกประวัติ ทักษะ ผลงาน และเกียรติบัตรจัดหน้าลงเทมเพลต A4 พร้อม Export PDF, 20 Screen & Mic Hardware Tester เช็ก Dead Pixel เต็มจอ ทดสอบไมโครโฟนพร้อมกราฟคลื่นเสียง คีย์บอร์ด และเว็บแคมในคลิกเดียว, 21 Web Source Cloner & ZIP Packer ดึงซอร์สโค้ด HTML/CSS/JS/รูปภาพจาก URL ผ่าน Vercel Serverless Proxy และ Bookmarklet แพ็กดาวน์โหลด .ZIP ในคลิกเดียว, 22 E-Portfolio & A4 Print-Ready Builder แฟ้มสะสมผลงานวิชาการสำหรับยื่นสมัครเรียนต่อวิศวกรรมคอมพิวเตอร์ มทร.ศรีวิชัย, 23 Feel Music Lab ฟังเพลงไร้โฆษณาจาก Audius Public API เล่นต่อตอนปิดหน้าจอได้ และ 24 Network Diagram Studio วาดผังเครือข่าย Topology 11×8.5 in ส่งออก PNG/SVG/PDF ครับ",
+                plainText: "เว็บไซต์นี้มีเว็บแอปเสริม 14 ระบบ ได้แก่ 1 เรดาร์สภาพอากาศและพายุภาคใต้, 2 จับเวลาและฝึกแก้รูบิค 3x3, 3 ผู้ช่วย AI อัจฉริยะ, 4 ตู้เซฟฝากไฟล์รูปภาพ & ลิงก์, 5 สตูดิโอลบพื้นหลัง & แต่งรูป, 6 คลัง 166+ เว็บ AI & รันเว็บฟรี, 7 Regex Tester & Cheatsheet, 8 Diff Checker & Code Compare, 9 Client-Side PDF Merge & Split, 10 Smart Image Compressor & Converter, 11 Custom QR Code Studio, 12 OCR Image-to-Text, 13 Screen & Mic Hardware Tester, 14 Network Diagram Studio ครับ",
                 topicTokens: ['เว็บแอป', 'ระบบ', '14', '13', '12', '11', '10', '9', '8', 'safebox', 'vault', 'photo-studio', 'weather', 'rubik', 'wheel', 'food', 'ai-tools', 'คลังเว็บ', 'dev-tools', 'dev', 'json', 'jwt', 'base64', 'timestamp', 'subnet', 'ip', 'cidr', 'vlan', 'vlsm', 'netplan', 'regex', 'regexp', 'cheatsheet', 'diff', 'compare', 'patch', 'เทียบโค้ด', 'config', 'password', 'keygen', 'uuid', 'md5', 'sha256', 'hmac', 'รหัสผ่าน', '15', 'pdf', 'merge', 'split', 'rotate', 'รวมไฟล์', 'แยกหน้า', 'pdf-tools', '16', 'image', 'compressor', 'converter', 'webp', 'jpg', 'png', 'zip', 'แปลงรูป', 'ย่อรูป', '17', 'qr', 'qrcode', 'wifi', 'promptpay', 'svg', 'พร้อมเพย์', 'ไวไฟ', '18', 'ocr', 'tesseract', 'ดึงข้อความ', 'สแกนภาพ', 'ถอดข้อความ', 'ชีทเรียน', '19', 'resume', 'cv', 'เรซูเม่', 'พอร์ตโฟลิโอ', 'a4', 'เกียรติบัตร', 'สมัครงาน', '20', 'hardware', 'dead pixel', 'screen', 'mic', 'microphone', 'webcam', 'keyboard', 'ฮาร์ดแวร์', 'ไมโครโฟน', 'เว็บแคม', 'คีย์บอร์ด', 'หน้าจอ', 'มือสอง', '21', 'cloner', 'web cloner', 'zip', 'source code', 'bookmarklet', 'proxy', 'vercel', 'ดูดเว็บ', 'ซอร์สโค้ด', 'html', 'css', '22', 'e-portfolio', 'rmutsv', 'มทร', 'เทียบโอน', 'โควตา', 'วิศวกรรมคอมพิวเตอร์', 'sop', 'gpax', '23', 'music', 'audius', 'mp3', 'lofi', 'เพลง', 'ฟังเพลง', 'ไร้โฆษณา', 'ปิดหน้าจอ', '24', 'network-diagram', 'diagram', 'topology', 'visual paradigm', 'router', 'switch', 'firewall', 'วาดผัง', 'ผังเครือข่าย']
             },
             contact_info: {
@@ -979,22 +968,6 @@ void loop() {
   }
 }`,
                 text: 'ตัวอย่างโค้ด ESP32 ภาษา C++ Arduino IDE ใช้พิน SENSOR_PIN ที่ขา GPIO 14 (INPUT_PULLUP) และ RELAY_PIN ที่ขา GPIO 26 (OUTPUT) ตั้ง Serial.begin(115200) เมื่อตรวจจับสัญญาณ LOW จะสั่ง digitalWrite RELAY_PIN HIGH เพื่อหมุนมอเตอร์จ่ายของ 1500 มิลลิวินาที (1.5 วินาที) แล้วหยุด LOW เป็นพื้นฐานเดียวกับตู้กดผ้าอนามัยอัตโนมัติ'
-            },
-            {
-                id: 'kb_app_wheel',
-                title: 'เว็บแอปที่ 1: นิทรรศการหมุนชมผลงาน 3 มิติ (wheel.html)',
-                href: 'wheel.html',
-                linkText: 'เปิดวงล้อผลงาน 3D',
-                category: 'webapp',
-                text: 'นิทรรศการหมุนชมผลงาน 3 มิติ (wheel.html) ใช้จัดแสดงผลงาน โครงงานสิ่งประดิษฐ์ เกียรติบัตรทั้ง 3 รายการ และประสบการณ์ฝึกงานบนวงล้อ CSS 3D Perspective ที่หมุนเลือกอ่านบทสรุปได้ในหน้าเดียว'
-            },
-            {
-                id: 'kb_app_food',
-                title: 'เว็บแอปที่ 2: หรอยเมืองคอน! สุ่มร้านอาหาร อ.เมือง นครศรีฯ 48 ร้าน',
-                href: 'southern-food.html',
-                linkText: 'เปิดสุ่มร้านอาหาร 48 ร้าน',
-                category: 'webapp',
-                text: 'เว็บแอปสุ่มร้านอาหาร อ.เมือง จังหวัดนครศรีธรรมราช (southern-food.html) รวบรวมไว้ทั้งหมด 48 ร้าน ทั้งร้านดังในเมืองและร้านในห้าง (เซ็นทรัล / โรบินสัน โอเชี่ยน) มีโหมดแผ่นดินไหว 20 วินาทีและพิกัดแผนที่ Google Maps ตัวอย่างร้านแนะนำ: มื้อเช้า ตังเกี๋ย แต่เตี้ยม และ โกปี๊ ข้างศาลากลาง, มื้อกลางวัน ขนมจีนเมืองคอน ถนนพานยม ข้าวแกงครัวเมืองคอน และร้านชาวเรือ, มื้อเย็น/ดึก โรตีป้าหนอม ชาชัก, ในห้าง แหลมเจริญซีฟู้ด บอนชอน Sizzler'
             },
             {
                 id: 'kb_app_weather',
@@ -1373,7 +1346,6 @@ void loop() {
                 { file: 'index.html', label: 'หน้าหลัก Portfolio' },
                 { file: 'vault.html', label: 'ตู้เซฟ Feel SafeBox' },
                 { file: 'photo-studio.html', label: 'สตูดิโอลบพื้นหลัง' },
-                { file: 'southern-food.html', label: 'สุ่มร้านอาหารเมืองคอน' },
                 { file: 'weather.html', label: 'เรดาร์สภาพอากาศ' },
                 { file: 'rubik.html', label: 'รูบิค 3x3 & สูตร CFOP' },
                 { file: 'ai-tools.html', label: 'คลัง 130 เว็บ AI' }
@@ -1977,7 +1949,7 @@ void loop() {
                 strictMode
                     ? '2. Strict Grounding เปิดอยู่: หากคำถามเกี่ยวกับข้อมูลบนเว็บ เอกสารที่ผู้ใช้แนบ หรือข้อมูลเฉพาะตัว ให้ตอบโดยอ้างอิงจาก [เอกสารผู้ใช้] และ [ข้อมูลจากเว็บไซต์] ด้านล่างเท่านั้น หากไม่พบข้อมูลจริง ให้บอกตรงๆ ว่าไม่พบในเอกสาร/เว็บไซต์ อย่าแต่งเรื่องหรือเดาตัวเลขเอง'
                     : '2. อ้างอิงข้อมูลจาก [เอกสารผู้ใช้] และ [ข้อมูลจากเว็บไซต์] เป็นหลัก แต่สามารถอธิบายเสริมด้วยความรู้ทั่วไปได้เมื่อจำเป็น พร้อมระบุแยกให้ชัดเจนระหว่างข้อมูลในเอกสารกับความรู้ทั่วไป',
-                '3. ตอบเป็นภาษาไทยที่สุภาพ อ่านง่าย ใช้หัวข้อหรือรายการเท่าที่จำเป็น และใส่ลิงก์รูปแบบ Markdown [ชื่อหน้า](file.html) เฉพาะหน้าที่มีจริงในเว็บไซต์ (index.html, wheel.html, southern-food.html, cctv.html, weather.html, rubik.html, ai-assistant.html, vault.html, photo-studio.html, ai-tools.html)',
+                '3. ตอบเป็นภาษาไทยที่สุภาพ อ่านง่าย ใช้หัวข้อหรือรายการเท่าที่จำเป็น และใส่ลิงก์รูปแบบ Markdown [ชื่อหน้า](file.html) เฉพาะหน้าที่มีจริงในเว็บไซต์ (index.html, weather.html, rubik.html, ai-assistant.html, vault.html, photo-studio.html, ai-tools.html)',
                 userDoc ? `\n[เอกสารที่ผู้ใช้วางให้อ่านโดยตรง]:\n${userDoc}` : '',
                 contextPassages ? `\n[ข้อมูลที่ค้นพบจากเว็บไซต์และฐานความรู้]:\n${contextPassages}` : ''
             ].filter(Boolean).join('\n');
@@ -2787,7 +2759,6 @@ void loop() {
                 desc: "สรุปลำดับการตรวจชมผลงานและเอกสารสำคัญของ นายภคพล สมัยแก้ว ให้ครบถ้วนภายใน 2 นาที:",
                 items: [
                     { badge: "ลำดับที่ 1", name: "ตรวจดูโครงงานสิ่งประดิษฐ์ & เกียรติบัตร PDF 3 รายการ", detail: "ดูภาพถ่ายโครงงานตู้กดผ้าอนามัยอัตโนมัติ และเปิดดูไฟล์ PDF เกียรติบัตรรางวัลคนเก่ง & ทักษะวิทยาศาสตร์", href: "index.html#projects", btn: "เปิดส่วนผลงาน & เกียรติบัตร" },
-                    { badge: "ลำดับที่ 2", name: "ชมนิทรรศการหมุนชมผลงาน 3 มิติ พร้อมบทความสรุป", detail: "อ่านบทความสรุปที่มา วัตถุประสงค์ และสิ่งที่ได้รับจากผลงานในหน้าเดียว", href: "wheel.html", btn: "เปิดวงล้อผลงาน 3D" },
                     { badge: "ลำดับที่ 3", name: "ประวัติการศึกษา ปวส.1 & ประสบการณ์ฝึกงาน", detail: "ข้อมูลการศึกษา ณ วิทยาลัยอาชีวศึกษานครศรีธรรมราช และการฝึกงาน บจก. เชียร์ คอมมูนิเคชั่น", href: "index.html#about", btn: "อ่านประวัติ & การศึกษา" }
                 ]
             },
@@ -2806,14 +2777,12 @@ void loop() {
                 items: [
                     { badge: "แนะนำอันดับ 1", name: "ห้องปฏิบัติการจับเวลา & ฝึกแก้รูบิค 3x3 (Rubik's Lab)", detail: "สุ่ม Scramble มาตรฐาน WCA จับเวลาด้วยปุ่ม Spacebar พร้อมดูภาพจำลองรูบิค 3 มิติ (3D) ครบ 6 ด้านและสูตร CFOP", href: "rubik.html", btn: "เปิดเว็บจับเวลารูบิค 3x3" },
                     { badge: "แนะนำอันดับ 2", name: "Feel SafeBox & Photo Studio", detail: "ฝากไฟล์/รูปต้นฉบับ 100% แชร์ข้ามเครื่องด้วย PIN 6 หลัก (vault.html) และสตูดิโอลบแบ็คกราวน์อัตโนมัติ (photo-studio.html)", href: "vault.html", btn: "เปิดตู้เซฟ Feel SafeBox" },
-                    { badge: "แนะนำอันดับ 3", name: "วงล้อผลงาน 3 มิติ (CSS 3D Perspective)", detail: "ศึกษาการจัดวางการ์ดบนทรงกระบอก 3 มิติด้วย JavaScript และการสรุปบทความโครงงาน", href: "wheel.html", btn: "เปิดวงล้อผลงาน 3D" }
                 ]
             },
             local: {
                 title: "🍛 คำแนะนำสำหรับคนเมืองคอนและผู้ใช้งานทั่วไป",
                 desc: "รวมเครื่องมือออนไลน์สำหรับใช้ในชีวิตประจำวันในเขตอำเภอเมือง จังหวัดนครศรีธรรมราช:",
                 items: [
-                    { badge: "ยอดฮิต", name: "หรอยเมืองคอน! สุ่มร้านอาหารในเมืองนครฯ (48 ร้าน)", detail: "คิดไม่ออกว่ามื้อนี้กินอะไรดี กดสุ่มร้านเด็ดพร้อมเอฟเฟกต์แผ่นดินไหว 20 วินาที และพิกัด Google Maps", href: "southern-food.html", btn: "เปิดสุ่มร้านอาหารนครฯ" },
                     { badge: "เช็กฝน/พายุ", name: "เรดาร์สภาพอากาศและพายุฝนภาคใต้", detail: "ตรวจสอบกลุ่มเมฆฝน พายุฟ้าคะนอง และทิศทางลมในพื้นที่นครศรีธรรมราชก่อนออกเดินทาง", href: "weather.html", btn: "เปิดเรดาร์สภาพอากาศ" }
                 ]
             }

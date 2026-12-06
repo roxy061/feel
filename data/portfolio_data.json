@@ -209,7 +209,10 @@
         "./cert_wit_region.jpg"
       ],
       "github": "",
-      "demo": "./เกียรติบัตร วิท ภาค.pdf"
+      "demo": "./เกียรติบัตร วิท ภาค.pdf",
+      "website": "https://mssm-0.vercel.app/",
+      "pdfDrive": "",
+      "driveFolder": ""
     },
     {
       "id": "cert2",
@@ -334,5 +337,5 @@
       "demo": "./cert_thaimooc_genai.pdf"
     }
   ],
-  "_updatedAt": 1796540764345
+  "_updatedAt": 1796540779752
 }

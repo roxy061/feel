@@ -286,24 +286,6 @@
       "demo": "./cert_driving_license.pdf"
     },
     {
-      "id": "cert_kumooc_ai_video",
-      "title": "ใบประกาศนียบัตร KUMOOC: การสร้างวิดีโอด้วย AI",
-      "category": "เกียรติบัตร",
-      "tags": [
-        "มหาวิทยาลัยเกษตรศาสตร์",
-        "KUMOOC",
-        "AI Video",
-        "ปัญญาประดิษฐ์"
-      ],
-      "description": "ผ่านการเรียน KUMOOC ครบถ้วนตามรายวิชา การสร้างวิดีโอด้วย AI จากสำนักพัฒนาการเรียนรู้ตลอดชีวิต มหาวิทยาลัยเกษตรศาสตร์ ให้ไว้ ณ วันที่ 5 ธันวาคม 2569 (รหัส KUMOOC07100012569333042)",
-      "images": [
-        "./cert_kumooc_ai_video.jpg"
-      ],
-      "website": "",
-      "github": "",
-      "demo": "./cert_kumooc_ai_video.pdf"
-    },
-    {
       "id": "cert_starfish_ai_daily",
       "title": "เกียรติบัตร Starfish Labz: AI เกี่ยวข้องกับชีวิตประจำวันอย่างไร",
       "category": "เกียรติบัตร",
@@ -320,6 +302,24 @@
       "website": "",
       "github": "",
       "demo": "./cert_starfish_ai_daily.pdf"
+    },
+    {
+      "id": "cert_kumooc_ai_video",
+      "title": "ใบประกาศนียบัตร KUMOOC: การสร้างวิดีโอด้วย AI",
+      "category": "เกียรติบัตร",
+      "tags": [
+        "มหาวิทยาลัยเกษตรศาสตร์",
+        "KUMOOC",
+        "AI Video",
+        "ปัญญาประดิษฐ์"
+      ],
+      "description": "ผ่านการเรียน KUMOOC ครบถ้วนตามรายวิชา การสร้างวิดีโอด้วย AI จากสำนักพัฒนาการเรียนรู้ตลอดชีวิต มหาวิทยาลัยเกษตรศาสตร์ ให้ไว้ ณ วันที่ 5 ธันวาคม 2569 (รหัส KUMOOC07100012569333042)",
+      "images": [
+        "./cert_kumooc_ai_video.jpg"
+      ],
+      "website": "",
+      "github": "",
+      "demo": "./cert_kumooc_ai_video.pdf"
     },
     {
       "id": "cert_thaimooc_genai",
@@ -340,5 +340,5 @@
       "demo": "./cert_thaimooc_genai.pdf"
     }
   ],
-  "_updatedAt": 1796540793432
+  "_updatedAt": 1796540957543
 }

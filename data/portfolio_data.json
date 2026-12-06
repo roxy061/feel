@@ -228,7 +228,10 @@
         "./cert_wit_prov.jpg"
       ],
       "github": "",
-      "demo": "./เกียรติบัตร วิท จังหวัด.pdf"
+      "demo": "./เกียรติบัตร วิท จังหวัด.pdf",
+      "website": "https://mush-up-nvc.vercel.app/",
+      "pdfDrive": "",
+      "driveFolder": ""
     },
     {
       "id": "cert_stem_pws_37",
@@ -337,5 +340,5 @@
       "demo": "./cert_thaimooc_genai.pdf"
     }
   ],
-  "_updatedAt": 1796540779752
+  "_updatedAt": 1796540793432
 }

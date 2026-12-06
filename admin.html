@@ -459,7 +459,32 @@
                 toast('เชื่อมต่อ GitHub (roxy061/feel) พร้อมบันทึกอัตโนมัติแล้ว', 'success');
             } else if (backendMode !== 'php') {
                 toast('โหมดเบราว์เซอร์: ตั้งค่า GITHUB_TOKEN ใน Vercel เพื่อให้บันทึกขึ้น GitHub อัตโนมัติ', 'info');
+                showBrowserOnlyBanner();
             }
+        }
+
+        function downloadDataJson() {
+            collectAbout();
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'portfolio_data.json';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        }
+
+        function showBrowserOnlyBanner() {
+            if (document.getElementById('browser-only-banner')) return;
+            const bar = document.createElement('div');
+            bar.id = 'browser-only-banner';
+            bar.setAttribute('role', 'alert');
+            bar.style.cssText = 'position:sticky;top:0;z-index:60;background:#fef3c7;color:#78350f;border-bottom:1px solid #f59e0b;padding:10px 16px;font-size:15px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;text-align:center;';
+            bar.innerHTML = '<span><b>⚠️ ยังไม่ได้เชื่อม GitHub</b> — ข้อมูลที่บันทึกตอนนี้อยู่แค่ในเบราว์เซอร์นี้ และจะหายเมื่อ push โค้ดใหม่ขึ้น GitHub (ตั้งค่า <code>GITHUB_TOKEN</code> ใน Vercel เพื่อแก้ถาวร)</span>' +
+                '<button type="button" id="dl-json-btn" style="background:#b45309;color:#fff;border:0;border-radius:9999px;padding:6px 14px;font-weight:700;cursor:pointer;">ดาวน์โหลด portfolio_data.json</button>';
+            const host = $('app-view') || document.body;
+            host.insertBefore(bar, host.firstChild);
+            document.getElementById('dl-json-btn').addEventListener('click', downloadDataJson);
         }
 
         async function save() {

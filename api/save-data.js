@@ -6,8 +6,13 @@ import crypto from 'node:crypto';
  * and direct GitHub commit to roxy061/feel.
  */
 const failTracker = new Map(); // ip -> { count, resetAt }
-const MAX_FAILS = 10;
+const MAX_FAILS = 5;
 const WINDOW_MS = 15 * 60 * 1000;
+const ALLOWED_ORIGINS = new Set([
+    'https://feel-ochre.vercel.app',
+    'http://localhost',
+    'http://127.0.0.1',
+]);
 
 function timingSafeEqualStr(a, b) {
     const ba = Buffer.from(String(a), 'utf8');
@@ -40,6 +45,11 @@ function sanitizeProjects(projects) {
                 if (!isSafeUrl(img)) return false;
             }
         }
+        if (Array.isArray(p.activityImages)) {
+            for (const img of p.activityImages) {
+                if (!isSafeUrl(img)) return false;
+            }
+        }
     }
     return true;
 }
@@ -51,6 +61,21 @@ export default async function handler(req, res) {
 
     if (req.method !== 'POST') {
         return res.status(405).json({ success: false, message: 'Method Not Allowed' });
+    }
+
+    // Strict Origin check to prevent cross-site (CSRF) admin requests
+    const origin = String(req.headers.origin || '').trim();
+    if (origin) {
+        let allowed = ALLOWED_ORIGINS.has(origin);
+        if (!allowed) {
+            try {
+                const u = new URL(origin);
+                if (u.hostname === 'localhost' || u.hostname === '127.0.0.1') allowed = true;
+            } catch {}
+        }
+        if (!allowed) {
+            return res.status(403).json({ success: false, message: 'Forbidden Origin' });
+        }
     }
 
     // Rate limiting by client IP

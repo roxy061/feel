@@ -87,8 +87,8 @@ export default async function handler(req, res) {
     }
 
     const rawBody = typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {});
-    if (Buffer.byteLength(rawBody, 'utf8') > 1024 * 1024) {
-        return res.status(413).json({ success: false, message: 'ข้อมูลมีขนาดใหญ่เกิน 1 MB' });
+    if (Buffer.byteLength(rawBody, 'utf8') > 4 * 1024 * 1024) {
+        return res.status(413).json({ success: false, message: 'ข้อมูลมีขนาดใหญ่เกิน 4 MB (ขีดจำกัดของ Vercel Serverless)' });
     }
 
     let data;

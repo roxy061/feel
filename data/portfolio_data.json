@@ -314,7 +314,25 @@
       "website": "",
       "github": "",
       "demo": "./cert_stem_pws_37.pdf"
+    },
+    {
+      "id": "cert_starfish_ai_daily",
+      "title": "เกียรติบัตร Starfish Labz: AI เกี่ยวข้องกับชีวิตประจำวันอย่างไร",
+      "category": "เกียรติบัตร",
+      "tags": [
+        "Starfish Academy",
+        "Starfish Labz",
+        "AI",
+        "2 ชั่วโมง"
+      ],
+      "description": "ผ่านการพัฒนาตนเองในชุมชนการเรียนรู้ทางวิชาชีพแบบออนไลน์ Starfish Labz หลักสูตร AI เกี่ยวข้องกับชีวิตประจำวันอย่างไร (2 ชั่วโมง) จาก Starfish Academy และ Starfish Labz ออกเกียรติบัตรเมื่อ 06/12/2026",
+      "images": [
+        "./cert_starfish_ai_daily.jpg"
+      ],
+      "website": "",
+      "github": "",
+      "demo": "./cert_starfish_ai_daily.pdf"
     }
   ],
-  "_updatedAt": 1796481307217
+  "_updatedAt": 1796515551133
 }

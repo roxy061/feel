@@ -378,7 +378,26 @@
       "website": "",
       "github": "",
       "demo": "./cert_thaimooc_genai.pdf"
+    },
+    {
+      "id": "cert_ocsc_ai_skills",
+      "title": "ประกาศนียบัตร OCSC & Microsoft: AI Skills for All",
+      "category": "เกียรติบัตร",
+      "tags": [
+        "สำนักงาน ก.พ. (OCSC)",
+        "Microsoft",
+        "AI Skills for All",
+        "2 ชั่วโมง"
+      ],
+      "description": "ผ่านการพัฒนาทางไกลด้วยระบบอิเล็กทรอนิกส์ วิชา AI Skills for All (รวมระยะเวลา 2 ชั่วโมง) โดยสำนักงานคณะกรรมการข้าราชการพลเรือน (สำนักงาน ก.พ.) ร่วมกับ บริษัท ไมโครซอฟท์ (ประเทศไทย) จำกัด ให้ไว้ ณ วันที่ 6 ธันวาคม พ.ศ. 2569",
+      "images": [
+        "./cert_ocsc_ai_skills.jpg"
+      ],
+      "activityImages": [],
+      "website": "",
+      "github": "",
+      "demo": "./cert_ocsc_ai_skills.pdf"
     }
   ],
-  "_updatedAt": 1796549410615
+  "_updatedAt": 1796566899185
 }

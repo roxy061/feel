@@ -3151,28 +3151,17 @@
         async function loadSiteData() {
             let loaded = false;
             try {
-                const res = await fetch('data/portfolio_data.json?v=' + Date.now());
+                const res = await fetch('data/portfolio_data.json?v=' + Date.now(), { cache: 'no-store' });
                 if (res.ok) {
                     const serverData = await res.json();
                     if (serverData && typeof serverData === 'object') {
-                        let useServer = true;
+                        portfolioData = serverData;
                         try {
-                            const cachedRaw = localStorage.getItem('feel_portfolio_data_v6');
-                            if (cachedRaw) {
-                                const cached = JSON.parse(cachedRaw);
-                                if (cached && typeof cached === 'object' && (cached._updatedAt || 0) > (serverData._updatedAt || 0)) {
-                                    portfolioData = cached;
-                                    useServer = false;
-                                }
-                            }
-                        } catch (e) {}
-                        if (useServer) {
-                            portfolioData = serverData;
                             localStorage.setItem('feel_portfolio_data_v6', JSON.stringify(portfolioData));
                             if (Array.isArray(portfolioData.projects)) {
                                 localStorage.setItem('feel_portfolio_projects_v6', JSON.stringify(portfolioData.projects));
                             }
-                        }
+                        } catch (e) {}
                         loaded = true;
                     }
                 }

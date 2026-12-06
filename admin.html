@@ -442,15 +442,17 @@
             const res = await fetch(DATA_URL + '?v=' + Date.now(), { cache: 'no-store' });
             if (!res.ok) throw new Error('โหลดไฟล์ข้อมูลไม่สำเร็จ (' + res.status + ')');
             let loaded = await res.json();
-            try {
-                const cachedRaw = localStorage.getItem('feel_portfolio_data_v6');
-                if (cachedRaw) {
-                    const cached = JSON.parse(cachedRaw);
-                    if (cached && typeof cached === 'object' && (cached._updatedAt || 0) > (loaded._updatedAt || 0)) {
-                        loaded = cached;
+            if (backendMode !== 'php' && !githubConfigured) {
+                try {
+                    const cachedRaw = localStorage.getItem('feel_portfolio_data_v6');
+                    if (cachedRaw) {
+                        const cached = JSON.parse(cachedRaw);
+                        if (cached && typeof cached === 'object' && (cached._updatedAt || 0) > (loaded._updatedAt || 0)) {
+                            loaded = cached;
+                        }
                     }
-                }
-            } catch (e) {}
+                } catch (e) {}
+            }
             data = loaded;
             data.projects = Array.isArray(data.projects) ? data.projects : [];
             data.about = data.about || {};

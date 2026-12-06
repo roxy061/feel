@@ -304,6 +304,24 @@
       "demo": "./cert_starfish_ai_daily.pdf"
     },
     {
+      "id": "cert_kumooc_chatgpt",
+      "title": "ใบประกาศนียบัตร KUMOOC: Generative AI และการใช้งาน ChatGPT เพื่อใช้ในการศึกษาค้นคว้า",
+      "category": "เกียรติบัตร",
+      "tags": [
+        "มหาวิทยาลัยเกษตรศาสตร์",
+        "KUMOOC",
+        "Generative AI",
+        "ChatGPT"
+      ],
+      "description": "ผ่านการเรียน KUMOOC ครบถ้วนตามรายวิชา Generative AI และการใช้งาน ChatGPT เพื่อใช้ในการศึกษาค้นคว้า จากสำนักพัฒนาการเรียนรู้ตลอดชีวิต มหาวิทยาลัยเกษตรศาสตร์ ให้ไว้ ณ วันที่ 6 ธันวาคม 2569 (รหัส KUMOOC04600012569333042)",
+      "images": [
+        "./cert_kumooc_chatgpt.jpg"
+      ],
+      "website": "",
+      "github": "",
+      "demo": "./cert_kumooc_chatgpt.pdf"
+    },
+    {
       "id": "cert_kumooc_ai_video",
       "title": "ใบประกาศนียบัตร KUMOOC: การสร้างวิดีโอด้วย AI",
       "category": "เกียรติบัตร",
@@ -338,25 +356,7 @@
       "website": "",
       "github": "",
       "demo": "./cert_thaimooc_genai.pdf"
-    },
-    {
-      "id": "cert_kumooc_chatgpt",
-      "title": "ใบประกาศนียบัตร KUMOOC: Generative AI และการใช้งาน ChatGPT เพื่อใช้ในการศึกษาค้นคว้า",
-      "category": "เกียรติบัตร",
-      "tags": [
-        "มหาวิทยาลัยเกษตรศาสตร์",
-        "KUMOOC",
-        "Generative AI",
-        "ChatGPT"
-      ],
-      "description": "ผ่านการเรียน KUMOOC ครบถ้วนตามรายวิชา Generative AI และการใช้งาน ChatGPT เพื่อใช้ในการศึกษาค้นคว้า จากสำนักพัฒนาการเรียนรู้ตลอดชีวิต มหาวิทยาลัยเกษตรศาสตร์ ให้ไว้ ณ วันที่ 6 ธันวาคม 2569 (รหัส KUMOOC04600012569333042)",
-      "images": [
-        "./cert_kumooc_chatgpt.jpg"
-      ],
-      "website": "",
-      "github": "",
-      "demo": "./cert_kumooc_chatgpt.pdf"
     }
   ],
-  "_updatedAt": 1796542741866
+  "_updatedAt": 1796542896323
 }

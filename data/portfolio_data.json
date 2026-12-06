@@ -164,24 +164,6 @@
   },
   "projects": [
     {
-      "id": "proj_nong_leelawadee_robot",
-      "title": "น้องลีลาวดี หุ่นยนต์ประชาสัมพันธ์อัจฉริยะ (กำลังแข่งขันต่อระดับภาคใต้)",
-      "category": "ผลงาน",
-      "tags": [
-        "กำลังแข่งระดับภาคใต้",
-        "AI & Embedded",
-        "หุ่นยนต์ประชาสัมพันธ์",
-        "NFC / QR Code",
-        "Thai Invention"
-      ],
-      "description": "สิ่งประดิษฐ์ด้านนวัตกรรมและเทคโนโลยีหุ่นยนต์ประชาสัมพันธ์อัจฉริยะ วิทยาลัยอาชีวศึกษานครศรีธรรมราช (กำลังแข่งขันต่อระดับภาคใต้) พัฒนาโดยประยุกต์ใช้ปัญญาประดิษฐ์ร่วมกับระบบสมองกลฝังตัว ตอบคำถามด้วยเสียง ตรวจจับและกล่าวต้อนรับผู้มาติดต่อ แสดงข้อมูลผ่านหน้าจอสัมผัส จัดการคิวด้วย NFC และ QR Code รวมถึงเคลื่อนไหวประกอบการสนทนา",
-      "images": [],
-      "activityImages": [],
-      "website": "https://thaiinvention.net/bb_projectdetail.php?p=cHJvamVjdF9pZD04NzUxOSZjZmdfaWQ9NTQmY29tcGV0X2lkPTI=",
-      "github": "",
-      "demo": ""
-    },
-    {
       "id": "proj_vending",
       "title": "โครงงานตู้กดผ้าอนามัยอัตโนมัติ ระบบหยอดเหรียญและสแกน QR Code",
       "category": "ผลงาน",
@@ -212,6 +194,24 @@
       "github": "https://drive.google.com/drive/folders/1gVwJP5P4sIL0CHV5UJUO55AlMwHmdA8i?usp=sharing",
       "pdfDrive": "https://drive.google.com/file/d/13isFv_mZr_wQ9dRUV0In9HO7VG1xXkih/view?usp=sharing",
       "demo": "./โปรเจกค์โครงงาน ปวช3.pdf"
+    },
+    {
+      "id": "proj_nong_leelawadee_robot",
+      "title": "น้องลีลาวดี หุ่นยนต์ประชาสัมพันธ์อัจฉริยะ (กำลังแข่งขันต่อระดับภาคใต้)",
+      "category": "ผลงาน",
+      "tags": [
+        "กำลังแข่งระดับภาคใต้",
+        "AI & Embedded",
+        "หุ่นยนต์ประชาสัมพันธ์",
+        "NFC / QR Code",
+        "Thai Invention"
+      ],
+      "description": "สิ่งประดิษฐ์ด้านนวัตกรรมและเทคโนโลยีหุ่นยนต์ประชาสัมพันธ์อัจฉริยะ วิทยาลัยอาชีวศึกษานครศรีธรรมราช (กำลังแข่งขันต่อระดับภาคใต้) พัฒนาโดยประยุกต์ใช้ปัญญาประดิษฐ์ร่วมกับระบบสมองกลฝังตัว ตอบคำถามด้วยเสียง ตรวจจับและกล่าวต้อนรับผู้มาติดต่อ แสดงข้อมูลผ่านหน้าจอสัมผัส จัดการคิวด้วย NFC และ QR Code รวมถึงเคลื่อนไหวประกอบการสนทนา",
+      "images": [],
+      "activityImages": [],
+      "website": "https://thaiinvention.net/bb_projectdetail.php?p=cHJvamVjdF9pZD04NzUxOSZjZmdfaWQ9NTQmY29tcGV0X2lkPTI=",
+      "github": "",
+      "demo": ""
     },
     {
       "id": "cert3",
@@ -380,5 +380,5 @@
       "demo": "./cert_thaimooc_genai.pdf"
     }
   ],
-  "_updatedAt": 1796549350519
+  "_updatedAt": 1796549359619
 }
